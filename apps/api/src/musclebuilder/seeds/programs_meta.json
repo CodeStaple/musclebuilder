@@ -1,0 +1,224 @@
+[
+  {
+    "id": "ppl_6day",
+    "headline": "Push / Pull / Legs · 6 days",
+    "subtitle": "High-frequency hypertrophy with twice-a-week stimulation per muscle group.",
+    "ideal_for": ["Intermediate", "Advanced"],
+    "experience_min_months": 12,
+    "goal_tags": ["hypertrophy", "size"],
+    "total_weeks": 8,
+    "deload_every_weeks": 4,
+    "session_minutes": 75,
+    "weekly_sets_per_muscle": {
+      "chest": 18,
+      "back": 18,
+      "shoulders": 14,
+      "biceps": 10,
+      "triceps": 12,
+      "quads": 16,
+      "hamstrings": 12,
+      "glutes": 10,
+      "calves": 10
+    },
+    "phases": [
+      { "name": "Volume Accumulation", "weeks": [1, 2, 3], "rir_target": 2, "rpe_target": 7.5, "intensity_pct": 0.7, "focus": "Build work capacity, perfect form" },
+      { "name": "Intensification", "weeks": [4, 5, 6], "rir_target": 1, "rpe_target": 8.5, "intensity_pct": 0.8, "focus": "Push closer to failure, lock in load PRs" },
+      { "name": "Peak / Realize", "weeks": [7], "rir_target": 0, "rpe_target": 9.5, "intensity_pct": 0.88, "focus": "Top set & PR attempts" },
+      { "name": "Deload", "weeks": [8], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.55, "focus": "Volume −50%, intensity −20%" }
+    ],
+    "primary_lifts": ["barbell_bench_press", "back_squat", "deadlift", "overhead_press", "barbell_row"],
+    "expected_progress": "0.5–1 kg / week on big lifts during accumulation, plateau-driven PR attempts in week 7.",
+    "prerequisites": ["Bodyweight squat depth", "Strict 5-rep OHP", "Conventional deadlift with neutral spine"],
+    "warm_up_protocol": "5 min easy cardio + 2 ramp-up sets (50% / 70%) before main lift.",
+    "cool_down_protocol": "3 min walk + 5 min static stretch on trained groups."
+  },
+  {
+    "id": "ppl_3day",
+    "headline": "Push / Pull / Legs · 3 days",
+    "subtitle": "Once-per-week stimulation — recovery-friendly intro to the PPL split.",
+    "ideal_for": ["Beginner", "Intermediate"],
+    "experience_min_months": 3,
+    "goal_tags": ["hypertrophy", "general_fitness"],
+    "total_weeks": 8,
+    "deload_every_weeks": 6,
+    "session_minutes": 60,
+    "weekly_sets_per_muscle": {
+      "chest": 12, "back": 12, "shoulders": 9, "biceps": 6, "triceps": 8, "quads": 12, "hamstrings": 9, "glutes": 8, "calves": 6
+    },
+    "phases": [
+      { "name": "Build", "weeks": [1, 2, 3, 4], "rir_target": 2, "rpe_target": 7, "intensity_pct": 0.7, "focus": "Add reps before adding load" },
+      { "name": "Push", "weeks": [5, 6, 7], "rir_target": 1, "rpe_target": 8.5, "intensity_pct": 0.8, "focus": "Heavier compounds, finish with RPE 8.5" },
+      { "name": "Deload", "weeks": [8], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.55, "focus": "Half volume, light weight" }
+    ],
+    "primary_lifts": ["barbell_bench_press", "back_squat", "deadlift", "lat_pulldown"],
+    "expected_progress": "Linear strength gains 2.5–5 kg/week on compounds for 4–6 weeks.",
+    "prerequisites": ["Comfortable with bodyweight squats and push-ups"],
+    "warm_up_protocol": "5 min cardio + dynamic mobility for working muscles.",
+    "cool_down_protocol": "Light cardio + foam roll major groups."
+  },
+  {
+    "id": "upper_lower_4day",
+    "headline": "Upper / Lower · 4 days",
+    "subtitle": "Heavy + volume rotation for balanced strength and hypertrophy.",
+    "ideal_for": ["Intermediate"],
+    "experience_min_months": 6,
+    "goal_tags": ["hypertrophy", "strength"],
+    "total_weeks": 8,
+    "deload_every_weeks": 4,
+    "session_minutes": 70,
+    "weekly_sets_per_muscle": {
+      "chest": 14, "back": 14, "shoulders": 12, "biceps": 8, "triceps": 10, "quads": 14, "hamstrings": 12, "glutes": 9, "calves": 8
+    },
+    "phases": [
+      { "name": "Hypertrophy", "weeks": [1, 2, 3, 4], "rir_target": 2, "rpe_target": 7.5, "intensity_pct": 0.72, "focus": "8–12 reps, focus on volume PRs" },
+      { "name": "Strength", "weeks": [5, 6, 7], "rir_target": 1, "rpe_target": 8.5, "intensity_pct": 0.85, "focus": "4–6 reps on heavy days" },
+      { "name": "Deload", "weeks": [8], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.55, "focus": "−50% volume / −20% intensity" }
+    ],
+    "primary_lifts": ["barbell_bench_press", "back_squat", "deadlift", "overhead_press", "barbell_row"],
+    "expected_progress": "Both strength and hypertrophy PRs across the block; bench/squat 5–10 kg, back ~2 kg.",
+    "prerequisites": ["Comfortable benching bodyweight", "RDL with no rounding"],
+    "warm_up_protocol": "Foam roll + 2 ramp sets on first compound.",
+    "cool_down_protocol": "Mobility focus on opposite axis (e.g. hip mobility after upper)."
+  },
+  {
+    "id": "full_body_3x",
+    "headline": "Full Body · 3 days",
+    "subtitle": "Three full-body sessions — best ROI for time-limited lifters.",
+    "ideal_for": ["Beginner", "Intermediate"],
+    "experience_min_months": 0,
+    "goal_tags": ["general_fitness", "hypertrophy", "strength"],
+    "total_weeks": 12,
+    "deload_every_weeks": 6,
+    "session_minutes": 55,
+    "weekly_sets_per_muscle": {
+      "chest": 10, "back": 12, "shoulders": 9, "quads": 12, "hamstrings": 9, "glutes": 8, "calves": 6
+    },
+    "phases": [
+      { "name": "Linear Progress", "weeks": [1, 2, 3, 4, 5, 6], "rir_target": 2, "rpe_target": 7, "intensity_pct": 0.7, "focus": "Add 2.5 kg per session on compounds" },
+      { "name": "Stall Buster", "weeks": [7, 8, 9, 10, 11], "rir_target": 1, "rpe_target": 8, "intensity_pct": 0.78, "focus": "Switch to double progression — reps then weight" },
+      { "name": "Deload", "weeks": [12], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.55, "focus": "Half load, half volume" }
+    ],
+    "primary_lifts": ["back_squat", "barbell_bench_press", "deadlift", "overhead_press"],
+    "expected_progress": "Linear newbie gains: +10–20 kg squat, +5–10 kg bench over 12 weeks.",
+    "prerequisites": ["None — designed for true beginners"],
+    "warm_up_protocol": "5 min cardio + bodyweight movement prep (15 squats, 15 push-ups).",
+    "cool_down_protocol": "Full-body walk-around + hydration check."
+  },
+  {
+    "id": "bro_split_5day",
+    "headline": "Bro Split · 5 days",
+    "subtitle": "One body part per day with maximal isolation work.",
+    "ideal_for": ["Intermediate", "Advanced"],
+    "experience_min_months": 18,
+    "goal_tags": ["hypertrophy", "aesthetic"],
+    "total_weeks": 6,
+    "deload_every_weeks": 6,
+    "session_minutes": 80,
+    "weekly_sets_per_muscle": {
+      "chest": 22, "back": 22, "shoulders": 20, "biceps": 14, "triceps": 14, "quads": 22, "hamstrings": 12, "calves": 12
+    },
+    "phases": [
+      { "name": "Hypertrophy Block", "weeks": [1, 2, 3, 4, 5], "rir_target": 1, "rpe_target": 8.5, "intensity_pct": 0.75, "focus": "Maximize volume per body part, all sets RPE 8+" },
+      { "name": "Deload", "weeks": [6], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.55, "focus": "Half volume on each session" }
+    ],
+    "primary_lifts": ["barbell_bench_press", "deadlift", "back_squat", "overhead_press"],
+    "expected_progress": "Visual hypertrophy (∼1 cm circumference) on lagging groups over 6 weeks if calories sufficient.",
+    "prerequisites": ["Solid form on all compounds", "Ability to recover from once-weekly frequency"],
+    "warm_up_protocol": "10 min targeted body-part warm-up (rotator cuff on shoulder day, hip mobility on leg day).",
+    "cool_down_protocol": "Static stretch trained groups for 5 min."
+  },
+  {
+    "id": "five_three_one",
+    "headline": "5 / 3 / 1 · 4 days",
+    "subtitle": "Wendler's classic. Slow, repeatable strength progress on the big four.",
+    "ideal_for": ["Intermediate", "Advanced"],
+    "experience_min_months": 9,
+    "goal_tags": ["strength", "powerlifting"],
+    "total_weeks": 4,
+    "deload_every_weeks": 4,
+    "session_minutes": 65,
+    "weekly_sets_per_muscle": {
+      "chest": 10, "back": 12, "shoulders": 8, "quads": 12, "hamstrings": 9, "glutes": 8
+    },
+    "phases": [
+      { "name": "Week 1 (5s)", "weeks": [1], "rir_target": 1, "rpe_target": 8, "intensity_pct": 0.65, "focus": "65/75/85% × 5+ AMRAP top set" },
+      { "name": "Week 2 (3s)", "weeks": [2], "rir_target": 1, "rpe_target": 8.5, "intensity_pct": 0.7, "focus": "70/80/90% × 3+ AMRAP top set" },
+      { "name": "Week 3 (5/3/1)", "weeks": [3], "rir_target": 0, "rpe_target": 9.5, "intensity_pct": 0.75, "focus": "75/85/95% × 1+ AMRAP top set" },
+      { "name": "Deload", "weeks": [4], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.5, "focus": "40/50/60% × 5 — easy day" }
+    ],
+    "primary_lifts": ["back_squat", "barbell_bench_press", "deadlift", "overhead_press"],
+    "expected_progress": "Squat +5 kg, bench/OHP +2.5 kg, deadlift +5 kg per 4-week cycle.",
+    "prerequisites": ["Established 1RMs on all 4 lifts", "Confidence with AMRAP top sets"],
+    "warm_up_protocol": "Joint mobility + 40/50/60% ramp-up sets before working sets.",
+    "cool_down_protocol": "5 min light cardio + hip/shoulder stretch."
+  },
+  {
+    "id": "nsuns_531",
+    "headline": "nSuns 5/3/1 · 5 days",
+    "subtitle": "High-volume Wendler variant. Brutal but effective.",
+    "ideal_for": ["Advanced"],
+    "experience_min_months": 24,
+    "goal_tags": ["strength", "size"],
+    "total_weeks": 6,
+    "deload_every_weeks": 6,
+    "session_minutes": 90,
+    "weekly_sets_per_muscle": {
+      "chest": 25, "back": 24, "shoulders": 18, "quads": 22, "hamstrings": 14, "glutes": 10
+    },
+    "phases": [
+      { "name": "High Volume Push", "weeks": [1, 2, 3, 4, 5], "rir_target": 0, "rpe_target": 9, "intensity_pct": 0.82, "focus": "T1 AMRAP top, T2 sub-max repeats" },
+      { "name": "Deload", "weeks": [6], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.5, "focus": "Half volume on T1, no T2 AMRAPs" }
+    ],
+    "primary_lifts": ["barbell_bench_press", "back_squat", "overhead_press", "deadlift"],
+    "expected_progress": "+5–10 kg on main lifts per cycle if recovery and nutrition support.",
+    "prerequisites": ["At least 2 years of consistent lifting", "Working set RPE 9 tolerance", "8+ hours sleep / night"],
+    "warm_up_protocol": "Full mobility + ramp-up to first T1 weight.",
+    "cool_down_protocol": "Light cardio walk + targeted stretch."
+  },
+  {
+    "id": "starting_strength",
+    "headline": "Starting Strength · 3 days",
+    "subtitle": "Rippetoe's novice linear progression. Add weight every session.",
+    "ideal_for": ["Beginner"],
+    "experience_min_months": 0,
+    "goal_tags": ["strength"],
+    "total_weeks": 12,
+    "deload_every_weeks": 12,
+    "session_minutes": 60,
+    "weekly_sets_per_muscle": {
+      "chest": 9, "back": 9, "shoulders": 9, "quads": 18, "hamstrings": 9, "glutes": 9
+    },
+    "phases": [
+      { "name": "Novice Linear", "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "rir_target": 2, "rpe_target": 8, "intensity_pct": 0.75, "focus": "Add 2.5 kg every session on squat, 1.25 kg on bench/press" }
+    ],
+    "primary_lifts": ["back_squat", "barbell_bench_press", "deadlift", "overhead_press", "barbell_row"],
+    "expected_progress": "+40–60 kg squat / +20 kg bench in first 12 weeks for committed novices.",
+    "prerequisites": ["None — designed for true beginners"],
+    "warm_up_protocol": "Empty bar × 5–10, then 2 ramp-up sets per lift.",
+    "cool_down_protocol": "Walk 5 min, log session honestly."
+  },
+  {
+    "id": "bls_hypertrophy",
+    "headline": "BLS Hypertrophy · 5 days",
+    "subtitle": "Matthews-style 5-day hypertrophy with RIR 1–2 and rep ranges 4–10.",
+    "ideal_for": ["Intermediate"],
+    "experience_min_months": 9,
+    "goal_tags": ["hypertrophy", "size"],
+    "total_weeks": 8,
+    "deload_every_weeks": 8,
+    "session_minutes": 70,
+    "weekly_sets_per_muscle": {
+      "chest": 18, "back": 18, "shoulders": 16, "biceps": 12, "triceps": 12, "quads": 18, "hamstrings": 12, "glutes": 9, "calves": 9
+    },
+    "phases": [
+      { "name": "Heavy Hypertrophy", "weeks": [1, 2, 3, 4], "rir_target": 1, "rpe_target": 8, "intensity_pct": 0.78, "focus": "4–6 rep work sets, +2.5 kg when you hit top of range" },
+      { "name": "Volume Push", "weeks": [5, 6, 7], "rir_target": 2, "rpe_target": 8, "intensity_pct": 0.7, "focus": "8–10 rep work sets, focus on mind-muscle connection" },
+      { "name": "Deload", "weeks": [8], "rir_target": 3, "rpe_target": 6, "intensity_pct": 0.55, "focus": "Volume −50%, intensity −20%" }
+    ],
+    "primary_lifts": ["barbell_bench_press", "back_squat", "deadlift", "barbell_row", "overhead_press"],
+    "expected_progress": "0.25–0.5 cm arm growth per month if surplus + protein 1.8 g/kg.",
+    "prerequisites": ["5+ basic compound lifts learned"],
+    "warm_up_protocol": "Foam roll 5 min + 2 ramp sets on first compound.",
+    "cool_down_protocol": "Light cardio + hydration + protein within 60 min."
+  }
+]

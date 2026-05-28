@@ -1,0 +1,92 @@
+[
+  {
+    "id": "bodyweight_only",
+    "name": "Bodyweight only",
+    "description": "No equipment needed.",
+    "equipment_ids": []
+  },
+  {
+    "id": "dumbbells_bench",
+    "name": "Dumbbells + bench",
+    "description": "Home basics.",
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ]
+  },
+  {
+    "id": "home_gym",
+    "name": "Home gym (rack + bar + DBs)",
+    "description": "Rack, barbell, dumbbells.",
+    "equipment_ids": [
+      "tg_pp_smith_rack",
+      "tg_pp_flat_bench",
+      "tg_pp_olympic_rack"
+    ]
+  },
+  {
+    "id": "full_commercial",
+    "name": "Full commercial gym",
+    "description": "All Technogym catalog.",
+    "equipment_ids": [
+      "tg_sel700_chest_press",
+      "tg_sel700_incline_press",
+      "tg_sel700_shoulder_press",
+      "tg_sel700_lat_pulldown",
+      "tg_sel700_seated_row",
+      "tg_sel700_leg_press",
+      "tg_sel700_leg_extension",
+      "tg_sel700_leg_curl",
+      "tg_sel700_biceps_curl",
+      "tg_sel700_triceps_extension",
+      "tg_sel700_ab_crunch",
+      "tg_sel700_rotary_torso",
+      "tg_artis_chest_press",
+      "tg_artis_shoulder_press",
+      "tg_artis_lat_machine",
+      "tg_artis_leg_press",
+      "tg_artis_synchro",
+      "tg_artis_elliptical",
+      "tg_artis_recline_bike",
+      "tg_kinesis_one",
+      "tg_kinesis_station",
+      "tg_kinesis_overhead",
+      "tg_skillmill",
+      "tg_skillbike_pro",
+      "tg_skillrun",
+      "tg_skillrow",
+      "tg_pp_smith_rack",
+      "tg_pp_dual_pulley",
+      "tg_pp_flat_bench",
+      "tg_pp_olympic_rack"
+    ]
+  },
+  {
+    "id": "travel_hotel",
+    "name": "Travel / hotel",
+    "description": "Minimal hotel gym.",
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ]
+  },
+  {
+    "id": "outdoor_calisthenics",
+    "name": "Outdoor calisthenics",
+    "description": "Bars and bodyweight.",
+    "equipment_ids": []
+  },
+  {
+    "id": "resistance_bands",
+    "name": "Resistance bands",
+    "description": "Bands and anchors.",
+    "equipment_ids": []
+  },
+  {
+    "id": "strongman",
+    "name": "Strongman",
+    "description": "Carries, sleds, logs.",
+    "equipment_ids": [
+      "tg_pp_smith_rack",
+      "tg_pp_olympic_rack"
+    ]
+  }
+]

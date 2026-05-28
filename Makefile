@@ -221,9 +221,9 @@ dev: up anatomy.ensure db.migrate stop wait-ports ## Bring up infra + run api + 
 	@echo "    Ctrl+C to stop everything."
 	@echo ""
 	@trap 'echo; echo "==> Stopping dev stack..."; $(MAKE) -s stop; exit 0' INT TERM EXIT; \
-	  ( cd $(API_DIR) && $(UV) run uvicorn musclebuilder.main:app --host $(DEV_HOST) --port 8000 --reload 2>&1 | sed -e "s/^/[api]    /" ) & \
+	  ( cd $(API_DIR) && CORS_ORIGINS="$(WEB_URL),http://localhost:3000" $(UV) run uvicorn musclebuilder.main:app --host $(DEV_HOST) --port 8000 --reload 2>&1 | sed -e "s/^/[api]    /" ) & \
 	  ( cd $(API_DIR) && $(UV) run arq musclebuilder.workers.WorkerSettings              2>&1 | sed -e "s/^/[worker] /" ) & \
-	  ( $(PNPM) --filter @musclebuilder/web exec next dev -H $(DEV_HOST) -p 3000              2>&1 | sed -e "s/^/[web]    /" ) & \
+	  ( NEXT_PUBLIC_API_URL="$(API_URL)" $(PNPM) --filter @musclebuilder/web exec next dev -H $(DEV_HOST) -p 3000 2>&1 | sed -e "s/^/[web]    /" ) & \
 	  wait
 
 # ============================================================================

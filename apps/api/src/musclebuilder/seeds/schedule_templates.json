@@ -1,0 +1,1103 @@
+[
+  {
+    "id": "ppl_6",
+    "name": "Push Pull Legs (6-day)",
+    "days_per_week": 6,
+    "description": "Classic PPL twice per week.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "push",
+        "exercises": [
+          "barbell_bench_press",
+          "overhead_press",
+          "incline_dumbbell_press",
+          "lateral_raise",
+          "triceps_pushdown"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "pull",
+        "exercises": [
+          "barbell_row",
+          "lat_pulldown",
+          "cable_row",
+          "face_pull",
+          "barbell_curl"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "legs",
+        "exercises": [
+          "barbell_back_squat",
+          "romanian_deadlift",
+          "leg_press",
+          "leg_curl",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "push",
+        "exercises": [
+          "dumbbell_bench_press",
+          "overhead_press",
+          "cable_fly",
+          "lateral_raise",
+          "skull_crusher"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "pull",
+        "exercises": [
+          "pull_up",
+          "seated_cable_row",
+          "lat_pulldown",
+          "rear_delt_fly",
+          "hammer_curl"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "training",
+        "split": "legs",
+        "exercises": [
+          "front_squat",
+          "hip_thrust",
+          "bulgarian_split_squat",
+          "leg_extension",
+          "seated_calf_raise"
+        ]
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "upper_lower_4",
+    "name": "Upper / Lower (4-day)",
+    "days_per_week": 4,
+    "description": "Balanced 4-day split.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "barbell_bench_press",
+          "barbell_row",
+          "overhead_press",
+          "lat_pulldown",
+          "barbell_curl"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "lower",
+        "exercises": [
+          "barbell_back_squat",
+          "romanian_deadlift",
+          "leg_press",
+          "leg_curl",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "incline_dumbbell_press",
+          "cable_row",
+          "lateral_raise",
+          "face_pull",
+          "triceps_pushdown"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "lower",
+        "exercises": [
+          "front_squat",
+          "hip_thrust",
+          "walking_lunge",
+          "leg_extension",
+          "seated_calf_raise"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "full_body_3",
+    "name": "Full Body (3-day)",
+    "days_per_week": 3,
+    "description": "Beginner-friendly full body.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "barbell_back_squat",
+          "barbell_bench_press",
+          "barbell_row",
+          "overhead_press"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "romanian_deadlift",
+          "incline_dumbbell_press",
+          "lat_pulldown",
+          "lateral_raise"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "leg_press",
+          "dumbbell_bench_press",
+          "cable_row",
+          "face_pull"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "bro_split_5",
+    "name": "Bro Split (5-day)",
+    "days_per_week": 5,
+    "description": "One muscle group per day.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "chest",
+        "exercises": [
+          "barbell_bench_press",
+          "incline_dumbbell_press",
+          "cable_fly",
+          "machine_chest_press"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "back",
+        "exercises": [
+          "barbell_row",
+          "lat_pulldown",
+          "seated_cable_row",
+          "pull_up"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "legs",
+        "exercises": [
+          "barbell_back_squat",
+          "leg_press",
+          "leg_curl",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "shoulders",
+        "exercises": [
+          "overhead_press",
+          "lateral_raise",
+          "rear_delt_fly",
+          "face_pull"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "arms",
+        "exercises": [
+          "barbell_curl",
+          "hammer_curl",
+          "triceps_pushdown",
+          "skull_crusher"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "push_pull_4",
+    "name": "Push / Pull (4-day)",
+    "days_per_week": 4,
+    "description": "Upper split without dedicated arm day.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "push",
+        "exercises": [
+          "barbell_bench_press",
+          "overhead_press",
+          "incline_dumbbell_press",
+          "lateral_raise",
+          "triceps_pushdown"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "pull",
+        "exercises": [
+          "barbell_row",
+          "lat_pulldown",
+          "face_pull",
+          "barbell_curl",
+          "hammer_curl"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "push",
+        "exercises": [
+          "dumbbell_bench_press",
+          "machine_shoulder_press",
+          "cable_fly",
+          "skull_crusher"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "pull",
+        "exercises": [
+          "pull_up",
+          "cable_row",
+          "rear_delt_fly",
+          "preacher_curl"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "beginner_lp",
+    "name": "Beginner Linear Progression",
+    "days_per_week": 3,
+    "description": "A/B style LP for novices.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "barbell_back_squat",
+          "barbell_bench_press",
+          "barbell_row"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "barbell_back_squat",
+          "overhead_press",
+          "deadlift"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "barbell_back_squat",
+          "barbell_bench_press",
+          "barbell_row"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "home_only",
+    "name": "Home Gym Only",
+    "days_per_week": 4,
+    "description": "Dumbbells and bodyweight focus.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "push_up",
+          "dumbbell_bench_press",
+          "dumbbell_row",
+          "lateral_raise"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "lower",
+        "exercises": [
+          "goblet_squat",
+          "romanian_deadlift",
+          "walking_lunge",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "dips",
+          "incline_dumbbell_press",
+          "pull_up",
+          "hammer_curl"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "lower",
+        "exercises": [
+          "bulgarian_split_squat",
+          "hip_thrust",
+          "leg_curl",
+          "seated_calf_raise"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "arnold_6",
+    "name": "Arnold Split (6-day)",
+    "days_per_week": 6,
+    "description": "Chest/back, shoulders/arms, legs rotation.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "chest_back",
+        "exercises": [
+          "barbell_bench_press",
+          "barbell_row",
+          "incline_dumbbell_press",
+          "lat_pulldown"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "shoulders_arms",
+        "exercises": [
+          "overhead_press",
+          "lateral_raise",
+          "barbell_curl",
+          "triceps_pushdown"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "legs",
+        "exercises": [
+          "barbell_back_squat",
+          "romanian_deadlift",
+          "leg_press",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "chest_back",
+        "exercises": [
+          "dumbbell_bench_press",
+          "cable_row",
+          "cable_fly",
+          "pull_up"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "shoulders_arms",
+        "exercises": [
+          "machine_shoulder_press",
+          "rear_delt_fly",
+          "hammer_curl",
+          "skull_crusher"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "training",
+        "split": "legs",
+        "exercises": [
+          "front_squat",
+          "hip_thrust",
+          "leg_extension",
+          "seated_calf_raise"
+        ]
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "phul",
+    "name": "PHUL (4-day)",
+    "days_per_week": 4,
+    "description": "Power + hypertrophy upper/lower.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "upper_power",
+        "exercises": [
+          "barbell_bench_press",
+          "barbell_row",
+          "overhead_press"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "lower_power",
+        "exercises": [
+          "barbell_back_squat",
+          "romanian_deadlift"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "upper_hypertrophy",
+        "exercises": [
+          "incline_dumbbell_press",
+          "lat_pulldown",
+          "lateral_raise",
+          "barbell_curl"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "lower_hypertrophy",
+        "exercises": [
+          "leg_press",
+          "leg_curl",
+          "walking_lunge",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "calisthenics",
+    "name": "Calisthenics",
+    "days_per_week": 4,
+    "description": "Bodyweight skills and strength.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "push",
+        "exercises": [
+          "push_up",
+          "dips",
+          "pike_push_up",
+          "triceps_pushdown"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "pull",
+        "exercises": [
+          "pull_up",
+          "inverted_row",
+          "face_pull",
+          "barbell_curl"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "legs",
+        "exercises": [
+          "goblet_squat",
+          "bulgarian_split_squat",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "push_up",
+          "pull_up",
+          "walking_lunge"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "531",
+    "name": "5/3/1 Style",
+    "days_per_week": 4,
+    "description": "Strength-biased main lifts.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "squat",
+        "exercises": [
+          "barbell_back_squat",
+          "leg_press",
+          "leg_curl"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "bench",
+        "exercises": [
+          "barbell_bench_press",
+          "incline_dumbbell_press",
+          "triceps_pushdown"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "deadlift",
+        "exercises": [
+          "deadlift",
+          "romanian_deadlift",
+          "hip_thrust"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "press",
+        "exercises": [
+          "overhead_press",
+          "lateral_raise",
+          "barbell_row"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "conjugate",
+    "name": "Conjugate (4-day)",
+    "days_per_week": 4,
+    "description": "Max effort + dynamic effort rotation.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "max_effort_upper",
+        "exercises": [
+          "barbell_bench_press",
+          "barbell_row"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "max_effort_lower",
+        "exercises": [
+          "barbell_back_squat",
+          "deadlift"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "dynamic_upper",
+        "exercises": [
+          "dumbbell_bench_press",
+          "lat_pulldown",
+          "face_pull"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "dynamic_lower",
+        "exercises": [
+          "front_squat",
+          "leg_press",
+          "standing_calf_raise"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "maintenance_2",
+    "name": "Maintenance (2-day)",
+    "days_per_week": 2,
+    "description": "Minimum effective dose.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "barbell_back_squat",
+          "barbell_bench_press",
+          "barbell_row"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "romanian_deadlift",
+          "overhead_press",
+          "lat_pulldown"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "athlete_5",
+    "name": "Athlete Hybrid (5-day)",
+    "days_per_week": 5,
+    "description": "Strength + conditioning balance.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "lower",
+        "exercises": [
+          "barbell_back_squat",
+          "romanian_deadlift",
+          "walking_lunge"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "barbell_bench_press",
+          "barbell_row",
+          "overhead_press"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "conditioning",
+        "exercises": [
+          "goblet_squat",
+          "push_up",
+          "pull_up"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "lower",
+        "exercises": [
+          "front_squat",
+          "hip_thrust",
+          "leg_curl"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "incline_dumbbell_press",
+          "cable_row",
+          "lateral_raise"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "glute_focus",
+    "name": "Glute Focus (4-day)",
+    "days_per_week": 4,
+    "description": "Posterior chain emphasis.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "glutes",
+        "exercises": [
+          "hip_thrust",
+          "romanian_deadlift",
+          "bulgarian_split_squat"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "barbell_bench_press",
+          "lat_pulldown",
+          "face_pull"
+        ]
+      },
+      {
+        "weekday": 2,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 3,
+        "kind": "training",
+        "split": "glutes",
+        "exercises": [
+          "barbell_back_squat",
+          "leg_press",
+          "walking_lunge"
+        ]
+      },
+      {
+        "weekday": 4,
+        "kind": "training",
+        "split": "upper",
+        "exercises": [
+          "overhead_press",
+          "cable_row",
+          "lateral_raise"
+        ]
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  },
+  {
+    "id": "deload_week",
+    "name": "Deload Week",
+    "days_per_week": 3,
+    "description": "Reduced volume recovery week.",
+    "entries": [
+      {
+        "weekday": 0,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "leg_press",
+          "machine_chest_press",
+          "lat_pulldown"
+        ]
+      },
+      {
+        "weekday": 1,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 2,
+        "kind": "training",
+        "split": "full_body",
+        "exercises": [
+          "goblet_squat",
+          "dumbbell_bench_press",
+          "cable_row"
+        ]
+      },
+      {
+        "weekday": 3,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 4,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 5,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      },
+      {
+        "weekday": 6,
+        "kind": "rest",
+        "split": null,
+        "exercises": []
+      }
+    ]
+  }
+]

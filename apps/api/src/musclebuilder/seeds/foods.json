@@ -1,0 +1,502 @@
+[
+  {
+    "id": "egg_whole",
+    "name": "Whole egg",
+    "serving_g": 100,
+    "kcal": 78,
+    "protein_g": 6,
+    "carbs_g": 0.6,
+    "fat_g": 5.3,
+    "category": "protein"
+  },
+  {
+    "id": "egg_white",
+    "name": "Egg whites",
+    "serving_g": 100,
+    "kcal": 52,
+    "protein_g": 11,
+    "carbs_g": 0.7,
+    "fat_g": 0.2,
+    "category": "protein"
+  },
+  {
+    "id": "chicken_breast",
+    "name": "Chicken breast",
+    "serving_g": 100,
+    "kcal": 165,
+    "protein_g": 31,
+    "carbs_g": 0,
+    "fat_g": 3.6,
+    "category": "protein"
+  },
+  {
+    "id": "turkey_breast",
+    "name": "Turkey breast",
+    "serving_g": 100,
+    "kcal": 135,
+    "protein_g": 30,
+    "carbs_g": 0,
+    "fat_g": 1,
+    "category": "protein"
+  },
+  {
+    "id": "salmon",
+    "name": "Salmon fillet",
+    "serving_g": 100,
+    "kcal": 208,
+    "protein_g": 20,
+    "carbs_g": 0,
+    "fat_g": 13,
+    "category": "protein"
+  },
+  {
+    "id": "tuna_canned",
+    "name": "Canned tuna",
+    "serving_g": 100,
+    "kcal": 116,
+    "protein_g": 26,
+    "carbs_g": 0,
+    "fat_g": 1,
+    "category": "protein"
+  },
+  {
+    "id": "ground_beef_lean",
+    "name": "Lean ground beef",
+    "serving_g": 100,
+    "kcal": 250,
+    "protein_g": 26,
+    "carbs_g": 0,
+    "fat_g": 15,
+    "category": "protein"
+  },
+  {
+    "id": "whey_isolate",
+    "name": "Whey protein isolate",
+    "serving_g": 100,
+    "kcal": 120,
+    "protein_g": 27,
+    "carbs_g": 2,
+    "fat_g": 1,
+    "category": "protein"
+  },
+  {
+    "id": "greek_yogurt",
+    "name": "Greek yogurt 0%",
+    "serving_g": 100,
+    "kcal": 59,
+    "protein_g": 10,
+    "carbs_g": 3.6,
+    "fat_g": 0.4,
+    "category": "protein"
+  },
+  {
+    "id": "cottage_cheese",
+    "name": "Cottage cheese",
+    "serving_g": 100,
+    "kcal": 98,
+    "protein_g": 11,
+    "carbs_g": 3.4,
+    "fat_g": 4.3,
+    "category": "protein"
+  },
+  {
+    "id": "tofu_firm",
+    "name": "Firm tofu",
+    "serving_g": 100,
+    "kcal": 144,
+    "protein_g": 15,
+    "carbs_g": 3,
+    "fat_g": 8,
+    "category": "protein"
+  },
+  {
+    "id": "lentils_cooked",
+    "name": "Cooked lentils",
+    "serving_g": 100,
+    "kcal": 116,
+    "protein_g": 9,
+    "carbs_g": 20,
+    "fat_g": 0.4,
+    "category": "protein"
+  },
+  {
+    "id": "oats_rolled",
+    "name": "Rolled oats",
+    "serving_g": 100,
+    "kcal": 389,
+    "protein_g": 17,
+    "carbs_g": 66,
+    "fat_g": 7,
+    "category": "carb"
+  },
+  {
+    "id": "white_rice",
+    "name": "White rice cooked",
+    "serving_g": 100,
+    "kcal": 130,
+    "protein_g": 2.7,
+    "carbs_g": 28,
+    "fat_g": 0.3,
+    "category": "carb"
+  },
+  {
+    "id": "brown_rice",
+    "name": "Brown rice cooked",
+    "serving_g": 100,
+    "kcal": 112,
+    "protein_g": 2.6,
+    "carbs_g": 24,
+    "fat_g": 0.9,
+    "category": "carb"
+  },
+  {
+    "id": "sweet_potato",
+    "name": "Sweet potato",
+    "serving_g": 100,
+    "kcal": 86,
+    "protein_g": 1.6,
+    "carbs_g": 20,
+    "fat_g": 0.1,
+    "category": "carb"
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "serving_g": 100,
+    "kcal": 77,
+    "protein_g": 2,
+    "carbs_g": 17,
+    "fat_g": 0.1,
+    "category": "carb"
+  },
+  {
+    "id": "pasta_cooked",
+    "name": "Pasta cooked",
+    "serving_g": 100,
+    "kcal": 131,
+    "protein_g": 5,
+    "carbs_g": 25,
+    "fat_g": 1.1,
+    "category": "carb"
+  },
+  {
+    "id": "bread_whole",
+    "name": "Whole wheat bread",
+    "serving_g": 100,
+    "kcal": 247,
+    "protein_g": 13,
+    "carbs_g": 41,
+    "fat_g": 3.4,
+    "category": "carb"
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "serving_g": 100,
+    "kcal": 89,
+    "protein_g": 1.1,
+    "carbs_g": 23,
+    "fat_g": 0.3,
+    "category": "fruit"
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "serving_g": 100,
+    "kcal": 52,
+    "protein_g": 0.3,
+    "carbs_g": 14,
+    "fat_g": 0.2,
+    "category": "fruit"
+  },
+  {
+    "id": "berries_mixed",
+    "name": "Mixed berries",
+    "serving_g": 100,
+    "kcal": 57,
+    "protein_g": 0.7,
+    "carbs_g": 14,
+    "fat_g": 0.3,
+    "category": "fruit"
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "serving_g": 100,
+    "kcal": 47,
+    "protein_g": 0.9,
+    "carbs_g": 12,
+    "fat_g": 0.1,
+    "category": "fruit"
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "serving_g": 100,
+    "kcal": 160,
+    "protein_g": 2,
+    "carbs_g": 9,
+    "fat_g": 15,
+    "category": "fat"
+  },
+  {
+    "id": "olive_oil",
+    "name": "Olive oil",
+    "serving_g": 100,
+    "kcal": 884,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 100,
+    "category": "fat"
+  },
+  {
+    "id": "peanut_butter",
+    "name": "Peanut butter",
+    "serving_g": 100,
+    "kcal": 588,
+    "protein_g": 25,
+    "carbs_g": 20,
+    "fat_g": 50,
+    "category": "fat"
+  },
+  {
+    "id": "almonds",
+    "name": "Almonds",
+    "serving_g": 100,
+    "kcal": 579,
+    "protein_g": 21,
+    "carbs_g": 22,
+    "fat_g": 50,
+    "category": "fat"
+  },
+  {
+    "id": "walnuts",
+    "name": "Walnuts",
+    "serving_g": 100,
+    "kcal": 654,
+    "protein_g": 15,
+    "carbs_g": 14,
+    "fat_g": 65,
+    "category": "fat"
+  },
+  {
+    "id": "cheddar",
+    "name": "Cheddar cheese",
+    "serving_g": 100,
+    "kcal": 403,
+    "protein_g": 25,
+    "carbs_g": 1.3,
+    "fat_g": 33,
+    "category": "fat"
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "serving_g": 100,
+    "kcal": 280,
+    "protein_g": 28,
+    "carbs_g": 3,
+    "fat_g": 17,
+    "category": "fat"
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "serving_g": 100,
+    "kcal": 34,
+    "protein_g": 2.8,
+    "carbs_g": 7,
+    "fat_g": 0.4,
+    "category": "veg"
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach",
+    "serving_g": 100,
+    "kcal": 23,
+    "protein_g": 2.9,
+    "carbs_g": 3.6,
+    "fat_g": 0.4,
+    "category": "veg"
+  },
+  {
+    "id": "mixed_salad",
+    "name": "Mixed salad",
+    "serving_g": 100,
+    "kcal": 15,
+    "protein_g": 1.4,
+    "carbs_g": 2.9,
+    "fat_g": 0.2,
+    "category": "veg"
+  },
+  {
+    "id": "protein_bar",
+    "name": "Protein bar",
+    "serving_g": 100,
+    "kcal": 400,
+    "protein_g": 30,
+    "carbs_g": 35,
+    "fat_g": 12,
+    "category": "snack"
+  },
+  {
+    "id": "rice_cakes",
+    "name": "Rice cakes",
+    "serving_g": 100,
+    "kcal": 387,
+    "protein_g": 8,
+    "carbs_g": 82,
+    "fat_g": 2.8,
+    "category": "snack"
+  },
+  {
+    "id": "honey",
+    "name": "Honey",
+    "serving_g": 100,
+    "kcal": 304,
+    "protein_g": 0.3,
+    "carbs_g": 82,
+    "fat_g": 0,
+    "category": "snack"
+  },
+  {
+    "id": "dark_chocolate",
+    "name": "Dark chocolate 85%",
+    "serving_g": 100,
+    "kcal": 598,
+    "protein_g": 7.8,
+    "carbs_g": 46,
+    "fat_g": 43,
+    "category": "snack"
+  },
+  {
+    "id": "milk_whole",
+    "name": "Whole milk",
+    "serving_g": 100,
+    "kcal": 61,
+    "protein_g": 3.2,
+    "carbs_g": 4.8,
+    "fat_g": 3.3,
+    "category": "protein"
+  },
+  {
+    "id": "milk_skim",
+    "name": "Skim milk",
+    "serving_g": 100,
+    "kcal": 34,
+    "protein_g": 3.4,
+    "carbs_g": 5,
+    "fat_g": 0.1,
+    "category": "protein"
+  },
+  {
+    "id": "casein",
+    "name": "Casein protein",
+    "serving_g": 100,
+    "kcal": 360,
+    "protein_g": 78,
+    "carbs_g": 6,
+    "fat_g": 2,
+    "category": "protein"
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa cooked",
+    "serving_g": 100,
+    "kcal": 120,
+    "protein_g": 4.4,
+    "carbs_g": 21,
+    "fat_g": 1.9,
+    "category": "carb"
+  },
+  {
+    "id": "bagel",
+    "name": "Bagel",
+    "serving_g": 100,
+    "kcal": 250,
+    "protein_g": 10,
+    "carbs_g": 48,
+    "fat_g": 1.5,
+    "category": "carb"
+  },
+  {
+    "id": "granola",
+    "name": "Granola",
+    "serving_g": 100,
+    "kcal": 471,
+    "protein_g": 10,
+    "carbs_g": 64,
+    "fat_g": 20,
+    "category": "snack"
+  },
+  {
+    "id": "beef_jerky",
+    "name": "Beef jerky",
+    "serving_g": 100,
+    "kcal": 410,
+    "protein_g": 33,
+    "carbs_g": 11,
+    "fat_g": 26,
+    "category": "protein"
+  },
+  {
+    "id": "hummus",
+    "name": "Hummus",
+    "serving_g": 100,
+    "kcal": 166,
+    "protein_g": 8,
+    "carbs_g": 14,
+    "fat_g": 10,
+    "category": "snack"
+  },
+  {
+    "id": "edamame",
+    "name": "Edamame",
+    "serving_g": 100,
+    "kcal": 121,
+    "protein_g": 12,
+    "carbs_g": 9,
+    "fat_g": 5,
+    "category": "protein"
+  },
+  {
+    "id": "shrimp",
+    "name": "Shrimp",
+    "serving_g": 100,
+    "kcal": 99,
+    "protein_g": 24,
+    "carbs_g": 0.2,
+    "fat_g": 0.3,
+    "category": "protein"
+  },
+  {
+    "id": "pork_tenderloin",
+    "name": "Pork tenderloin",
+    "serving_g": 100,
+    "kcal": 143,
+    "protein_g": 26,
+    "carbs_g": 0,
+    "fat_g": 3.5,
+    "category": "protein"
+  },
+  {
+    "id": "cod",
+    "name": "Cod",
+    "serving_g": 100,
+    "kcal": 82,
+    "protein_g": 18,
+    "carbs_g": 0,
+    "fat_g": 0.7,
+    "category": "protein"
+  },
+  {
+    "id": "coconut_oil",
+    "name": "Coconut oil",
+    "serving_g": 100,
+    "kcal": 862,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 100,
+    "category": "fat"
+  }
+]

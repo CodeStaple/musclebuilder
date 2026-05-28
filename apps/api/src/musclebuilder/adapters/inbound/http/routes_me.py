@@ -81,3 +81,25 @@ async def set_gym_profile(body: GymProfileRequest, user_id: UUID = Depends(get_c
     repo = SqlUserRepo(session)
     profile = GymProfile(user_id=user_id, available_equipment_ids=tuple(body.available_equipment_ids))
     return await repo.set_gym_profile(profile)
+
+
+class PresetRequest(BaseModel):
+    preset_id: str
+
+
+@router.put("/gym-profile/preset")
+async def set_gym_profile_preset(
+    body: PresetRequest,
+    user_id: UUID = Depends(get_current_user_id),
+    session: AsyncSession = Depends(get_session),
+):
+    from musclebuilder.application import catalogs
+    from fastapi import HTTPException
+
+    preset = catalogs.get_equipment_preset(body.preset_id)
+    if not preset:
+        raise HTTPException(404, "Preset not found")
+    repo = SqlUserRepo(session)
+    profile = GymProfile(user_id=user_id, available_equipment_ids=preset.equipment_ids)
+    await repo.set_gym_profile(profile)
+    return {"ok": True, "preset": preset.name, "equipment_count": len(preset.equipment_ids)}

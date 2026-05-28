@@ -1,0 +1,138 @@
+[
+  {
+    "id": "barbell_bench_press",
+    "default_sets": 4,
+    "default_reps": 8,
+    "default_rpe": 8,
+    "default_rest_s": 120,
+    "split_tags": [
+      "push"
+    ],
+    "cues": [
+      "Retract scapula",
+      "Touch chest"
+    ]
+  },
+  {
+    "id": "barbell_back_squat",
+    "default_sets": 4,
+    "default_reps": 6,
+    "default_rpe": 8,
+    "default_rest_s": 180,
+    "split_tags": [
+      "legs"
+    ],
+    "cues": [
+      "Brace core",
+      "Knees track toes"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "default_sets": 3,
+    "default_reps": 5,
+    "default_rpe": 8,
+    "default_rest_s": 180,
+    "split_tags": [
+      "pull",
+      "legs"
+    ],
+    "cues": [
+      "Hinge hips",
+      "Neutral spine"
+    ]
+  },
+  {
+    "id": "overhead_press",
+    "default_sets": 4,
+    "default_reps": 8,
+    "default_rpe": 8,
+    "default_rest_s": 120,
+    "split_tags": [
+      "push"
+    ],
+    "cues": [
+      "Glutes tight"
+    ]
+  },
+  {
+    "id": "barbell_row",
+    "default_sets": 4,
+    "default_reps": 8,
+    "default_rpe": 8,
+    "default_rest_s": 90,
+    "split_tags": [
+      "pull"
+    ],
+    "cues": [
+      "Pull to hip"
+    ]
+  },
+  {
+    "id": "lat_pulldown",
+    "default_sets": 3,
+    "default_reps": 10,
+    "default_rpe": 8,
+    "default_rest_s": 90,
+    "split_tags": [
+      "pull"
+    ],
+    "cues": []
+  },
+  {
+    "id": "romanian_deadlift",
+    "default_sets": 3,
+    "default_reps": 10,
+    "default_rpe": 8,
+    "default_rest_s": 120,
+    "split_tags": [
+      "legs",
+      "pull"
+    ],
+    "cues": []
+  },
+  {
+    "id": "leg_press",
+    "default_sets": 3,
+    "default_reps": 12,
+    "default_rpe": 8,
+    "default_rest_s": 90,
+    "split_tags": [
+      "legs"
+    ],
+    "cues": []
+  },
+  {
+    "id": "lateral_raise",
+    "default_sets": 3,
+    "default_reps": 15,
+    "default_rpe": 8,
+    "default_rest_s": 60,
+    "split_tags": [
+      "push"
+    ],
+    "cues": []
+  },
+  {
+    "id": "barbell_curl",
+    "default_sets": 3,
+    "default_reps": 12,
+    "default_rpe": 8,
+    "default_rest_s": 60,
+    "split_tags": [
+      "pull"
+    ],
+    "cues": []
+  },
+  {
+    "id": "triceps_pushdown",
+    "default_sets": 3,
+    "default_reps": 12,
+    "default_rpe": 8,
+    "default_rest_s": 60,
+    "split_tags": [
+      "push"
+    ],
+    "cues": []
+  }
+]

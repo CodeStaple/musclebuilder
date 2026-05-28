@@ -89,4 +89,47 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_today_log",
+            "description": "Get today's workout sets and meals logged so far",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "log_food",
+            "description": "Log food by id and grams",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "food_id": {"type": "string"},
+                    "grams": {"type": "number"},
+                },
+                "required": ["food_id", "grams"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "suggest_day_workout",
+            "description": "Suggest today's workout based on heatmap and history (no AI)",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "suggest_next_set",
+            "description": "Suggest next set weight/reps for an exercise",
+            "parameters": {
+                "type": "object",
+                "properties": {"exercise_id": {"type": "string"}},
+                "required": ["exercise_id"],
+            },
+        },
+    },
 ]

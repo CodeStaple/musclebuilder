@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from uuid import UUID
 
 from passlib.context import CryptContext
@@ -9,12 +9,17 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from musclebuilder.adapters.outbound.db.models import (
+    ChatMessageModel,
+    ChatSessionModel,
     GoalModel,
     GymProfileModel,
+    HydrationLogModel,
+    NutritionEntryModel,
     SetLogModel,
     UserModel,
     WorkoutSessionModel,
 )
+from musclebuilder.domain.nutrition import HydrationLog, NutritionEntry
 from musclebuilder.domain.schedule import ScheduleEntry, WeekPlan
 from musclebuilder.domain.user import Goal, GymProfile, User
 from musclebuilder.domain.workout import SetLog, WorkoutSession
@@ -181,3 +186,247 @@ class SqlWorkoutRepo:
             stimulus = set_log_to_muscle_stimulus(set_log, exercise)
             events.append((sl.completed_at, ex.name, ex.id, sl.set_index, stimulus))
         return events
+
+    async def list_sets_for_user(self, user_id: UUID, from_dt: datetime) -> list[dict]:
+        q = (
+            select(SetLogModel, WorkoutSessionModel)
+            .join(WorkoutSessionModel, SetLogModel.session_id == WorkoutSessionModel.id)
+            .where(WorkoutSessionModel.user_id == user_id, SetLogModel.completed_at >= from_dt)
+            .order_by(SetLogModel.completed_at.desc())
+        )
+        r = await self.session.execute(q)
+        return [
+            {
+                "exercise_id": sl.exercise_id,
+                "reps": sl.reps,
+                "weight_kg": sl.weight_kg,
+                "rpe": sl.rpe,
+                "completed_at": sl.completed_at,
+                "session_id": str(sl.session_id),
+            }
+            for sl, _ in r.all()
+        ]
+
+    async def list_sets_for_session(self, session_id: UUID) -> list[SetLog]:
+        r = await self.session.execute(
+            select(SetLogModel).where(SetLogModel.session_id == session_id).order_by(SetLogModel.set_index)
+        )
+        return [
+            SetLog(
+                id=m.id, session_id=m.session_id, exercise_id=m.exercise_id, set_index=m.set_index,
+                reps=m.reps, weight_kg=m.weight_kg, rpe=m.rpe, completed_at=m.completed_at,
+            )
+            for m in r.scalars()
+        ]
+
+    async def update_set(self, session_id: UUID, set_index: int, **fields) -> SetLog | None:
+        r = await self.session.execute(
+            select(SetLogModel).where(SetLogModel.session_id == session_id, SetLogModel.set_index == set_index)
+        )
+        m = r.scalar_one_or_none()
+        if not m:
+            return None
+        for k, v in fields.items():
+            if hasattr(m, k) and v is not None:
+                setattr(m, k, v)
+        await self.session.commit()
+        await self.session.refresh(m)
+        return SetLog(
+            id=m.id, session_id=m.session_id, exercise_id=m.exercise_id, set_index=m.set_index,
+            reps=m.reps, weight_kg=m.weight_kg, rpe=m.rpe, completed_at=m.completed_at,
+        )
+
+    async def delete_set(self, session_id: UUID, set_index: int) -> bool:
+        r = await self.session.execute(
+            select(SetLogModel).where(SetLogModel.session_id == session_id, SetLogModel.set_index == set_index)
+        )
+        m = r.scalar_one_or_none()
+        if not m:
+            return False
+        await self.session.delete(m)
+        await self.session.commit()
+        return True
+
+    async def recent_exercise_ids(self, user_id: UUID, limit: int = 10) -> list[str]:
+        sets = await self.list_sets_for_user(user_id, datetime.now(timezone.utc) - timedelta(days=30))
+        seen: list[str] = []
+        for s in sets:
+            eid = s["exercise_id"]
+            if eid not in seen:
+                seen.append(eid)
+            if len(seen) >= limit:
+                break
+        return seen
+
+    async def last_sets_for_exercise(
+        self, user_id: UUID, exercise_id: str, limit: int = 3
+    ) -> list[dict]:
+        q = (
+            select(SetLogModel)
+            .join(WorkoutSessionModel, SetLogModel.session_id == WorkoutSessionModel.id)
+            .where(
+                WorkoutSessionModel.user_id == user_id,
+                SetLogModel.exercise_id == exercise_id,
+            )
+            .order_by(SetLogModel.completed_at.desc())
+            .limit(limit)
+        )
+        r = await self.session.execute(q)
+        return [
+            {
+                "reps": sl.reps,
+                "weight_kg": sl.weight_kg,
+                "rpe": sl.rpe,
+                "completed_at": sl.completed_at.isoformat(),
+            }
+            for sl in r.scalars()
+        ]
+
+
+class SqlNutritionRepo:
+    def __init__(self, session: AsyncSession):
+        self.session = session
+
+    async def log_entry(self, entry: NutritionEntry) -> NutritionEntry:
+        m = NutritionEntryModel(
+            user_id=entry.user_id,
+            food_item_id=entry.food_item_id,
+            grams=entry.grams,
+            logged_at=entry.logged_at,
+            source=entry.source,
+            image_url=entry.image_url,
+        )
+        self.session.add(m)
+        await self.session.commit()
+        await self.session.refresh(m)
+        return NutritionEntry(
+            id=m.id, user_id=m.user_id, food_item_id=m.food_item_id, grams=m.grams,
+            logged_at=m.logged_at, source=m.source, image_url=m.image_url,
+        )
+
+    async def list_entries(self, user_id: UUID, day: date) -> list[NutritionEntry]:
+        start = datetime.combine(day, datetime.min.time()).replace(tzinfo=timezone.utc)
+        end = start + timedelta(days=1)
+        r = await self.session.execute(
+            select(NutritionEntryModel).where(
+                NutritionEntryModel.user_id == user_id,
+                NutritionEntryModel.logged_at >= start,
+                NutritionEntryModel.logged_at < end,
+            )
+        )
+        return [
+            NutritionEntry(
+                id=m.id, user_id=m.user_id, food_item_id=m.food_item_id, grams=m.grams,
+                logged_at=m.logged_at, source=m.source,
+            )
+            for m in r.scalars()
+        ]
+
+    async def delete_entry(self, entry_id: UUID, user_id: UUID) -> bool:
+        r = await self.session.execute(
+            select(NutritionEntryModel).where(NutritionEntryModel.id == entry_id, NutritionEntryModel.user_id == user_id)
+        )
+        m = r.scalar_one_or_none()
+        if not m:
+            return False
+        await self.session.delete(m)
+        await self.session.commit()
+        return True
+
+    async def update_entry(self, entry_id: UUID, user_id: UUID, grams: float) -> NutritionEntry | None:
+        r = await self.session.execute(
+            select(NutritionEntryModel).where(NutritionEntryModel.id == entry_id, NutritionEntryModel.user_id == user_id)
+        )
+        m = r.scalar_one_or_none()
+        if not m:
+            return None
+        m.grams = grams
+        await self.session.commit()
+        await self.session.refresh(m)
+        return NutritionEntry(
+            id=m.id, user_id=m.user_id, food_item_id=m.food_item_id, grams=m.grams, logged_at=m.logged_at, source=m.source,
+        )
+
+    async def log_hydration(self, log: HydrationLog) -> HydrationLog:
+        m = HydrationLogModel(user_id=log.user_id, ml=log.ml, logged_at=log.logged_at)
+        self.session.add(m)
+        await self.session.commit()
+        await self.session.refresh(m)
+        return HydrationLog(id=m.id, user_id=m.user_id, ml=m.ml, logged_at=m.logged_at)
+
+    async def list_hydration(self, user_id: UUID, day: date) -> list[HydrationLog]:
+        start = datetime.combine(day, datetime.min.time()).replace(tzinfo=timezone.utc)
+        end = start + timedelta(days=1)
+        r = await self.session.execute(
+            select(HydrationLogModel).where(
+                HydrationLogModel.user_id == user_id,
+                HydrationLogModel.logged_at >= start,
+                HydrationLogModel.logged_at < end,
+            )
+        )
+        return [HydrationLog(id=m.id, user_id=m.user_id, ml=m.ml, logged_at=m.logged_at) for m in r.scalars()]
+
+    async def delete_last_hydration(self, user_id: UUID, day: date) -> bool:
+        logs = await self.list_hydration(user_id, day)
+        if not logs:
+            return False
+        last = max(logs, key=lambda x: x.logged_at)
+        r = await self.session.execute(select(HydrationLogModel).where(HydrationLogModel.id == last.id))
+        m = r.scalar_one_or_none()
+        if not m:
+            return False
+        await self.session.delete(m)
+        await self.session.commit()
+        return True
+
+
+class SqlChatRepo:
+    def __init__(self, session: AsyncSession):
+        self.session = session
+
+    async def create_session(self, user_id: UUID) -> UUID:
+        m = ChatSessionModel(user_id=user_id)
+        self.session.add(m)
+        await self.session.commit()
+        await self.session.refresh(m)
+        return m.id
+
+    async def add_message(self, session_id: UUID, role: str, content: str, **kwargs) -> None:
+        m = ChatMessageModel(
+            session_id=session_id,
+            role=role,
+            content=content,
+            reasoning=kwargs.get("reasoning"),
+            tool_calls=kwargs.get("tool_calls"),
+            tokens_in=kwargs.get("tokens_in"),
+            tokens_out=kwargs.get("tokens_out"),
+        )
+        self.session.add(m)
+        await self.session.commit()
+
+    async def list_messages(self, session_id: UUID, cursor: str | None, limit: int) -> tuple[list, str | None]:
+        r = await self.session.execute(
+            select(ChatMessageModel)
+            .where(ChatMessageModel.session_id == session_id)
+            .order_by(ChatMessageModel.created_at)
+            .limit(limit)
+        )
+        msgs = [
+            {"role": m.role, "content": m.content, "reasoning": m.reasoning, "tool_calls": m.tool_calls}
+            for m in r.scalars()
+        ]
+        return msgs, None
+
+    async def list_sessions(self, user_id: UUID) -> list[dict]:
+        r = await self.session.execute(
+            select(ChatSessionModel).where(ChatSessionModel.user_id == user_id).order_by(ChatSessionModel.created_at.desc())
+        )
+        return [{"id": str(m.id), "summary": m.summary, "created_at": m.created_at.isoformat()} for m in r.scalars()]
+
+    async def delete_session(self, session_id: UUID) -> None:
+        await self.session.execute(ChatMessageModel.__table__.delete().where(ChatMessageModel.session_id == session_id))
+        r = await self.session.execute(select(ChatSessionModel).where(ChatSessionModel.id == session_id))
+        m = r.scalar_one_or_none()
+        if m:
+            await self.session.delete(m)
+        await self.session.commit()

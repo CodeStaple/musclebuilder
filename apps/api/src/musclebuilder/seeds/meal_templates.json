@@ -1,0 +1,410 @@
+[
+  {
+    "id": "high_protein_breakfast",
+    "name": "High-protein breakfast",
+    "kcal": 520,
+    "protein_g": 48,
+    "carbs_g": 35,
+    "fat_g": 18,
+    "foods": [
+      {
+        "food_id": "egg_whole",
+        "grams": 150
+      },
+      {
+        "food_id": "oats_rolled",
+        "grams": 60
+      },
+      {
+        "food_id": "banana",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "cut_lunch",
+    "name": "Cut lunch bowl",
+    "kcal": 450,
+    "protein_g": 45,
+    "carbs_g": 40,
+    "fat_g": 12,
+    "foods": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 180
+      },
+      {
+        "food_id": "brown_rice",
+        "grams": 150
+      },
+      {
+        "food_id": "broccoli",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "pre_workout_snack",
+    "name": "Pre-workout snack",
+    "kcal": 280,
+    "protein_g": 25,
+    "carbs_g": 35,
+    "fat_g": 5,
+    "foods": [
+      {
+        "food_id": "greek_yogurt",
+        "grams": 200
+      },
+      {
+        "food_id": "banana",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "post_workout_shake",
+    "name": "Post-workout shake",
+    "kcal": 380,
+    "protein_g": 40,
+    "carbs_g": 45,
+    "fat_g": 4,
+    "foods": [
+      {
+        "food_id": "whey_isolate",
+        "grams": 35
+      },
+      {
+        "food_id": "banana",
+        "grams": 120
+      },
+      {
+        "food_id": "milk_skim",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "bulk_dinner",
+    "name": "Bulk dinner",
+    "kcal": 750,
+    "protein_g": 50,
+    "carbs_g": 80,
+    "fat_g": 22,
+    "foods": [
+      {
+        "food_id": "ground_beef_lean",
+        "grams": 200
+      },
+      {
+        "food_id": "white_rice",
+        "grams": 250
+      },
+      {
+        "food_id": "avocado",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "mediterranean_lunch",
+    "name": "Mediterranean lunch",
+    "kcal": 520,
+    "protein_g": 38,
+    "carbs_g": 45,
+    "fat_g": 20,
+    "foods": [
+      {
+        "food_id": "salmon",
+        "grams": 150
+      },
+      {
+        "food_id": "quinoa",
+        "grams": 150
+      },
+      {
+        "food_id": "mixed_salad",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "vegetarian_bowl",
+    "name": "Vegetarian protein bowl",
+    "kcal": 480,
+    "protein_g": 32,
+    "carbs_g": 55,
+    "fat_g": 14,
+    "foods": [
+      {
+        "food_id": "tofu_firm",
+        "grams": 200
+      },
+      {
+        "food_id": "lentils_cooked",
+        "grams": 150
+      },
+      {
+        "food_id": "spinach",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "overnight_oats",
+    "name": "Overnight oats",
+    "kcal": 420,
+    "protein_g": 28,
+    "carbs_g": 55,
+    "fat_g": 12,
+    "foods": [
+      {
+        "food_id": "oats_rolled",
+        "grams": 80
+      },
+      {
+        "food_id": "greek_yogurt",
+        "grams": 150
+      },
+      {
+        "food_id": "berries_mixed",
+        "grams": 100
+      }
+    ]
+  },
+  {
+    "id": "tuna_salad",
+    "name": "Tuna salad wrap",
+    "kcal": 390,
+    "protein_g": 42,
+    "carbs_g": 30,
+    "fat_g": 10,
+    "foods": [
+      {
+        "food_id": "tuna_canned",
+        "grams": 150
+      },
+      {
+        "food_id": "bread_whole",
+        "grams": 80
+      },
+      {
+        "food_id": "mixed_salad",
+        "grams": 80
+      }
+    ]
+  },
+  {
+    "id": "steak_and_potato",
+    "name": "Steak & potato",
+    "kcal": 680,
+    "protein_g": 48,
+    "carbs_g": 55,
+    "fat_g": 28,
+    "foods": [
+      {
+        "food_id": "ground_beef_lean",
+        "grams": 180
+      },
+      {
+        "food_id": "sweet_potato",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "light_dinner",
+    "name": "Light dinner",
+    "kcal": 320,
+    "protein_g": 40,
+    "carbs_g": 15,
+    "fat_g": 10,
+    "foods": [
+      {
+        "food_id": "cod",
+        "grams": 200
+      },
+      {
+        "food_id": "broccoli",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "snack_plate",
+    "name": "Snack plate",
+    "kcal": 350,
+    "protein_g": 20,
+    "carbs_g": 25,
+    "fat_g": 20,
+    "foods": [
+      {
+        "food_id": "cottage_cheese",
+        "grams": 150
+      },
+      {
+        "food_id": "almonds",
+        "grams": 30
+      },
+      {
+        "food_id": "apple",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "pasta_meal",
+    "name": "Chicken pasta",
+    "kcal": 620,
+    "protein_g": 45,
+    "carbs_g": 75,
+    "fat_g": 14,
+    "foods": [
+      {
+        "food_id": "chicken_breast",
+        "grams": 160
+      },
+      {
+        "food_id": "pasta_cooked",
+        "grams": 250
+      }
+    ]
+  },
+  {
+    "id": "rice_bowl",
+    "name": "Rice & eggs bowl",
+    "kcal": 550,
+    "protein_g": 28,
+    "carbs_g": 70,
+    "fat_g": 16,
+    "foods": [
+      {
+        "food_id": "white_rice",
+        "grams": 200
+      },
+      {
+        "food_id": "egg_whole",
+        "grams": 150
+      }
+    ]
+  },
+  {
+    "id": "casein_before_bed",
+    "name": "Casein before bed",
+    "kcal": 280,
+    "protein_g": 35,
+    "carbs_g": 15,
+    "fat_g": 8,
+    "foods": [
+      {
+        "food_id": "casein",
+        "grams": 40
+      },
+      {
+        "food_id": "peanut_butter",
+        "grams": 15
+      }
+    ]
+  },
+  {
+    "id": "jerky_carbs",
+    "name": "Jerky + carbs",
+    "kcal": 400,
+    "protein_g": 35,
+    "carbs_g": 45,
+    "fat_g": 8,
+    "foods": [
+      {
+        "food_id": "beef_jerky",
+        "grams": 60
+      },
+      {
+        "food_id": "rice_cakes",
+        "grams": 40
+      }
+    ]
+  },
+  {
+    "id": "shrimp_stirfry",
+    "name": "Shrimp stir-fry",
+    "kcal": 420,
+    "protein_g": 38,
+    "carbs_g": 40,
+    "fat_g": 10,
+    "foods": [
+      {
+        "food_id": "shrimp",
+        "grams": 180
+      },
+      {
+        "food_id": "white_rice",
+        "grams": 150
+      },
+      {
+        "food_id": "broccoli",
+        "grams": 120
+      }
+    ]
+  },
+  {
+    "id": "turkey_meal_prep",
+    "name": "Turkey meal prep",
+    "kcal": 500,
+    "protein_g": 48,
+    "carbs_g": 45,
+    "fat_g": 12,
+    "foods": [
+      {
+        "food_id": "turkey_breast",
+        "grams": 200
+      },
+      {
+        "food_id": "sweet_potato",
+        "grams": 180
+      }
+    ]
+  },
+  {
+    "id": "protein_oats",
+    "name": "Protein oats",
+    "kcal": 450,
+    "protein_g": 35,
+    "carbs_g": 50,
+    "fat_g": 10,
+    "foods": [
+      {
+        "food_id": "oats_rolled",
+        "grams": 70
+      },
+      {
+        "food_id": "whey_isolate",
+        "grams": 30
+      },
+      {
+        "food_id": "milk_skim",
+        "grams": 200
+      }
+    ]
+  },
+  {
+    "id": "hummus_plate",
+    "name": "Hummus & veg plate",
+    "kcal": 380,
+    "protein_g": 18,
+    "carbs_g": 40,
+    "fat_g": 18,
+    "foods": [
+      {
+        "food_id": "hummus",
+        "grams": 120
+      },
+      {
+        "food_id": "bread_whole",
+        "grams": 60
+      },
+      {
+        "food_id": "mixed_salad",
+        "grams": 150
+      }
+    ]
+  }
+]

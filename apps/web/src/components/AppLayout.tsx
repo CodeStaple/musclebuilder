@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { MobileTabBar } from "@/components/MobileTabBar";
+import { SetupBanner } from "@/components/SetupBanner";
+import { OfflineBanner } from "@/components/OfflineBanner";
 import { cn } from "@/lib/utils";
 
 const ARENA_ROUTES = ["/", "/avatar"];
@@ -42,6 +44,12 @@ export function AppLayout({ children }: { children: ReactNode }) {
           isArena ? "overflow-hidden" : "overflow-auto pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0",
         )}
       >
+        {!isArena && (
+          <>
+            <OfflineBanner />
+            <SetupBanner />
+          </>
+        )}
         <div className={cn("flex min-h-0 flex-1 flex-col", isArena && "h-full")}>{children}</div>
       </main>
 

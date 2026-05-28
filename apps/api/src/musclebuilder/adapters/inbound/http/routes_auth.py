@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from passlib.context import CryptContext
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from musclebuilder.adapters.inbound.http.middleware.auth_jwt import (
@@ -23,8 +23,8 @@ pwd = CryptContext(schemes=["argon2"], deprecated="auto")
 
 class SignupRequest(BaseModel):
     email: EmailStr
-    password: str
-    name: str
+    password: str = Field(min_length=8, max_length=128)
+    name: str = Field(min_length=1, max_length=120)
 
 
 class LoginRequest(BaseModel):

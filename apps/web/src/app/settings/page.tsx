@@ -1,9 +1,19 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+import { clearTokens, getToken } from "@/core/api-client";
+import Link from "next/link";
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
+  const router = useRouter();
+  const signedIn = typeof window !== "undefined" && !!getToken();
+
+  const signOut = () => {
+    clearTokens();
+    router.push("/login");
+  };
 
   return (
     <div className="p-6 max-w-2xl space-y-8">
@@ -30,6 +40,16 @@ export default function SettingsPage() {
                     <option value="light">Light</option>
                     <option value="system">System</option>
                   </select>
+                ) : item === "Sign out" ? (
+                  signedIn ? (
+                    <button type="button" onClick={signOut} className="text-xs text-red-400 hover:underline">
+                      Sign out
+                    </button>
+                  ) : (
+                    <Link href="/login" className="text-xs text-red-400 hover:underline">
+                      Sign in
+                    </Link>
+                  )
                 ) : (
                   <span className="text-zinc-600">→</span>
                 )}

@@ -36,3 +36,30 @@ async def get_current_user_id(credentials: HTTPAuthorizationCredentials | None =
     if payload.get("type") != "access":
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token type")
     return UUID(payload["sub"])
+
+
+async def get_user_id_from_device_or_jwt(
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> UUID:
+    """Accept JWT access tokens or iOS device pairing tokens on /health/live/batch."""
+    if not credentials:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    token = credentials.credentials
+    try:
+        payload = decode_token(token, settings.jwt_secret)
+        if payload.get("type") == "access":
+            return UUID(payload["sub"])
+    except HTTPException:
+        pass
+    from sqlalchemy import select
+    from musclebuilder.adapters.outbound.db.models import DevicePairingModel
+    from musclebuilder.adapters.outbound.db.session import SessionLocal
+
+    async with SessionLocal() as session:
+        r = await session.execute(
+            select(DevicePairingModel).where(DevicePairingModel.device_token_hash == token).limit(1)
+        )
+        m = r.scalar_one_or_none()
+        if m:
+            return m.user_id
+    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid device or access token")

@@ -86,3 +86,53 @@ async def delete_workout(session_id: UUID, user_id: UUID = Depends(get_current_u
         raise HTTPException(404, "Session not found")
     await repo.delete_session(session_id)
     return {"ok": True}
+
+
+class PatchSetRequest(BaseModel):
+    reps: int | None = None
+    weight_kg: float | None = None
+    rpe: float | None = None
+
+
+@router.get("/{session_id}/sets")
+async def list_sets(session_id: UUID, user_id: UUID = Depends(get_current_user_id), session: AsyncSession = Depends(get_session)):
+    repo = SqlWorkoutRepo(session)
+    ws = await repo.get_session(session_id)
+    if not ws or ws.user_id != user_id:
+        raise HTTPException(404, "Session not found")
+    return await repo.list_sets_for_session(session_id)
+
+
+@router.patch("/{session_id}/sets/{set_index}")
+async def patch_set(
+    session_id: UUID,
+    set_index: int,
+    body: PatchSetRequest,
+    user_id: UUID = Depends(get_current_user_id),
+    session: AsyncSession = Depends(get_session),
+):
+    repo = SqlWorkoutRepo(session)
+    ws = await repo.get_session(session_id)
+    if not ws or ws.user_id != user_id:
+        raise HTTPException(404, "Session not found")
+    updated = await repo.update_set(session_id, set_index, **body.model_dump(exclude_none=True))
+    if not updated:
+        raise HTTPException(404, "Set not found")
+    return updated
+
+
+@router.delete("/{session_id}/sets/{set_index}")
+async def delete_set(
+    session_id: UUID,
+    set_index: int,
+    user_id: UUID = Depends(get_current_user_id),
+    session: AsyncSession = Depends(get_session),
+):
+    repo = SqlWorkoutRepo(session)
+    ws = await repo.get_session(session_id)
+    if not ws or ws.user_id != user_id:
+        raise HTTPException(404, "Session not found")
+    ok = await repo.delete_set(session_id, set_index)
+    if not ok:
+        raise HTTPException(404, "Set not found")
+    return {"ok": True}

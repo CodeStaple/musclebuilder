@@ -1,0 +1,411 @@
+[
+  {
+    "id": "trick_21s",
+    "category": "intensity",
+    "difficulty": 2,
+    "tempo": "1-0-1-0",
+    "rir_target": 1,
+    "duration_minutes_per_set": 2.5,
+    "best_for_exercises": ["barbell_curl", "dumbbell_curl", "preacher_curl", "leg_extension", "lat_pulldown"],
+    "rep_pattern": [
+      { "label": "Lower half", "count": 7, "tempo": "2-0-1", "intensity_factor": 0.55 },
+      { "label": "Upper half", "count": 7, "tempo": "2-0-1", "intensity_factor": 0.55 },
+      { "label": "Full ROM", "count": 7, "tempo": "2-0-1", "intensity_factor": 0.55 }
+    ],
+    "key_cues": [
+      "Lock the elbow in one fixed position",
+      "Keep half-rep ROM precise — no creeping past midpoint",
+      "On the final 7 full reps embrace the burn, don't shorten ROM"
+    ],
+    "common_mistakes": [
+      "Going too heavy — 50–60% of your 8RM is plenty",
+      "Letting the elbow drift forward, turning curls into a partial shoulder raise",
+      "Rest between phases — 21s is one continuous set"
+    ],
+    "science_summary": "Mechanical tension across the full strength curve via partial ROMs increases metabolic stress and time under tension while keeping CNS demand low.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/26200078/",
+    "video_youtube_id": "Yu5jKjp9WCQ",
+    "muscles_targeted": ["biceps_brachii", "brachialis", "brachioradialis"]
+  },
+  {
+    "id": "trick_rest_pause",
+    "category": "intensity",
+    "difficulty": 3,
+    "tempo": "2-1-1",
+    "rir_target": 0,
+    "duration_minutes_per_set": 3,
+    "best_for_exercises": ["machine_chest_press", "leg_press", "lat_pulldown", "shoulder_press", "leg_extension"],
+    "rep_pattern": [
+      { "label": "Top set", "count": 8, "tempo": "2-1-1", "intensity_factor": 0.85, "rest_after_s": 15 },
+      { "label": "Pause 1", "count": 3, "tempo": "2-0-1", "intensity_factor": 0.85, "rest_after_s": 15 },
+      { "label": "Pause 2", "count": 2, "tempo": "2-0-1", "intensity_factor": 0.85, "rest_after_s": 15 },
+      { "label": "Pause 3", "count": 1, "tempo": "2-0-1", "intensity_factor": 0.85 }
+    ],
+    "key_cues": [
+      "Re-rack the weight, breathe deeply 4–6 times",
+      "Stay seated/in position — quick reset only",
+      "Match form quality of your first cluster"
+    ],
+    "common_mistakes": [
+      "Stretching the rest past 20 s — that's a regular drop set",
+      "Loading too light — you should fail the second cluster around rep 3",
+      "Using rest-pause on barbell free-weight lifts where setup safety is iffy"
+    ],
+    "science_summary": "High-effort post-failure mini-sets keep high-threshold motor units recruited longer per session, accumulating effective reps near failure.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/29385981/",
+    "video_youtube_id": "rt5sk8O3RPI",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_myoreps",
+    "category": "intensity",
+    "difficulty": 3,
+    "tempo": "1-0-1",
+    "rir_target": 1,
+    "duration_minutes_per_set": 3.5,
+    "best_for_exercises": ["machine_chest_press", "leg_press", "leg_extension", "lat_pulldown", "seated_row", "calf_raise"],
+    "rep_pattern": [
+      { "label": "Activation", "count": 12, "tempo": "1-0-1", "intensity_factor": 0.7, "rest_after_s": 12 },
+      { "label": "Cluster 1", "count": 4, "tempo": "1-0-1", "intensity_factor": 0.7, "rest_after_s": 12 },
+      { "label": "Cluster 2", "count": 4, "tempo": "1-0-1", "intensity_factor": 0.7, "rest_after_s": 12 },
+      { "label": "Cluster 3", "count": 4, "tempo": "1-0-1", "intensity_factor": 0.7, "rest_after_s": 12 },
+      { "label": "Cluster 4", "count": 4, "tempo": "1-0-1", "intensity_factor": 0.7 }
+    ],
+    "key_cues": [
+      "Activation set should land at RIR 1 — count 5–10 deep breaths between mini-sets",
+      "Stop a mini-set if reps drop below 3 in good form",
+      "Best on stable machines so no setup time is lost"
+    ],
+    "common_mistakes": [
+      "Rest > 20 s between clusters — diminishes the effective rep advantage",
+      "Using compound free-weights — too much setup overhead",
+      "Going to absolute failure on the activation set"
+    ],
+    "science_summary": "Borge Fagerli's myo-reps cluster method exposes the muscle to many reps near failure for similar hypertrophy in ~40% less time than straight sets.",
+    "research_url": "https://www.borgefagerli.com/myo-reps-in-english/",
+    "video_youtube_id": "lCJWohBHV4M",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_paused_reps",
+    "category": "form",
+    "difficulty": 2,
+    "tempo": "3-2-1",
+    "rir_target": 2,
+    "duration_minutes_per_set": 2,
+    "best_for_exercises": ["barbell_bench_press", "back_squat", "front_squat", "barbell_row", "deadlift"],
+    "rep_pattern": [
+      { "label": "Eccentric", "count": 1, "tempo": "3-0-0", "intensity_factor": 0.75 },
+      { "label": "Pause", "count": 1, "tempo": "0-2-0", "intensity_factor": 0.75 },
+      { "label": "Concentric", "count": 1, "tempo": "0-0-1", "intensity_factor": 0.75 }
+    ],
+    "key_cues": [
+      "Stay tight during the pause — no relaxing on the chest or in the hole",
+      "Start the concentric without bouncing or repositioning",
+      "Count the pause out loud, 'one-thousand-one, one-thousand-two'"
+    ],
+    "common_mistakes": [
+      "Resting on the chest / floor and using stretch reflex",
+      "Pausing only on the easiest portion of the lift",
+      "Going too heavy — 75–80% of touch-and-go max is plenty"
+    ],
+    "science_summary": "Removing the stretch-shortening cycle forces concentric output to come from active muscle, improving sticking-point strength and bar control.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/30067588/",
+    "video_youtube_id": "vEMzgYDqyDc",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_tempo",
+    "category": "form",
+    "difficulty": 1,
+    "tempo": "3-1-1",
+    "rir_target": 2,
+    "duration_minutes_per_set": 2.5,
+    "best_for_exercises": ["barbell_bench_press", "back_squat", "incline_dumbbell_press", "leg_press"],
+    "rep_pattern": [
+      { "label": "Eccentric", "count": 1, "tempo": "3-0-0", "intensity_factor": 0.65 },
+      { "label": "Bottom hold", "count": 1, "tempo": "0-1-0", "intensity_factor": 0.65 },
+      { "label": "Concentric", "count": 1, "tempo": "0-0-1", "intensity_factor": 0.65 }
+    ],
+    "key_cues": [
+      "Count the eccentric audibly; this is the slowest you'll go",
+      "Maintain bar path, not just speed",
+      "Use during deloads or technique blocks"
+    ],
+    "common_mistakes": [
+      "Speeding up the eccentric after rep 4 — pick a tempo and hold it",
+      "Loading too heavy and breaking tempo to grind",
+      "Skipping the bottom pause — that's the rebuild cue"
+    ],
+    "science_summary": "Lengthening time under tension at moderate loads stimulates hypertrophy with lower joint stress; useful in deloads and joint-aware blocks.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/26605807/",
+    "video_youtube_id": "8O9-XQ5J7nQ",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_pre_exhaust",
+    "category": "volume",
+    "difficulty": 2,
+    "tempo": "2-0-1",
+    "rir_target": 1,
+    "duration_minutes_per_set": 2,
+    "best_for_exercises": ["barbell_bench_press", "overhead_press", "lat_pulldown"],
+    "rep_pattern": [
+      { "label": "Isolation", "count": 12, "tempo": "2-1-1", "intensity_factor": 0.6, "rest_after_s": 60 },
+      { "label": "Compound", "count": 8, "tempo": "2-0-1", "intensity_factor": 0.75 }
+    ],
+    "key_cues": [
+      "Pick an isolation that mirrors the compound (fly → press, lateral raise → OHP)",
+      "Keep rest short — 60–90 s between isolation and compound",
+      "Drop ~10–15% off your normal compound working load"
+    ],
+    "common_mistakes": [
+      "Fully exhausting yourself on the isolation — leave 1–2 RIR",
+      "Choosing a non-related isolation movement",
+      "Doing pre-exhaust every workout — best as a phase tool, not a constant"
+    ],
+    "science_summary": "Pre-fatiguing the target muscle shifts limiting factor on the compound from synergists to the target, biasing the stimulus.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/22968080/",
+    "video_youtube_id": "0c8jKbsmI3o",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_post_activation",
+    "category": "intensity",
+    "difficulty": 4,
+    "tempo": "1-0-X",
+    "rir_target": 2,
+    "duration_minutes_per_set": 4,
+    "best_for_exercises": ["back_squat", "deadlift", "barbell_bench_press"],
+    "rep_pattern": [
+      { "label": "Heavy single", "count": 1, "tempo": "2-0-X", "intensity_factor": 0.9, "rest_after_s": 240 },
+      { "label": "Explosive set", "count": 5, "tempo": "2-0-X", "intensity_factor": 0.55 }
+    ],
+    "key_cues": [
+      "Heavy primer must be perfect form — no grinders",
+      "Rest 3–5 min between primer and power work",
+      "Stop the power set when bar speed drops"
+    ],
+    "common_mistakes": [
+      "Using PAP on high-fatigue hypertrophy days",
+      "Insufficient rest between primer and explosive set",
+      "Loading the explosive movement too heavy to actually move fast"
+    ],
+    "science_summary": "Post-activation potentiation primes Type-II fibers for a brief power output spike (~5–10 min window) after a heavy contraction.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/19625968/",
+    "video_youtube_id": "GjzbtZHr0H4",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_grip_width",
+    "category": "form",
+    "difficulty": 1,
+    "tempo": "2-0-1",
+    "rir_target": 2,
+    "duration_minutes_per_set": 2,
+    "best_for_exercises": ["barbell_bench_press", "barbell_row", "pull_up", "overhead_press"],
+    "rep_pattern": [
+      { "label": "Working set", "count": 8, "tempo": "2-0-1", "intensity_factor": 0.75 }
+    ],
+    "key_cues": [
+      "Adjust grip by one finger-width at a time",
+      "Track strength on the new grip for 2–3 weeks before judging",
+      "Narrow = more triceps / inner chest, wide = more outer chest / lats"
+    ],
+    "common_mistakes": [
+      "Changing grip every session — never lets a new pattern stick",
+      "Going too narrow on bench — wrist + shoulder strain",
+      "Ignoring shoulder position when widening pulldown grip"
+    ],
+    "science_summary": "Joint angles relative to the bar shift the moment arm for each muscle, redirecting load between synergists without changing the exercise.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/27669192/",
+    "video_youtube_id": "BYKScL2sgCs",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_half_rep",
+    "category": "intensity",
+    "difficulty": 3,
+    "tempo": "2-0-1",
+    "rir_target": 1,
+    "duration_minutes_per_set": 2,
+    "best_for_exercises": ["back_squat", "barbell_bench_press", "deadlift"],
+    "rep_pattern": [
+      { "label": "Partial ROM", "count": 5, "tempo": "2-0-X", "intensity_factor": 0.95 }
+    ],
+    "key_cues": [
+      "Set the safety pins at your sticking point",
+      "Build full-ROM strength first; pin work is a finisher, not a replacement",
+      "Use 105–115% of full-ROM working weight"
+    ],
+    "common_mistakes": [
+      "Treating pin work as a max-out — keep RPE ≤ 9",
+      "Setting pins too high (only at lockout) — minimal carryover",
+      "Skipping warm-up because it's 'just a partial'"
+    ],
+    "science_summary": "Loading specific joint angles strengthens range-of-motion gaps; useful for breaking through plateaus at known sticking points.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/28145404/",
+    "video_youtube_id": "g3sLFB3HZak",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_cluster",
+    "category": "intensity",
+    "difficulty": 4,
+    "tempo": "2-0-X",
+    "rir_target": 1,
+    "duration_minutes_per_set": 4,
+    "best_for_exercises": ["back_squat", "deadlift", "barbell_bench_press", "overhead_press"],
+    "rep_pattern": [
+      { "label": "Single 1", "count": 1, "tempo": "2-0-X", "intensity_factor": 0.88, "rest_after_s": 20 },
+      { "label": "Single 2", "count": 1, "tempo": "2-0-X", "intensity_factor": 0.88, "rest_after_s": 20 },
+      { "label": "Single 3", "count": 1, "tempo": "2-0-X", "intensity_factor": 0.88, "rest_after_s": 20 },
+      { "label": "Single 4", "count": 1, "tempo": "2-0-X", "intensity_factor": 0.88, "rest_after_s": 20 },
+      { "label": "Single 5", "count": 1, "tempo": "2-0-X", "intensity_factor": 0.88 }
+    ],
+    "key_cues": [
+      "Intra-set rest is 15–30 s — keep the bar in your hands or rack",
+      "Speed is the metric: each rep should look like the first",
+      "Treat each single like a max attempt for focus"
+    ],
+    "common_mistakes": [
+      "Letting intra-set rest stretch past 30 s",
+      "Loading so heavy that singles 4–5 turn into grinders",
+      "Forgetting to warm up to cluster load with normal singles"
+    ],
+    "science_summary": "Intra-set rest preserves bar velocity and maintains high motor unit recruitment for a larger total volume at near-max loads.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/24276303/",
+    "video_youtube_id": "5j2EVcfNb38",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_band_accommodating",
+    "category": "form",
+    "difficulty": 3,
+    "tempo": "2-0-X",
+    "rir_target": 2,
+    "duration_minutes_per_set": 2.5,
+    "best_for_exercises": ["barbell_bench_press", "back_squat", "deadlift"],
+    "rep_pattern": [
+      { "label": "Working set", "count": 5, "tempo": "2-0-X", "intensity_factor": 0.55 }
+    ],
+    "key_cues": [
+      "Bar weight ~40–60% of 1RM, bands add 15–30% at lockout",
+      "Drive through the band tension — speed is the goal",
+      "Use on speed days, not max effort"
+    ],
+    "common_mistakes": [
+      "Treating it like a max effort lift — defeats the purpose",
+      "Asymmetric band placement creating uneven lockout",
+      "Skipping the band tension check before each set"
+    ],
+    "science_summary": "Bands match the natural strength curve, demanding accelerated concentric force production where the muscle is mechanically strongest.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/18438216/",
+    "video_youtube_id": "MUiKxAxYZdY",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_deficit",
+    "category": "form",
+    "difficulty": 3,
+    "tempo": "2-0-1",
+    "rir_target": 2,
+    "duration_minutes_per_set": 2,
+    "best_for_exercises": ["deadlift", "romanian_deadlift"],
+    "rep_pattern": [
+      { "label": "Working set", "count": 5, "tempo": "2-0-1", "intensity_factor": 0.7 }
+    ],
+    "key_cues": [
+      "Use 1–3 inch deficit (stand on a plate or platform)",
+      "Maintain neutral spine — lower hips, not your back",
+      "Drop ~10% off your normal deadlift load"
+    ],
+    "common_mistakes": [
+      "Going too deep (>3 inches) and rounding the lower back",
+      "Using snatch grip width without acclimating",
+      "Doing deficits and competition pulls heavy in the same week"
+    ],
+    "science_summary": "Increased range from a deficit overloads the start position, strengthening leg drive and quad engagement off the floor.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/27669192/",
+    "video_youtube_id": "K0lBN-LegRY",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_spoto",
+    "category": "form",
+    "difficulty": 3,
+    "tempo": "2-2-1",
+    "rir_target": 2,
+    "duration_minutes_per_set": 2.5,
+    "best_for_exercises": ["barbell_bench_press"],
+    "rep_pattern": [
+      { "label": "Eccentric", "count": 1, "tempo": "2-0-0", "intensity_factor": 0.8 },
+      { "label": "Hover pause", "count": 1, "tempo": "0-2-0", "intensity_factor": 0.8 },
+      { "label": "Concentric", "count": 1, "tempo": "0-0-1", "intensity_factor": 0.8 }
+    ],
+    "key_cues": [
+      "Pause ~1 inch (2–3 cm) above the chest — do not touch",
+      "Maintain leg drive and arch through the pause",
+      "Count the pause out loud"
+    ],
+    "common_mistakes": [
+      "Touching the chest — converts it to a paused bench",
+      "Loading the bar so heavy the eccentric becomes a fall",
+      "Doing Spoto every bench day — once a week is plenty"
+    ],
+    "science_summary": "Hover pause eliminates stretch-shortening cycle and exposes the off-chest sticking point, a common Achilles heel for benchers.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/30067588/",
+    "video_youtube_id": "fW6oo5Ph_2c",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_silent_set",
+    "category": "form",
+    "difficulty": 1,
+    "tempo": "2-0-1",
+    "rir_target": 2,
+    "duration_minutes_per_set": 1.5,
+    "best_for_exercises": ["back_squat", "deadlift", "barbell_bench_press", "overhead_press"],
+    "rep_pattern": [
+      { "label": "Working set", "count": 6, "tempo": "2-0-1", "intensity_factor": 0.75 }
+    ],
+    "key_cues": [
+      "Brace before un-racking — diaphragm, oblique, glute lock",
+      "Exhale through pursed lips on the concentric, not a gasp",
+      "Listen for foot noise — quiet feet = stable hips"
+    ],
+    "common_mistakes": [
+      "Holding breath through entire set — Valsalva should release at top",
+      "Letting heels lift on squats — keep them grounded",
+      "Slamming weights or clanking plates — masks form breakdown"
+    ],
+    "science_summary": "Bracing protocols + auditory feedback (foot noise, breathing) improve intra-abdominal pressure and force transmission.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/27669192/",
+    "video_youtube_id": "uucj3HwfPiE",
+    "muscles_targeted": []
+  },
+  {
+    "id": "trick_carbs_intra",
+    "category": "nutrition",
+    "difficulty": 1,
+    "tempo": null,
+    "rir_target": null,
+    "duration_minutes_per_set": null,
+    "best_for_exercises": [],
+    "rep_pattern": [],
+    "key_cues": [
+      "Sip 30–60 g of fast carbs (dextrose, maltodextrin, or fruit) per hour over 90 min",
+      "Add 5–10 g EAAs if training fasted",
+      "Hydrate with 500–1000 ml water alongside"
+    ],
+    "common_mistakes": [
+      "Chugging the whole drink in 10 min — GI distress",
+      "Skipping carbs on long leg days then crashing late in session",
+      "Using high-fat shakes intra-workout — slows gastric emptying"
+    ],
+    "science_summary": "Intra-workout carbs maintain blood glucose and preserve glycogen for late-session output during long high-volume sessions.",
+    "research_url": "https://pubmed.ncbi.nlm.nih.gov/14971434/",
+    "video_youtube_id": "AdqrTg_hpEQ",
+    "muscles_targeted": []
+  }
+]

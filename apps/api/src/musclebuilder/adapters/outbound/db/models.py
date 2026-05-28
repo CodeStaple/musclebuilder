@@ -229,6 +229,40 @@ class HealthImportModel(Base):
     status: Mapped[str] = mapped_column(String(50), default="pending")
 
 
+class HealthSampleModel(Base):
+    __tablename__ = "health_samples"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), index=True)
+    sample_type: Mapped[str] = mapped_column(String(50), index=True)
+    value: Mapped[float] = mapped_column(Float)
+    unit: Mapped[str] = mapped_column(String(20))
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    source: Mapped[str] = mapped_column(String(20), default="ios")
+    metadata_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+
+class GarminConnectionModel(Base):
+    __tablename__ = "garmin_connections"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), unique=True, index=True)
+    access_token: Mapped[str] = mapped_column(String(255))
+    access_token_secret: Mapped[str] = mapped_column(String(255))
+    garmin_user_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    connected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class DevicePairingModel(Base):
+    __tablename__ = "device_pairings"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), index=True)
+    device_token_hash: Mapped[str] = mapped_column(String(128))
+    pairing_code: Mapped[str | None] = mapped_column(String(12), nullable=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class AuditLogModel(Base):
     __tablename__ = "audit_logs"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)

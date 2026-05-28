@@ -2,6 +2,14 @@
 export GROQ_API_KEY=""
 export USDA_FDC_API_KEY=""
 
+# Garmin Health API (optional, requires partner approval).
+# Apply: https://developer.garmin.com/health-api/
+# Without these, TCX upload still works; OAuth connect surfaces a friendly error.
+export GARMIN_CONSUMER_KEY=""
+export GARMIN_CONSUMER_SECRET=""
+# Override if your callback URL differs from http://127.0.0.1:8000/health/garmin/callback
+# export GARMIN_CALLBACK_URL=""
+
 # Optional
 export SENTRY_DSN=""
 export SENTRY_DSN_WEB=""

@@ -54,14 +54,38 @@ class S3StorageAdapter:
 
 
 class RedisJobsAdapter:
+    """Bridge between the API and the arq background worker.
+
+    Enqueue goes through arq's own pool (which writes to `arq:queue` as a zset
+    using its expected schema), so the arq worker can dequeue jobs without
+    type errors. We keep our own `job:{id}` hash for human-readable status
+    that the SSE stream endpoint reads from.
+    """
+
     def __init__(self):
         import redis.asyncio as aioredis
         self.redis = aioredis.from_url(settings.redis_url)
+        self._arq_pool = None
+
+    async def _arq(self):
+        if self._arq_pool is None:
+            from arq.connections import RedisSettings, create_pool
+            self._arq_pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
+        return self._arq_pool
 
     async def enqueue(self, name: str, payload: dict) -> str:
+        """Enqueue an arq job. `payload` is passed as the second positional arg
+        to the worker function (signature: `async def fn(ctx, payload: dict)`).
+        """
         job_id = str(uuid.uuid4())
-        await self.redis.hset(f"job:{job_id}", mapping={"name": name, "status": "pending", "payload": json.dumps(payload)})
-        await self.redis.lpush("arq:queue", json.dumps({"job_id": job_id, "name": name, "payload": payload}))
+        # Stamp our own metadata hash first so SSE consumers can look it up.
+        payload_with_job = {**payload, "job_id": job_id}
+        await self.redis.hset(
+            f"job:{job_id}",
+            mapping={"name": name, "status": "pending", "payload": json.dumps(payload_with_job)},
+        )
+        pool = await self._arq()
+        await pool.enqueue_job(name, payload_with_job, _job_id=job_id)
         return job_id
 
     async def get_status(self, job_id: str) -> dict:
