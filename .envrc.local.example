@@ -1,0 +1,19 @@
+# Required secrets — do NOT commit the resulting .envrc.local
+export GROQ_API_KEY=""
+export USDA_FDC_API_KEY=""
+
+# Optional
+export SENTRY_DSN=""
+export SENTRY_DSN_WEB=""
+
+# Optional: disable auto-starting postgres/redis/minio on `cd` (see .envrc)
+# export MB_AUTO_UP=0
+
+# Optional: disable auto-fetching anatomy GLB on `cd` (see .envrc)
+# export MB_AUTO_ANATOMY=0
+
+# Optional: override dev auth secrets or infra (defaults live in .envrc)
+# export JWT_SECRET="..."
+# export REFRESH_TOKEN_SECRET="..."
+# export NEXTAUTH_SECRET="..."
+# export DATABASE_URL="postgresql+asyncpg://..."

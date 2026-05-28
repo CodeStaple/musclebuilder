@@ -1,0 +1,470 @@
+[
+  {
+    "id": "tg_sel700_chest_press",
+    "line": "Selection 700",
+    "name": "Chest Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_chest_press",
+    "primary_muscles": {
+      "pectoralis_lower": 0.85,
+      "pectoralis_upper": 0.55
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.45,
+      "triceps_lateral_head": 0.35
+    },
+    "movement_pattern": "push",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_incline_press",
+    "line": "Selection 700",
+    "name": "Incline Chest Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_incline_press",
+    "primary_muscles": {
+      "pectoralis_upper": 0.9,
+      "anterior_deltoid": 0.5
+    },
+    "secondary_muscles": {
+      "triceps_lateral_head": 0.3
+    },
+    "movement_pattern": "push",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_shoulder_press",
+    "line": "Selection 700",
+    "name": "Shoulder Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_shoulder_press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.85,
+      "lateral_deltoid": 0.45
+    },
+    "secondary_muscles": {
+      "triceps_long_head": 0.4,
+      "upper_trapezius": 0.25
+    },
+    "movement_pattern": "push",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_lat_pulldown",
+    "line": "Selection 700",
+    "name": "Lat Pulldown",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_lat_pulldown",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.9,
+      "teres_major": 0.5
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.35,
+      "rhomboids": 0.3
+    },
+    "movement_pattern": "pull",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_seated_row",
+    "line": "Selection 700",
+    "name": "Seated Row",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_seated_row",
+    "primary_muscles": {
+      "rhomboids": 0.8,
+      "middle_trapezius": 0.7
+    },
+    "secondary_muscles": {
+      "latissimus_dorsi": 0.55,
+      "biceps_brachii": 0.35
+    },
+    "movement_pattern": "pull",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_leg_press",
+    "line": "Selection 700",
+    "name": "Leg Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_leg_press",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.85,
+      "gluteus_maximus": 0.65
+    },
+    "secondary_muscles": {
+      "quadriceps_vastus_lateralis": 0.5
+    },
+    "movement_pattern": "squat",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_leg_extension",
+    "line": "Selection 700",
+    "name": "Leg Extension",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_leg_extension",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.95,
+      "quadriceps_vastus_medialis": 0.7
+    },
+    "secondary_muscles": {},
+    "movement_pattern": "isolation",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_leg_curl",
+    "line": "Selection 700",
+    "name": "Leg Curl",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_leg_curl",
+    "primary_muscles": {
+      "biceps_femoris": 0.85,
+      "semitendinosus": 0.75
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.2
+    },
+    "movement_pattern": "isolation",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_biceps_curl",
+    "line": "Selection 700",
+    "name": "Biceps Curl",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_biceps_curl",
+    "primary_muscles": {
+      "biceps_brachii": 0.9,
+      "brachialis": 0.55
+    },
+    "secondary_muscles": {
+      "forearm_flexors": 0.25
+    },
+    "movement_pattern": "curl",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_triceps_extension",
+    "line": "Selection 700",
+    "name": "Triceps Extension",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_triceps_extension",
+    "primary_muscles": {
+      "triceps_lateral_head": 0.85,
+      "triceps_medial_head": 0.7
+    },
+    "secondary_muscles": {},
+    "movement_pattern": "extension",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_ab_crunch",
+    "line": "Selection 700",
+    "name": "Abdominal Crunch",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_ab_crunch",
+    "primary_muscles": {
+      "rectus_abdominis_upper": 0.85,
+      "rectus_abdominis_lower": 0.55
+    },
+    "secondary_muscles": {
+      "hip_flexors": 0.25
+    },
+    "movement_pattern": "core",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_sel700_rotary_torso",
+    "line": "Selection 700",
+    "name": "Rotary Torso",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_sel700_rotary_torso",
+    "primary_muscles": {
+      "obliques": 0.9,
+      "rectus_abdominis_upper": 0.35
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.2
+    },
+    "movement_pattern": "rotation",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_chest_press",
+    "line": "Artis",
+    "name": "Visio Chest Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_chest_press",
+    "primary_muscles": {
+      "pectoralis_lower": 0.88,
+      "pectoralis_upper": 0.5
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.4,
+      "triceps_lateral_head": 0.35
+    },
+    "movement_pattern": "push",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_shoulder_press",
+    "line": "Artis",
+    "name": "Visio Shoulder Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_shoulder_press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.88,
+      "lateral_deltoid": 0.4
+    },
+    "secondary_muscles": {
+      "triceps_long_head": 0.38
+    },
+    "movement_pattern": "push",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_lat_machine",
+    "line": "Artis",
+    "name": "Visio Lat Machine",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_lat_machine",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.92,
+      "teres_major": 0.45
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.32
+    },
+    "movement_pattern": "pull",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_leg_press",
+    "line": "Artis",
+    "name": "Visio Leg Press",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_leg_press",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.82,
+      "gluteus_maximus": 0.68
+    },
+    "secondary_muscles": {
+      "quadriceps_vastus_medialis": 0.45
+    },
+    "movement_pattern": "squat",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_synchro",
+    "line": "Artis",
+    "name": "Synchro Crossover",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_synchro",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.55,
+      "gluteus_maximus": 0.35
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.25,
+      "hip_flexors": 0.2
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_elliptical",
+    "line": "Artis",
+    "name": "Elliptical",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_elliptical",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.5,
+      "gluteus_maximus": 0.4
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.3,
+      "hip_flexors": 0.25
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_artis_recline_bike",
+    "line": "Artis",
+    "name": "Recline Bike",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_artis_recline_bike",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.65,
+      "quadriceps_vastus_lateralis": 0.45
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.3,
+      "soleus": 0.2
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_kinesis_one",
+    "line": "Kinesis",
+    "name": "Kinesis One",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_kinesis_one",
+    "primary_muscles": {
+      "anterior_deltoid": 0.55,
+      "latissimus_dorsi": 0.5,
+      "pectoralis_upper": 0.45
+    },
+    "secondary_muscles": {
+      "obliques": 0.35,
+      "gluteus_medius": 0.3
+    },
+    "movement_pattern": "multi",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_kinesis_station",
+    "line": "Kinesis",
+    "name": "Kinesis Station",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_kinesis_station",
+    "primary_muscles": {
+      "pectoralis_lower": 0.5,
+      "latissimus_dorsi": 0.55,
+      "gluteus_maximus": 0.4
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.35,
+      "obliques": 0.3
+    },
+    "movement_pattern": "multi",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_kinesis_overhead",
+    "line": "Kinesis",
+    "name": "Kinesis Overhead",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_kinesis_overhead",
+    "primary_muscles": {
+      "anterior_deltoid": 0.75,
+      "upper_trapezius": 0.45
+    },
+    "secondary_muscles": {
+      "serratus_anterior": 0.4,
+      "triceps_long_head": 0.35
+    },
+    "movement_pattern": "push",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_skillmill",
+    "line": "Skillmill",
+    "name": "Skillmill",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_skillmill",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.75,
+      "gluteus_maximus": 0.55
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.45,
+      "hip_flexors": 0.35,
+      "soleus": 0.3
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_skillbike_pro",
+    "line": "Skillbike",
+    "name": "Skillbike Pro",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_skillbike_pro",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.7,
+      "gluteus_maximus": 0.5
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.35,
+      "hip_flexors": 0.25
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_skillrun",
+    "line": "Skillrun",
+    "name": "Skillrun",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_skillrun",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.8,
+      "gluteus_maximus": 0.5
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.5,
+      "hip_flexors": 0.3
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_skillrow",
+    "line": "Skillrow",
+    "name": "Skillrow",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_skillrow",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.65,
+      "biceps_femoris": 0.45
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.4,
+      "rhomboids": 0.35,
+      "gastrocnemius": 0.25
+    },
+    "movement_pattern": "cardio",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_pp_smith_rack",
+    "line": "Power Personal",
+    "name": "Smith Rack",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_pp_smith_rack",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.6,
+      "pectoralis_lower": 0.55,
+      "gluteus_maximus": 0.5
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.35
+    },
+    "movement_pattern": "compound",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_pp_dual_pulley",
+    "line": "Power Personal",
+    "name": "Dual Adjustable Pulley",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_pp_dual_pulley",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.55,
+      "pectoralis_upper": 0.5
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.35,
+      "biceps_brachii": 0.3
+    },
+    "movement_pattern": "multi",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_pp_flat_bench",
+    "line": "Power Personal",
+    "name": "Flat Bench",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_pp_flat_bench",
+    "primary_muscles": {
+      "pectoralis_lower": 0.5,
+      "triceps_lateral_head": 0.35
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.25
+    },
+    "movement_pattern": "accessory",
+    "manufacturer": "Technogym"
+  },
+  {
+    "id": "tg_pp_olympic_rack",
+    "line": "Power Personal",
+    "name": "Olympic Barbell Rack",
+    "image_url": "https://placehold.co/400x300/png?text=Technogym+tg_pp_olympic_rack",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.55,
+      "erector_spinae": 0.45
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.4,
+      "upper_trapezius": 0.3
+    },
+    "movement_pattern": "accessory",
+    "manufacturer": "Technogym"
+  }
+]

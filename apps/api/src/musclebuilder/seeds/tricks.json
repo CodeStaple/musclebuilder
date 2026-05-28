@@ -1,0 +1,92 @@
+[
+  {
+    "id": "trick_21s",
+    "name": "21s",
+    "description": "Perform 7 reps bottom half, 7 top half, 7 full ROM to accumulate time under tension on curls or extensions.",
+    "when_to_use": "When arms plateau on moderate loads"
+  },
+  {
+    "id": "trick_rest_pause",
+    "name": "Rest-Pause",
+    "description": "Take one set to near-failure, rest 15\u201320 seconds, squeeze out 2\u20134 more reps for extra motor unit recruitment.",
+    "when_to_use": "Final set of isolation work when short on time"
+  },
+  {
+    "id": "trick_myoreps",
+    "name": "Myo-Reps",
+    "description": "Activation set to ~1 RIR, then 4\u20135 mini-sets of 3\u20135 reps with 10\u201315 s rest to extend effective reps.",
+    "when_to_use": "Machine exercises with stable setup"
+  },
+  {
+    "id": "trick_paused_reps",
+    "name": "Paused Reps",
+    "description": "Add a 2\u20133 second pause at the hardest point to remove stretch reflex and build control.",
+    "when_to_use": "Main lifts stuck off the chest or out of the hole"
+  },
+  {
+    "id": "trick_tempo",
+    "name": "Tempo Training",
+    "description": "Use 3-1-1 or 4-0-1 tempos to increase time under tension without adding load.",
+    "when_to_use": "Deload weeks or joint-friendly hypertrophy blocks"
+  },
+  {
+    "id": "trick_pre_exhaust",
+    "name": "Pre-Exhaust",
+    "description": "Isolation before compound (e.g. fly before press) to bias chest when triceps limit the press.",
+    "when_to_use": "Chest or shoulders lagging behind synergists"
+  },
+  {
+    "id": "trick_post_activation",
+    "name": "Post-Activation Potentiation",
+    "description": "Heavy single or double before explosive work (e.g. squat before jumps) when well rested.",
+    "when_to_use": "Power days, not high-fatigue hypertrophy sessions"
+  },
+  {
+    "id": "trick_grip_width",
+    "name": "Grip Width Micro-Adjust",
+    "description": "Narrow or widen grip one notch to shift emphasis between triceps, chest, or lats without changing exercise.",
+    "when_to_use": "Stalled barbell bench or row"
+  },
+  {
+    "id": "trick_half_rep",
+    "name": "Half-Reps from Pins",
+    "description": "Partial ROM from safety pins overloads weak ranges on press or squat.",
+    "when_to_use": "Strength emphasis on sticking points"
+  },
+  {
+    "id": "trick_cluster",
+    "name": "Cluster Sets",
+    "description": "Break a heavy set into 2\u20133 singles with 15\u201330 s intra-set rest to maintain bar speed.",
+    "when_to_use": "Strength blocks on Olympic rack movements"
+  },
+  {
+    "id": "trick_band_accommodating",
+    "name": "Band Accommodating Resistance",
+    "description": "Add bands so load increases through ROM, matching strength curve on lockout movements.",
+    "when_to_use": "Speed-strength work on bench or squat"
+  },
+  {
+    "id": "trick_deficit",
+    "name": "Deficit Pulls",
+    "description": "Stand on a plate for deadlifts to increase ROM and demand off the floor.",
+    "when_to_use": "Weak pull from floor"
+  },
+  {
+    "id": "trick_spoto",
+    "name": "Spoto Press",
+    "description": "Pause 1 inch above chest without touching to build control and off-chest strength.",
+    "when_to_use": "Bench sticking point"
+  },
+  {
+    "id": "trick_silent_set",
+    "name": "Silent Set Cues",
+    "description": "Brace before the rep, exhale on exertion, and keep feet quiet to improve force transfer.",
+    "when_to_use": "Any heavy compound when form breaks down"
+  },
+  {
+    "id": "trick_carbs_intra",
+    "name": "Intra-Workout Carbs",
+    "description": "Sip 30\u201360 g carbs/hour on sessions over 90 minutes to sustain high-volume leg days.",
+    "when_to_use": "Long hypertrophy or nSuns-style sessions"
+  }
+]

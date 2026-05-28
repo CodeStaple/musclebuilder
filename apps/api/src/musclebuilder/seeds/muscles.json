@@ -1,0 +1,224 @@
+[
+  {
+    "id": "neck",
+    "name": "Neck",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "upper_trapezius",
+    "name": "Upper Trapezius",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "anterior_deltoid",
+    "name": "Anterior Deltoid",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "lateral_deltoid",
+    "name": "Lateral Deltoid",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "pectoralis_upper",
+    "name": "Upper Pectoralis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "pectoralis_lower",
+    "name": "Lower Pectoralis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "biceps_brachii",
+    "name": "Biceps Brachii",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "brachialis",
+    "name": "Brachialis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "forearm_flexors",
+    "name": "Forearm Flexors",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "rectus_abdominis_upper",
+    "name": "Upper Rectus Abdominis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "rectus_abdominis_lower",
+    "name": "Lower Rectus Abdominis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "obliques",
+    "name": "Obliques",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "serratus_anterior",
+    "name": "Serratus Anterior",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "hip_flexors",
+    "name": "Hip Flexors",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "adductors",
+    "name": "Adductors",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "quadriceps_rectus_femoris",
+    "name": "Rectus Femoris",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "quadriceps_vastus_medialis",
+    "name": "Vastus Medialis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "quadriceps_vastus_lateralis",
+    "name": "Vastus Lateralis",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "tibialis_anterior",
+    "name": "Tibialis Anterior",
+    "side": "both",
+    "region": "front"
+  },
+  {
+    "id": "middle_trapezius",
+    "name": "Middle Trapezius",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "lower_trapezius",
+    "name": "Lower Trapezius",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "rhomboids",
+    "name": "Rhomboids",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "posterior_deltoid",
+    "name": "Posterior Deltoid",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "latissimus_dorsi",
+    "name": "Latissimus Dorsi",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "teres_major",
+    "name": "Teres Major",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "rotator_cuff_infraspinatus",
+    "name": "Infraspinatus",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "triceps_long_head",
+    "name": "Triceps Long Head",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "triceps_lateral_head",
+    "name": "Triceps Lateral Head",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "triceps_medial_head",
+    "name": "Triceps Medial Head",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "forearm_extensors",
+    "name": "Forearm Extensors",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "erector_spinae",
+    "name": "Erector Spinae",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "gluteus_maximus",
+    "name": "Gluteus Maximus",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "gluteus_medius",
+    "name": "Gluteus Medius",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "biceps_femoris",
+    "name": "Biceps Femoris",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "semitendinosus",
+    "name": "Semitendinosus",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "gastrocnemius",
+    "name": "Gastrocnemius",
+    "side": "both",
+    "region": "back"
+  },
+  {
+    "id": "soleus",
+    "name": "Soleus",
+    "side": "both",
+    "region": "back"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "rf_mps_timing",
+    "title": "Muscle Protein Synthesis Window",
+    "body": "MPS rises within ~4 hours post-training and remains elevated up to 24\u201348 hours depending on training status and volume. Total daily protein matters more than a narrow 30-minute anabolic window.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/1907490/",
+    "tau_hours": 24
+  },
+  {
+    "id": "rf_sleep_growth",
+    "title": "Sleep and Recovery Hormones",
+    "body": "Deep sleep supports GH release and tissue repair. Chronic sleep restriction (<6 h/night) blunts strength gains and increases injury risk.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/21550729/",
+    "tau_hours": 48
+  },
+  {
+    "id": "rf_deload_volume",
+    "title": "Deload Weeks",
+    "body": "Planned volume reductions of 40\u201360% every 4\u20138 weeks help dissipate fatigue while preserving neuromuscular adaptations.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/28833797/",
+    "tau_hours": 168
+  },
+  {
+    "id": "rf_hydration_perf",
+    "title": "Hydration and Performance",
+    "body": "Hypohydration >2% body mass can impair strength, endurance, and cognitive focus during training.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/14669902/",
+    "tau_hours": 12
+  },
+  {
+    "id": "rf_eccentric_damage",
+    "title": "Eccentric Muscle Damage",
+    "body": "Heavy eccentrics cause greater Z-line disruption and DOMS; full recovery for the same movement pattern may take 48\u201372+ hours in trained lifters.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/12612313/",
+    "tau_hours": 72
+  },
+  {
+    "id": "rf_active_recovery",
+    "title": "Active Recovery",
+    "body": "Low-intensity movement (walking, cycling) increases blood flow without adding meaningful mechanical stress, modestly aiding perceived soreness.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/15730332/",
+    "tau_hours": 24
+  },
+  {
+    "id": "rf_creatine_sat",
+    "title": "Creatine Saturation",
+    "body": "Creatine monohydrate saturates intramuscular stores over ~3\u20134 weeks at 3\u20135 g/day; maintenance dosing preserves levels between sessions.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/12945830/"
+  },
+  {
+    "id": "rf_concurrent_cardio",
+    "title": "Concurrent Training",
+    "body": "High-volume endurance work can interfere with hypertrophy signaling if performed immediately before lower-body lifting; separate by 6+ hours when possible.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/25926490/",
+    "tau_hours": 48
+  },
+  {
+    "id": "rf_rpe_fatigue",
+    "title": "RPE and Systemic Fatigue",
+    "body": "Training to failure every session accelerates central fatigue; leaving 1\u20133 RIR on most sets improves weekly volume tolerance.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/28833797/",
+    "tau_hours": 36
+  },
+  {
+    "id": "rf_protein_distribution",
+    "title": "Protein Distribution",
+    "body": "Spreading 1.6\u20132.2 g/kg/day across 3\u20135 feedings supports sustained MPS without requiring ultra-frequent meals.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+    "tau_hours": 24
+  },
+  {
+    "id": "rf_heat_cold",
+    "title": "Heat vs Cold Therapy",
+    "body": "Cold immersion immediately post-hypertrophy training may blunt long-term muscle growth; use for pain management, not default recovery.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/28339721/",
+    "tau_hours": 12
+  },
+  {
+    "id": "rf_mobility_rest",
+    "title": "Mobility on Rest Days",
+    "body": "Dynamic mobility and light stretching improve range of motion without replacing resistance training stimulus for hypertrophy.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/22316191/",
+    "tau_hours": 24
+  },
+  {
+    "id": "rf_caffeine_halflife",
+    "title": "Caffeine and Sleep",
+    "body": "Caffeine half-life is ~5 hours; afternoon doses can reduce sleep quality and indirectly slow recovery.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/14996665/",
+    "tau_hours": 10
+  },
+  {
+    "id": "rf_overreaching",
+    "title": "Functional Overreaching",
+    "body": "Short planned overreaching blocks must be followed by recovery weeks; non-functional overreaching shows persistent performance decline.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/21632481/",
+    "tau_hours": 96
+  },
+  {
+    "id": "rf_connective_tissue",
+    "title": "Tendon Adaptation",
+    "body": "Connective tissue adapts slower than muscle (~weeks to months); rapid load jumps increase tendinopathy risk.",
+    "citation_url": "https://pubmed.ncbi.nlm.nih.gov/19876792/",
+    "tau_hours": 720
+  }
+]

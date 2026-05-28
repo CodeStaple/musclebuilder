@@ -1,0 +1,1449 @@
+[
+  {
+    "id": "barbell_bench_press",
+    "name": "Barbell Bench Press",
+    "primary_muscles": {
+      "pectoralis_lower": 0.9,
+      "pectoralis_upper": 0.5
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.45,
+      "triceps_lateral_head": 0.4
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack",
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+barbell_bench_press"
+  },
+  {
+    "id": "incline_barbell_press",
+    "name": "Incline Barbell Press",
+    "primary_muscles": {
+      "pectoralis_upper": 0.92,
+      "anterior_deltoid": 0.5
+    },
+    "secondary_muscles": {
+      "triceps_lateral_head": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack",
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+incline_barbell_press"
+  },
+  {
+    "id": "dumbbell_bench_press",
+    "name": "Dumbbell Bench Press",
+    "primary_muscles": {
+      "pectoralis_lower": 0.88,
+      "pectoralis_upper": 0.45
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.4,
+      "triceps_lateral_head": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+dumbbell_bench_press"
+  },
+  {
+    "id": "incline_dumbbell_press",
+    "name": "Incline Dumbbell Press",
+    "primary_muscles": {
+      "pectoralis_upper": 0.9
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.45,
+      "triceps_lateral_head": 0.3
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+incline_dumbbell_press"
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Machine Chest Press",
+    "primary_muscles": {
+      "pectoralis_lower": 0.85,
+      "pectoralis_upper": 0.5
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.4,
+      "triceps_lateral_head": 0.35
+    },
+    "equipment_ids": [
+      "tg_sel700_chest_press",
+      "tg_artis_chest_press"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+machine_chest_press"
+  },
+  {
+    "id": "cable_fly_low_high",
+    "name": "Cable Fly Low to High",
+    "primary_muscles": {
+      "pectoralis_upper": 0.85
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.3,
+      "serratus_anterior": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "fly",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_fly_low_high"
+  },
+  {
+    "id": "cable_fly_high_low",
+    "name": "Cable Fly High to Low",
+    "primary_muscles": {
+      "pectoralis_lower": 0.85
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.3
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "fly",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_fly_high_low"
+  },
+  {
+    "id": "pec_deck_fly",
+    "name": "Pec Deck Fly",
+    "primary_muscles": {
+      "pectoralis_lower": 0.8,
+      "pectoralis_upper": 0.55
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.25
+    },
+    "equipment_ids": [
+      "tg_artis_synchro"
+    ],
+    "movement_pattern": "fly",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+pec_deck_fly"
+  },
+  {
+    "id": "push_up",
+    "name": "Push-Up",
+    "primary_muscles": {
+      "pectoralis_lower": 0.75,
+      "pectoralis_upper": 0.4
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.35,
+      "triceps_lateral_head": 0.3,
+      "serratus_anterior": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+push_up"
+  },
+  {
+    "id": "dips_chest",
+    "name": "Chest Dips",
+    "primary_muscles": {
+      "pectoralis_lower": 0.7,
+      "pectoralis_upper": 0.55
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.4,
+      "triceps_long_head": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+dips_chest"
+  },
+  {
+    "id": "overhead_press_barbell",
+    "name": "Barbell Overhead Press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.85,
+      "lateral_deltoid": 0.4
+    },
+    "secondary_muscles": {
+      "triceps_long_head": 0.45,
+      "upper_trapezius": 0.3,
+      "serratus_anterior": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+overhead_press_barbell"
+  },
+  {
+    "id": "dumbbell_shoulder_press",
+    "name": "Dumbbell Shoulder Press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.82,
+      "lateral_deltoid": 0.45
+    },
+    "secondary_muscles": {
+      "triceps_long_head": 0.4
+    },
+    "equipment_ids": [],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+dumbbell_shoulder_press"
+  },
+  {
+    "id": "machine_shoulder_press",
+    "name": "Machine Shoulder Press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.88
+    },
+    "secondary_muscles": {
+      "triceps_long_head": 0.38,
+      "upper_trapezius": 0.25
+    },
+    "equipment_ids": [
+      "tg_sel700_shoulder_press",
+      "tg_artis_shoulder_press"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+machine_shoulder_press"
+  },
+  {
+    "id": "lateral_raise_dumbbell",
+    "name": "Dumbbell Lateral Raise",
+    "primary_muscles": {
+      "lateral_deltoid": 0.9
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.25,
+      "upper_trapezius": 0.2
+    },
+    "equipment_ids": [],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+lateral_raise_dumbbell"
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Cable Lateral Raise",
+    "primary_muscles": {
+      "lateral_deltoid": 0.88
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.2
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_lateral_raise"
+  },
+  {
+    "id": "front_raise",
+    "name": "Front Raise",
+    "primary_muscles": {
+      "anterior_deltoid": 0.85
+    },
+    "secondary_muscles": {
+      "upper_trapezius": 0.25
+    },
+    "equipment_ids": [],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+front_raise"
+  },
+  {
+    "id": "reverse_fly_machine",
+    "name": "Reverse Fly Machine",
+    "primary_muscles": {
+      "posterior_deltoid": 0.85,
+      "rhomboids": 0.55
+    },
+    "secondary_muscles": {
+      "middle_trapezius": 0.45
+    },
+    "equipment_ids": [
+      "tg_sel700_seated_row"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+reverse_fly_machine"
+  },
+  {
+    "id": "face_pull",
+    "name": "Face Pull",
+    "primary_muscles": {
+      "posterior_deltoid": 0.7,
+      "rotator_cuff_infraspinatus": 0.65
+    },
+    "secondary_muscles": {
+      "middle_trapezius": 0.5,
+      "rhomboids": 0.4
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+face_pull"
+  },
+  {
+    "id": "barbell_row",
+    "name": "Barbell Row",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.75,
+      "rhomboids": 0.7
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.45,
+      "erector_spinae": 0.4
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+barbell_row"
+  },
+  {
+    "id": "pendlay_row",
+    "name": "Pendlay Row",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.8,
+      "rhomboids": 0.65
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.4,
+      "erector_spinae": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+pendlay_row"
+  },
+  {
+    "id": "dumbbell_row",
+    "name": "Single-Arm Dumbbell Row",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.8,
+      "rhomboids": 0.55
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.4,
+      "posterior_deltoid": 0.3
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+dumbbell_row"
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated Cable Row",
+    "primary_muscles": {
+      "rhomboids": 0.8,
+      "latissimus_dorsi": 0.65
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.4,
+      "erector_spinae": 0.3
+    },
+    "equipment_ids": [
+      "tg_sel700_seated_row",
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+seated_cable_row"
+  },
+  {
+    "id": "lat_pulldown_wide",
+    "name": "Wide-Grip Lat Pulldown",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.92,
+      "teres_major": 0.5
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.35
+    },
+    "equipment_ids": [
+      "tg_sel700_lat_pulldown",
+      "tg_artis_lat_machine"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+lat_pulldown_wide"
+  },
+  {
+    "id": "lat_pulldown_close",
+    "name": "Close-Grip Lat Pulldown",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.88,
+      "teres_major": 0.55
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.45
+    },
+    "equipment_ids": [
+      "tg_sel700_lat_pulldown"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+lat_pulldown_close"
+  },
+  {
+    "id": "pull_up",
+    "name": "Pull-Up",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.9,
+      "teres_major": 0.55
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.5,
+      "rhomboids": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+pull_up"
+  },
+  {
+    "id": "chin_up",
+    "name": "Chin-Up",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.85,
+      "biceps_brachii": 0.65
+    },
+    "secondary_muscles": {
+      "brachialis": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+chin_up"
+  },
+  {
+    "id": "straight_arm_pulldown",
+    "name": "Straight-Arm Pulldown",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.85,
+      "teres_major": 0.5
+    },
+    "secondary_muscles": {
+      "serratus_anterior": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+straight_arm_pulldown"
+  },
+  {
+    "id": "t_bar_row",
+    "name": "T-Bar Row",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.78,
+      "rhomboids": 0.7
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.4,
+      "erector_spinae": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+t_bar_row"
+  },
+  {
+    "id": "deadlift_conventional",
+    "name": "Conventional Deadlift",
+    "primary_muscles": {
+      "erector_spinae": 0.85,
+      "gluteus_maximus": 0.8
+    },
+    "secondary_muscles": {
+      "biceps_femoris": 0.65,
+      "quadriceps_rectus_femoris": 0.55,
+      "forearm_flexors": 0.4
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+deadlift_conventional"
+  },
+  {
+    "id": "romanian_deadlift",
+    "name": "Romanian Deadlift",
+    "primary_muscles": {
+      "biceps_femoris": 0.85,
+      "gluteus_maximus": 0.75
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.55,
+      "semitendinosus": 0.7
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+romanian_deadlift"
+  },
+  {
+    "id": "trap_bar_deadlift",
+    "name": "Trap Bar Deadlift",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.7,
+      "gluteus_maximus": 0.75
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.6,
+      "forearm_flexors": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+trap_bar_deadlift"
+  },
+  {
+    "id": "hip_thrust_barbell",
+    "name": "Barbell Hip Thrust",
+    "primary_muscles": {
+      "gluteus_maximus": 0.95
+    },
+    "secondary_muscles": {
+      "biceps_femoris": 0.35,
+      "erector_spinae": 0.3
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+hip_thrust_barbell"
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Glute Bridge",
+    "primary_muscles": {
+      "gluteus_maximus": 0.85
+    },
+    "secondary_muscles": {
+      "biceps_femoris": 0.3,
+      "erector_spinae": 0.25
+    },
+    "equipment_ids": [],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+glute_bridge"
+  },
+  {
+    "id": "back_squat_barbell",
+    "name": "Back Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.85,
+      "gluteus_maximus": 0.7
+    },
+    "secondary_muscles": {
+      "quadriceps_vastus_lateralis": 0.55,
+      "erector_spinae": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+back_squat_barbell"
+  },
+  {
+    "id": "front_squat",
+    "name": "Front Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.9,
+      "quadriceps_vastus_medialis": 0.6
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.5,
+      "erector_spinae": 0.4
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+front_squat"
+  },
+  {
+    "id": "leg_press",
+    "name": "Leg Press",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.85,
+      "gluteus_maximus": 0.65
+    },
+    "secondary_muscles": {
+      "quadriceps_vastus_lateralis": 0.5
+    },
+    "equipment_ids": [
+      "tg_sel700_leg_press",
+      "tg_artis_leg_press"
+    ],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+leg_press"
+  },
+  {
+    "id": "hack_squat",
+    "name": "Hack Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.9,
+      "quadriceps_vastus_medialis": 0.65
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+hack_squat"
+  },
+  {
+    "id": "leg_extension",
+    "name": "Leg Extension",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.95
+    },
+    "secondary_muscles": {
+      "quadriceps_vastus_medialis": 0.7
+    },
+    "equipment_ids": [
+      "tg_sel700_leg_extension"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+leg_extension"
+  },
+  {
+    "id": "leg_curl_lying",
+    "name": "Lying Leg Curl",
+    "primary_muscles": {
+      "biceps_femoris": 0.85,
+      "semitendinosus": 0.75
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.2
+    },
+    "equipment_ids": [
+      "tg_sel700_leg_curl"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+leg_curl_lying"
+  },
+  {
+    "id": "leg_curl_seated",
+    "name": "Seated Leg Curl",
+    "primary_muscles": {
+      "semitendinosus": 0.85,
+      "biceps_femoris": 0.7
+    },
+    "secondary_muscles": {},
+    "equipment_ids": [
+      "tg_sel700_leg_curl"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+leg_curl_seated"
+  },
+  {
+    "id": "walking_lunge",
+    "name": "Walking Lunge",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.75,
+      "gluteus_maximus": 0.7
+    },
+    "secondary_muscles": {
+      "adductors": 0.35,
+      "gastrocnemius": 0.25
+    },
+    "equipment_ids": [],
+    "movement_pattern": "lunge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+walking_lunge"
+  },
+  {
+    "id": "bulgarian_split_squat",
+    "name": "Bulgarian Split Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.8,
+      "gluteus_maximus": 0.75
+    },
+    "secondary_muscles": {
+      "adductors": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "lunge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+bulgarian_split_squat"
+  },
+  {
+    "id": "calf_raise_standing",
+    "name": "Standing Calf Raise",
+    "primary_muscles": {
+      "gastrocnemius": 0.95
+    },
+    "secondary_muscles": {
+      "soleus": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+calf_raise_standing"
+  },
+  {
+    "id": "calf_raise_seated",
+    "name": "Seated Calf Raise",
+    "primary_muscles": {
+      "soleus": 0.9
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+calf_raise_seated"
+  },
+  {
+    "id": "barbell_curl",
+    "name": "Barbell Curl",
+    "primary_muscles": {
+      "biceps_brachii": 0.9,
+      "brachialis": 0.5
+    },
+    "secondary_muscles": {
+      "forearm_flexors": 0.3
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "curl",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+barbell_curl"
+  },
+  {
+    "id": "dumbbell_curl",
+    "name": "Dumbbell Curl",
+    "primary_muscles": {
+      "biceps_brachii": 0.88
+    },
+    "secondary_muscles": {
+      "brachialis": 0.45,
+      "forearm_flexors": 0.25
+    },
+    "equipment_ids": [],
+    "movement_pattern": "curl",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+dumbbell_curl"
+  },
+  {
+    "id": "hammer_curl",
+    "name": "Hammer Curl",
+    "primary_muscles": {
+      "brachialis": 0.85,
+      "biceps_brachii": 0.6
+    },
+    "secondary_muscles": {
+      "forearm_flexors": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "curl",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+hammer_curl"
+  },
+  {
+    "id": "preacher_curl",
+    "name": "Preacher Curl",
+    "primary_muscles": {
+      "biceps_brachii": 0.92
+    },
+    "secondary_muscles": {
+      "brachialis": 0.5
+    },
+    "equipment_ids": [
+      "tg_sel700_biceps_curl"
+    ],
+    "movement_pattern": "curl",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+preacher_curl"
+  },
+  {
+    "id": "cable_curl",
+    "name": "Cable Curl",
+    "primary_muscles": {
+      "biceps_brachii": 0.85
+    },
+    "secondary_muscles": {
+      "brachialis": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "curl",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_curl"
+  },
+  {
+    "id": "triceps_pushdown_rope",
+    "name": "Triceps Pushdown (Rope)",
+    "primary_muscles": {
+      "triceps_lateral_head": 0.85,
+      "triceps_medial_head": 0.7
+    },
+    "secondary_muscles": {},
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "extension",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+triceps_pushdown_rope"
+  },
+  {
+    "id": "skull_crusher",
+    "name": "Skull Crusher",
+    "primary_muscles": {
+      "triceps_long_head": 0.9,
+      "triceps_lateral_head": 0.55
+    },
+    "secondary_muscles": {},
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "extension",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+skull_crusher"
+  },
+  {
+    "id": "overhead_triceps_extension",
+    "name": "Overhead Triceps Extension",
+    "primary_muscles": {
+      "triceps_long_head": 0.92
+    },
+    "secondary_muscles": {
+      "triceps_medial_head": 0.45
+    },
+    "equipment_ids": [],
+    "movement_pattern": "extension",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+overhead_triceps_extension"
+  },
+  {
+    "id": "close_grip_bench",
+    "name": "Close-Grip Bench Press",
+    "primary_muscles": {
+      "triceps_lateral_head": 0.85,
+      "triceps_medial_head": 0.65
+    },
+    "secondary_muscles": {
+      "pectoralis_lower": 0.55,
+      "anterior_deltoid": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench",
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+close_grip_bench"
+  },
+  {
+    "id": "triceps_dip",
+    "name": "Triceps Dip",
+    "primary_muscles": {
+      "triceps_long_head": 0.85,
+      "triceps_lateral_head": 0.7
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.35,
+      "pectoralis_lower": 0.4
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+triceps_dip"
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging Leg Raise",
+    "primary_muscles": {
+      "rectus_abdominis_lower": 0.9,
+      "hip_flexors": 0.55
+    },
+    "secondary_muscles": {
+      "rectus_abdominis_upper": 0.45
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "core",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+hanging_leg_raise"
+  },
+  {
+    "id": "cable_crunch",
+    "name": "Cable Crunch",
+    "primary_muscles": {
+      "rectus_abdominis_upper": 0.85,
+      "rectus_abdominis_lower": 0.55
+    },
+    "secondary_muscles": {},
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "core",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_crunch"
+  },
+  {
+    "id": "ab_wheel_rollout",
+    "name": "Ab Wheel Rollout",
+    "primary_muscles": {
+      "rectus_abdominis_upper": 0.8,
+      "latissimus_dorsi": 0.45
+    },
+    "secondary_muscles": {
+      "serratus_anterior": 0.4,
+      "erector_spinae": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "core",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+ab_wheel_rollout"
+  },
+  {
+    "id": "pallof_press",
+    "name": "Pallof Press",
+    "primary_muscles": {
+      "obliques": 0.85,
+      "rectus_abdominis_upper": 0.4
+    },
+    "secondary_muscles": {
+      "gluteus_medius": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "rotation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+pallof_press"
+  },
+  {
+    "id": "russian_twist",
+    "name": "Russian Twist",
+    "primary_muscles": {
+      "obliques": 0.9
+    },
+    "secondary_muscles": {
+      "rectus_abdominis_upper": 0.45,
+      "hip_flexors": 0.3
+    },
+    "equipment_ids": [],
+    "movement_pattern": "rotation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+russian_twist"
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "primary_muscles": {
+      "rectus_abdominis_upper": 0.7,
+      "rectus_abdominis_lower": 0.55
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.35,
+      "erector_spinae": 0.3
+    },
+    "equipment_ids": [],
+    "movement_pattern": "core",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+plank"
+  },
+  {
+    "id": "farmer_carry",
+    "name": "Farmer Carry",
+    "primary_muscles": {
+      "forearm_flexors": 0.75,
+      "upper_trapezius": 0.65
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.45,
+      "gluteus_maximus": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "carry",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+farmer_carry"
+  },
+  {
+    "id": "skillmill_sprint_interval",
+    "name": "Skillmill Sprint Intervals",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.8,
+      "gluteus_maximus": 0.6
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.5,
+      "hip_flexors": 0.4
+    },
+    "equipment_ids": [
+      "tg_skillmill"
+    ],
+    "movement_pattern": "cardio",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+skillmill_sprint_interval"
+  },
+  {
+    "id": "skillbike_hiit",
+    "name": "Skillbike HIIT",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.75,
+      "gluteus_maximus": 0.55
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.4
+    },
+    "equipment_ids": [
+      "tg_skillbike_pro"
+    ],
+    "movement_pattern": "cardio",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+skillbike_hiit"
+  },
+  {
+    "id": "skillrun_tempo",
+    "name": "Skillrun Tempo Run",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.85,
+      "gastrocnemius": 0.55
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.5,
+      "hip_flexors": 0.35
+    },
+    "equipment_ids": [
+      "tg_skillrun"
+    ],
+    "movement_pattern": "cardio",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+skillrun_tempo"
+  },
+  {
+    "id": "skillrow_2k",
+    "name": "Skillrow 2K Piece",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.7,
+      "biceps_femoris": 0.5
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.45,
+      "rhomboids": 0.4,
+      "gastrocnemius": 0.3
+    },
+    "equipment_ids": [
+      "tg_skillrow"
+    ],
+    "movement_pattern": "cardio",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+skillrow_2k"
+  },
+  {
+    "id": "kinesis_push_pull",
+    "name": "Kinesis Push-Pull Circuit",
+    "primary_muscles": {
+      "pectoralis_upper": 0.55,
+      "latissimus_dorsi": 0.55
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.4,
+      "obliques": 0.35
+    },
+    "equipment_ids": [
+      "tg_kinesis_one",
+      "tg_kinesis_station"
+    ],
+    "movement_pattern": "multi",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+kinesis_push_pull"
+  },
+  {
+    "id": "smith_bench_press",
+    "name": "Smith Machine Bench Press",
+    "primary_muscles": {
+      "pectoralis_lower": 0.88
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.4,
+      "triceps_lateral_head": 0.38
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+smith_bench_press"
+  },
+  {
+    "id": "smith_squat",
+    "name": "Smith Machine Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.82,
+      "gluteus_maximus": 0.65
+    },
+    "secondary_muscles": {
+      "quadriceps_vastus_medialis": 0.5
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+smith_squat"
+  },
+  {
+    "id": "smith_rdl",
+    "name": "Smith Machine RDL",
+    "primary_muscles": {
+      "biceps_femoris": 0.82,
+      "gluteus_maximus": 0.72
+    },
+    "secondary_muscles": {
+      "erector_spinae": 0.5
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+smith_rdl"
+  },
+  {
+    "id": "cable_crossover",
+    "name": "Cable Crossover",
+    "primary_muscles": {
+      "pectoralis_lower": 0.8,
+      "pectoralis_upper": 0.55
+    },
+    "secondary_muscles": {
+      "anterior_deltoid": 0.3
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley",
+      "tg_artis_synchro"
+    ],
+    "movement_pattern": "fly",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_crossover"
+  },
+  {
+    "id": "landmine_press",
+    "name": "Landmine Press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.75,
+      "pectoralis_upper": 0.55
+    },
+    "secondary_muscles": {
+      "serratus_anterior": 0.45,
+      "obliques": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+landmine_press"
+  },
+  {
+    "id": "landmine_rotation",
+    "name": "Landmine Rotation",
+    "primary_muscles": {
+      "obliques": 0.9
+    },
+    "secondary_muscles": {
+      "gluteus_medius": 0.4,
+      "rectus_abdominis_upper": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "rotation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+landmine_rotation"
+  },
+  {
+    "id": "belt_squat",
+    "name": "Belt Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.8,
+      "gluteus_maximus": 0.6
+    },
+    "secondary_muscles": {
+      "adductors": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_smith_rack"
+    ],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+belt_squat"
+  },
+  {
+    "id": "nordic_curl",
+    "name": "Nordic Hamstring Curl",
+    "primary_muscles": {
+      "biceps_femoris": 0.9,
+      "semitendinosus": 0.85
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+nordic_curl"
+  },
+  {
+    "id": "sissy_squat",
+    "name": "Sissy Squat",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.95,
+      "quadriceps_vastus_medialis": 0.75
+    },
+    "secondary_muscles": {
+      "rectus_abdominis_lower": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "squat",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+sissy_squat"
+  },
+  {
+    "id": "chest_supported_row",
+    "name": "Chest-Supported Row",
+    "primary_muscles": {
+      "rhomboids": 0.85,
+      "middle_trapezius": 0.75
+    },
+    "secondary_muscles": {
+      "latissimus_dorsi": 0.6,
+      "posterior_deltoid": 0.4
+    },
+    "equipment_ids": [
+      "tg_sel700_seated_row"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+chest_supported_row"
+  },
+  {
+    "id": "meadows_row",
+    "name": "Meadows Row",
+    "primary_muscles": {
+      "latissimus_dorsi": 0.82,
+      "rhomboids": 0.55
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.4,
+      "erector_spinae": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+meadows_row"
+  },
+  {
+    "id": "spider_curl",
+    "name": "Spider Curl",
+    "primary_muscles": {
+      "biceps_brachii": 0.92
+    },
+    "secondary_muscles": {
+      "brachialis": 0.5
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "curl",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+spider_curl"
+  },
+  {
+    "id": "z_press",
+    "name": "Z Press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.85
+    },
+    "secondary_muscles": {
+      "upper_trapezius": 0.4,
+      "triceps_long_head": 0.4,
+      "rectus_abdominis_upper": 0.35
+    },
+    "equipment_ids": [],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+z_press"
+  },
+  {
+    "id": "jefferson_curl",
+    "name": "Jefferson Curl",
+    "primary_muscles": {
+      "erector_spinae": 0.75,
+      "biceps_femoris": 0.65
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.4,
+      "semitendinosus": 0.55
+    },
+    "equipment_ids": [],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+jefferson_curl"
+  },
+  {
+    "id": "barbell_shrug",
+    "name": "Barbell Shrug",
+    "primary_muscles": {
+      "upper_trapezius": 0.95
+    },
+    "secondary_muscles": {
+      "middle_trapezius": 0.4,
+      "forearm_flexors": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+barbell_shrug"
+  },
+  {
+    "id": "upright_row",
+    "name": "Upright Row",
+    "primary_muscles": {
+      "lateral_deltoid": 0.7,
+      "upper_trapezius": 0.75
+    },
+    "secondary_muscles": {
+      "biceps_brachii": 0.35
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "pull",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+upright_row"
+  },
+  {
+    "id": "good_morning",
+    "name": "Good Morning",
+    "primary_muscles": {
+      "erector_spinae": 0.85,
+      "biceps_femoris": 0.7
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.55
+    },
+    "equipment_ids": [
+      "tg_pp_olympic_rack"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+good_morning"
+  },
+  {
+    "id": "hyperextension",
+    "name": "45\u00b0 Hyperextension",
+    "primary_muscles": {
+      "erector_spinae": 0.8,
+      "gluteus_maximus": 0.65
+    },
+    "secondary_muscles": {
+      "biceps_femoris": 0.55
+    },
+    "equipment_ids": [
+      "tg_pp_flat_bench"
+    ],
+    "movement_pattern": "hinge",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+hyperextension"
+  },
+  {
+    "id": "cable_kickback",
+    "name": "Cable Glute Kickback",
+    "primary_muscles": {
+      "gluteus_maximus": 0.9
+    },
+    "secondary_muscles": {
+      "gluteus_medius": 0.45,
+      "biceps_femoris": 0.25
+    },
+    "equipment_ids": [
+      "tg_pp_dual_pulley"
+    ],
+    "movement_pattern": "isolation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+cable_kickback"
+  },
+  {
+    "id": "kinesis_overhead_press",
+    "name": "Kinesis Overhead Press",
+    "primary_muscles": {
+      "anterior_deltoid": 0.8,
+      "upper_trapezius": 0.4
+    },
+    "secondary_muscles": {
+      "serratus_anterior": 0.45,
+      "triceps_long_head": 0.35
+    },
+    "equipment_ids": [
+      "tg_kinesis_overhead"
+    ],
+    "movement_pattern": "push",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+kinesis_overhead_press"
+  },
+  {
+    "id": "rotary_torso",
+    "name": "Rotary Torso",
+    "primary_muscles": {
+      "obliques": 0.92
+    },
+    "secondary_muscles": {
+      "rectus_abdominis_upper": 0.3
+    },
+    "equipment_ids": [
+      "tg_sel700_rotary_torso"
+    ],
+    "movement_pattern": "rotation",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+rotary_torso"
+  },
+  {
+    "id": "machine_ab_crunch",
+    "name": "Machine Ab Crunch",
+    "primary_muscles": {
+      "rectus_abdominis_upper": 0.88,
+      "rectus_abdominis_lower": 0.5
+    },
+    "secondary_muscles": {
+      "hip_flexors": 0.25
+    },
+    "equipment_ids": [
+      "tg_sel700_ab_crunch"
+    ],
+    "movement_pattern": "core",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+machine_ab_crunch"
+  },
+  {
+    "id": "machine_triceps_extension",
+    "name": "Machine Triceps Extension",
+    "primary_muscles": {
+      "triceps_lateral_head": 0.88,
+      "triceps_medial_head": 0.72
+    },
+    "secondary_muscles": {},
+    "equipment_ids": [
+      "tg_sel700_triceps_extension"
+    ],
+    "movement_pattern": "extension",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+machine_triceps_extension"
+  },
+  {
+    "id": "elliptical_steady",
+    "name": "Elliptical Steady State",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.55,
+      "gluteus_maximus": 0.4
+    },
+    "secondary_muscles": {
+      "gastrocnemius": 0.3
+    },
+    "equipment_ids": [
+      "tg_artis_elliptical"
+    ],
+    "movement_pattern": "cardio",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+elliptical_steady"
+  },
+  {
+    "id": "recline_bike_recovery",
+    "name": "Recline Bike Recovery",
+    "primary_muscles": {
+      "quadriceps_rectus_femoris": 0.5
+    },
+    "secondary_muscles": {
+      "gluteus_maximus": 0.25,
+      "soleus": 0.2
+    },
+    "equipment_ids": [
+      "tg_artis_recline_bike"
+    ],
+    "movement_pattern": "cardio",
+    "demo_url": "https://placehold.co/640x360/png?text=Demo+recline_bike_recovery"
+  }
+]

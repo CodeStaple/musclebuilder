@@ -1,0 +1,43 @@
+# env
+.envrc.local
+.direnv/
+.env
+.env.local
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# node
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# test / coverage
+coverage/
+playwright-report/
+test-results/
+
+# uploads / local data
+*.log
+
+# anatomy GLB assets (fetched locally, not committed)
+apps/web/public/anatomy/*.glb
+apps/web/public/anatomy/*.gltf
+apps/web/public/anatomy/*.bin
