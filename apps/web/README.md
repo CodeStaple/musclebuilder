@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Voice coach (conversational 3D)
+
+The AI coach drawer has a "Talk to coach" mode: a 3D avatar that listens (Groq
+Whisper STT), replies out loud (Groq PlayAI TTS), and lip-syncs via true-viseme
+forced alignment. Both push-to-talk and hands-free (with barge-in) are supported.
+
+- Requires `GROQ_API_KEY` on the API, and the PlayAI TTS model terms accepted
+  once at https://console.groq.com/playground?model=playai-tts.
+- The rigged avatar GLB must expose Oculus viseme (`viseme_*`) or ARKit-52
+  blendshape morph targets. Fetch one with:
+
+  ```bash
+  make coach.fetch COACH_AVATAR_URL="https://models.readyplayer.me/<id>.glb?morphTargets=ARKit,Oculus%20Visemes"
+  ```
+
+  Without an avatar (or override `NEXT_PUBLIC_COACH_AVATAR_URL`), the coach falls
+  back to a procedural audio-reactive head. Mic capture needs HTTPS or localhost.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

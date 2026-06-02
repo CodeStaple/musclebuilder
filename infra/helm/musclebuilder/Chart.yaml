@@ -1,0 +1,11 @@
+apiVersion: v2
+name: musclebuilder
+description: MuscleBuilder - API, arq worker, and Next.js web, with optional dev backing stores.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+# Backing stores (Postgres/Redis/MinIO) are provided as lightweight first-party
+# templates gated behind `backingStores.*.enabled` for dev/kind/minikube only.
+# In production, disable them and point DATABASE_URL/REDIS_URL/S3_* at managed
+# services (e.g. CloudNativePG/RDS, ElastiCache, S3). This avoids depending on
+# the restructured Bitnami catalog.

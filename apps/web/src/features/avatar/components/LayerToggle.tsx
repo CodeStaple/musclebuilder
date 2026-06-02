@@ -22,8 +22,8 @@ export function LayerToggleContent({ className }: { className?: string }) {
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <p className="text-[10px] uppercase tracking-wider text-zinc-500">Anatomy layers</p>
-      <div className="flex rounded-lg bg-zinc-900/80 p-0.5 ring-1 ring-zinc-800">
+      <p className="text-[10px] uppercase tracking-wider text-subtle">Anatomy layers</p>
+      <div className="flex rounded-lg bg-surface/80 p-0.5 ring-1 ring-border">
         {pills.map(({ label, on, toggle }) => (
           <button
             key={label}
@@ -32,7 +32,7 @@ export function LayerToggleContent({ className }: { className?: string }) {
             aria-pressed={on}
             className={cn(
               "min-h-[44px] flex-1 rounded-md px-2 py-1 text-[10px] font-medium uppercase tracking-wide",
-              on ? "bg-red-700/90 text-white" : "text-zinc-500",
+              on ? "bg-red-700/90 text-white" : "text-subtle",
             )}
           >
             {label}
@@ -41,7 +41,7 @@ export function LayerToggleContent({ className }: { className?: string }) {
       </div>
       {showSkin && (
         <div className="flex items-center gap-2">
-          <span className="text-xs text-zinc-500">Skin opacity</span>
+          <span className="text-xs text-subtle">Skin opacity</span>
           <input
             type="range"
             min={0}
@@ -53,7 +53,7 @@ export function LayerToggleContent({ className }: { className?: string }) {
             aria-valuenow={skinOpacity}
             aria-label="Skin opacity"
           />
-          <span className="w-8 text-right text-xs text-zinc-400">{Math.round(skinOpacity * 100)}%</span>
+          <span className="w-8 text-right text-xs text-muted">{Math.round(skinOpacity * 100)}%</span>
         </div>
       )}
     </div>

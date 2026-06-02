@@ -44,11 +44,11 @@ export function ScheduleTemplatePicker() {
           type="button"
           onClick={() => apply.mutate(t.id)}
           disabled={apply.isPending}
-          className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 text-left hover:border-red-800"
+          className="rounded-xl border border-border bg-surface/80 p-4 text-left hover:border-red-800"
         >
-          <p className="font-medium text-white">{t.name}</p>
-          <p className="mt-1 text-xs text-zinc-500">{t.days_per_week} days/week</p>
-          <p className="mt-2 text-xs text-zinc-400 line-clamp-2">{t.description}</p>
+          <p className="font-medium text-foreground">{t.name}</p>
+          <p className="mt-1 text-xs text-subtle">{t.days_per_week} days/week</p>
+          <p className="mt-2 text-xs text-muted line-clamp-2">{t.description}</p>
         </button>
       ))}
     </div>

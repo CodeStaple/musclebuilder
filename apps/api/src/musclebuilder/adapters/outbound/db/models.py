@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import JSON, Boolean, Date, DateTime, Float, Integer, String, Text, func
+from sqlalchemy import JSON, Boolean, Date, DateTime, Float, Integer, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -16,13 +16,22 @@ class UserModel(Base):
     __tablename__ = "users"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(255))
+    # Auth0 ``sub`` (e.g. "auth0|abc123"). Nullable so legacy/migrated rows can be
+    # backfilled lazily the first time a user signs in via Auth0.
+    auth0_sub: Mapped[str | None] = mapped_column(String(255), unique=True, index=True, nullable=True)
+    # Auth0 owns credentials now; password_hash is retained only for legacy rows.
+    password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
     name: Mapped[str] = mapped_column(String(255))
     sex: Mapped[str] = mapped_column(String(20), default="other")
     dob: Mapped[date | None] = mapped_column(Date, nullable=True)
     units: Mapped[str] = mapped_column(String(10), default="kg")
     locale: Mapped[str] = mapped_column(String(10), default="en")
     timezone: Mapped[str] = mapped_column(String(50), default="UTC")
+    experience: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    # Optional per-user "bring your own key" Groq API key. When set it overrides
+    # the server-wide GROQ_API_KEY for this user's AI features. Stored as-is
+    # because it must be sent to Groq; never returned to clients in full.
+    groq_api_key: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
@@ -229,6 +238,19 @@ class HealthImportModel(Base):
     status: Mapped[str] = mapped_column(String(50), default="pending")
 
 
+class ExternalStimulusModel(Base):
+    """Muscle stimulus derived from non-strength sources (e.g. HealthKit
+    workouts) so they contribute to the recovery heatmap alongside logged sets."""
+
+    __tablename__ = "external_stimulus"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), index=True)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    source: Mapped[str] = mapped_column(String(50), default="apple_health")
+    activity: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    stimulus: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
 class HealthSampleModel(Base):
     __tablename__ = "health_samples"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -260,6 +282,71 @@ class DevicePairingModel(Base):
     pairing_code: Mapped[str | None] = mapped_column(String(12), nullable=True)
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ApiTokenModel(Base):
+    """Personal access token for the external CRUD API.
+
+    The plaintext token is shown to the user once at creation time; only the
+    SHA-256 hash is persisted. ``prefix`` is a non-secret display label.
+    """
+
+    __tablename__ = "api_tokens"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    prefix: Mapped[str] = mapped_column(String(20))
+    scopes: Mapped[list] = mapped_column(ARRAY(String), default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NotificationDeviceModel(Base):
+    """A registered push target — web-push subscription or APNs device token.
+    Shared by the web PWA (web) and the native iOS app (ios)."""
+
+    __tablename__ = "notification_devices"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), index=True)
+    platform: Mapped[str] = mapped_column(String(10))  # "web" | "ios"
+    # web-push fields
+    endpoint: Mapped[str | None] = mapped_column(Text, nullable=True)
+    p256dh: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    auth: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # apns field
+    apns_token: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NewsletterPrefsModel(Base):
+    """Per-user daily-email opt-in + delivery window. `unsubscribe_token` backs
+    a no-auth one-click unsubscribe link."""
+
+    __tablename__ = "newsletter_prefs"
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), unique=True, index=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    send_hour: Mapped[int] = mapped_column(Integer, default=7)
+    timezone: Mapped[str] = mapped_column(String(50), default="UTC")
+    unsubscribe_token: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NewsletterSendModel(Base):
+    """One row per user per local day a newsletter was sent — the idempotency
+    guard so the hourly cron never double-sends."""
+
+    __tablename__ = "newsletter_sends"
+    __table_args__ = (UniqueConstraint("user_id", "send_date", name="uq_newsletter_send_user_day"),)
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), index=True)
+    send_date: Mapped[date] = mapped_column(Date, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels:
+    {{- include "mb.labels" . | nindent 4 }}
+data:
+  {{- range $k, $v := .Values.config }}
+  {{ $k }}: {{ tpl (printf "%v" $v) $ | quote }}
+  {{- end }}
+  CORS_ORIGINS: {{ printf "https://%s,https://%s" .Values.ingress.webHost .Values.ingress.apiHost | quote }}
+  PUBLIC_APP_URL: {{ printf "https://%s" .Values.ingress.webHost | quote }}
+  PUBLIC_API_URL: {{ printf "https://%s" .Values.ingress.apiHost | quote }}
+  # Base URL the Auth0 callback/login routes are mounted under (the web host).
+  APP_BASE_URL: {{ printf "https://%s" .Values.ingress.webHost | quote }}
+---
+{{- if .Values.secrets.create }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ .Release.Name }}-secrets
+  labels:
+    {{- include "mb.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  {{- range $k, $v := .Values.secrets.data }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+{{- end }}

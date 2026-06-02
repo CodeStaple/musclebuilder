@@ -9,6 +9,7 @@ import { manualHealthTodaySchema } from "@musclebuilder/shared";
 import type { z } from "zod";
 import { api } from "@/core/api-client";
 import { track } from "@/core/analytics";
+import { invalidateAfterReadiness } from "@/core/invalidation";
 
 type TodayForm = z.infer<typeof manualHealthTodaySchema>;
 
@@ -51,23 +52,24 @@ export function ManualHealthSync() {
       form.reset();
       qc.invalidateQueries({ queryKey: ["health-summary"] });
       qc.invalidateQueries({ queryKey: ["health-ts"] });
+      invalidateAfterReadiness(qc);
     },
     onError: (e: Error) => toast.error(e.message),
   });
 
   return (
-    <div className="rounded-xl border border-zinc-700 bg-zinc-900/60 p-4">
+    <div className="rounded-xl border border-border-strong bg-surface/60 p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="font-medium text-white">Manual sync</h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <h2 className="font-medium text-foreground">Manual sync</h2>
+          <p className="mt-1 text-sm text-muted">
             Log today&apos;s numbers here — no iPhone app required. Fill any fields you track and save.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="shrink-0 text-xs text-zinc-500 hover:text-zinc-300"
+          className="shrink-0 text-xs text-subtle hover:text-muted"
         >
           {expanded ? "Collapse" : "Expand"}
         </button>
@@ -81,12 +83,12 @@ export function ManualHealthSync() {
           <div className="grid gap-3 sm:grid-cols-2">
             {FIELDS.map((f) => (
               <label key={f.key} className="block">
-                <span className="text-xs text-zinc-500">{f.label}</span>
+                <span className="text-xs text-subtle">{f.label}</span>
                 <input
                   type="number"
                   step={f.step ?? "1"}
                   placeholder={f.placeholder}
-                  className="mt-1 w-full rounded-lg bg-zinc-950 px-3 py-2 text-sm text-white ring-1 ring-zinc-800"
+                  className="mt-1 w-full rounded-lg bg-background px-3 py-2 text-sm text-foreground ring-1 ring-border"
                   {...form.register(f.key, { valueAsNumber: true })}
                 />
               </label>
@@ -102,7 +104,7 @@ export function ManualHealthSync() {
             </button>
             <button
               type="button"
-              className="rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300"
+              className="rounded-lg border border-border-strong px-4 py-2 text-sm text-muted"
               onClick={() => {
                 const today = new Date().toISOString().slice(0, 10);
                 form.setValue("recorded_at", `${today}T12:00:00.000Z`);
@@ -111,7 +113,7 @@ export function ManualHealthSync() {
               Use noon today
             </button>
           </div>
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-faint">
             Tip: you can also upload an Apple Health export.zip below for bulk history.
           </p>
         </form>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
+import { Stagger, StaggerItem, motion } from "@/components/motion";
 
 type Prescription = {
   sets: number;
@@ -46,9 +47,9 @@ type Recommendation = {
 export function EquipmentRecommendationCard({ data }: { data: Recommendation }) {
   if (!data?.recommended) {
     return (
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-        <p className="text-sm font-medium text-white">{data?.headline || "No recommendation yet"}</p>
-        <p className="mt-1 text-xs text-zinc-500">{data?.rationale}</p>
+      <div className="rounded-2xl border border-border bg-surface/60 p-5">
+        <p className="text-sm font-medium text-foreground">{data?.headline || "No recommendation yet"}</p>
+        <p className="mt-1 text-xs text-subtle">{data?.rationale}</p>
       </div>
     );
   }
@@ -67,15 +68,20 @@ export function EquipmentRecommendationCard({ data }: { data: Recommendation }) 
     r.last_session && r.prescription.weight_kg > r.last_session.weight_kg ? "+" : "";
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-red-900/40 bg-gradient-to-br from-red-950/30 via-zinc-900/80 to-zinc-950 p-5 ring-1 ring-red-950/20">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      className="overflow-hidden rounded-2xl border border-red-900/40 bg-gradient-to-br from-red-950/30 via-surface/80 to-background p-5 ring-1 ring-red-950/20"
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-red-400">
             <Sparkles className="h-3 w-3" />
             Recommended for you
           </p>
-          <h2 className="mt-1 text-xl font-semibold text-white">{r.name}</h2>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <h2 className="mt-1 text-xl font-semibold text-foreground">{r.name}</h2>
+          <p className="mt-0.5 text-xs text-muted">
             {r.is_compound ? "Compound" : "Isolation"}
             {r.days_since_last != null
               ? r.days_since_last === 0
@@ -89,15 +95,15 @@ export function EquipmentRecommendationCard({ data }: { data: Recommendation }) 
         <div className="text-right">
           <div className="flex items-center justify-end gap-1.5">
             <span className={`h-2 w-2 rounded-full ${freshColor}`} />
-            <span className="text-xs font-medium text-zinc-300">{freshLabel}</span>
+            <span className="text-xs font-medium text-muted">{freshLabel}</span>
           </div>
-          <p className="mt-0.5 font-mono text-[10px] text-zinc-500">
+          <p className="mt-0.5 font-mono text-[10px] text-subtle">
             {Math.round(meanFresh * 100)}% freshness
           </p>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2">
+      <Stagger className="mt-4 grid grid-cols-3 gap-2">
         <Stat label="Sets" value={String(r.prescription.sets)} />
         <Stat label="Reps" value={String(r.prescription.reps)} />
         <Stat
@@ -106,33 +112,33 @@ export function EquipmentRecommendationCard({ data }: { data: Recommendation }) 
           hint={r.prescription.source === "progression" ? `${progressArrow}from last` : "starting"}
           accent={r.prescription.source === "progression"}
         />
-      </div>
+      </Stagger>
 
       {(r.last_session || r.personal_best) && (
-        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-zinc-800 bg-zinc-950/40 p-3 text-xs">
+        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-border bg-background/40 p-3 text-xs">
           {r.last_session && (
             <div>
-              <p className="text-[10px] uppercase text-zinc-500">Last session</p>
-              <p className="mt-0.5 font-mono text-zinc-200">
+              <p className="text-[10px] uppercase text-subtle">Last session</p>
+              <p className="mt-0.5 font-mono text-foreground">
                 {r.last_session.reps} × {r.last_session.weight_kg}kg
                 {r.last_session.rpe != null && (
-                  <span className="ml-1 text-zinc-500">@ RPE {r.last_session.rpe}</span>
+                  <span className="ml-1 text-subtle">@ RPE {r.last_session.rpe}</span>
                 )}
               </p>
               {r.last_session.date && (
-                <p className="text-[10px] text-zinc-600">{r.last_session.date}</p>
+                <p className="text-[10px] text-faint">{r.last_session.date}</p>
               )}
             </div>
           )}
           {r.personal_best && (
             <div>
-              <p className="flex items-center gap-1 text-[10px] uppercase text-zinc-500">
+              <p className="flex items-center gap-1 text-[10px] uppercase text-subtle">
                 <TrendingUp className="h-2.5 w-2.5 text-emerald-500" /> Personal best
               </p>
-              <p className="mt-0.5 font-mono text-zinc-200">
-                ≈ {r.personal_best.estimated_1rm}kg <span className="text-zinc-500">1RM</span>
+              <p className="mt-0.5 font-mono text-foreground">
+                ≈ {r.personal_best.estimated_1rm}kg <span className="text-subtle">1RM</span>
               </p>
-              <p className="text-[10px] text-zinc-600">
+              <p className="text-[10px] text-faint">
                 {r.personal_best.reps} × {r.personal_best.weight_kg}kg
               </p>
             </div>
@@ -140,12 +146,12 @@ export function EquipmentRecommendationCard({ data }: { data: Recommendation }) 
         </div>
       )}
 
-      <p className="mt-4 text-sm text-zinc-300">{data.rationale}</p>
+      <p className="mt-4 text-sm text-muted">{data.rationale}</p>
 
       {!!r.cues?.length && (
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {r.cues.map((c) => (
-            <li key={c} className="rounded-full bg-zinc-800/80 px-2 py-0.5 text-[11px] text-zinc-300">
+            <li key={c} className="rounded-full bg-surface-2/80 px-2 py-0.5 text-[11px] text-muted">
               {c}
             </li>
           ))}
@@ -153,15 +159,17 @@ export function EquipmentRecommendationCard({ data }: { data: Recommendation }) 
       )}
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link
-          href={`/workouts/new?exercise=${encodeURIComponent(r.exercise_id)}`}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500"
-        >
-          Start workout
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}>
+          <Link
+            href={`/workouts/new?exercise=${encodeURIComponent(r.exercise_id)}`}
+            className="group inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500"
+          >
+            Start workout
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -177,12 +185,12 @@ function Stat({
   accent?: boolean;
 }) {
   return (
-    <div
-      className={`rounded-lg border border-zinc-800 ${accent ? "bg-red-950/30" : "bg-zinc-900/60"} px-3 py-2 text-center`}
+    <StaggerItem
+      className={`rounded-lg border border-border ${accent ? "bg-red-950/30" : "bg-surface/60"} px-3 py-2 text-center`}
     >
-      <p className="text-[10px] uppercase tracking-wide text-zinc-500">{label}</p>
-      <p className={`mt-0.5 font-mono text-lg ${accent ? "text-red-200" : "text-white"}`}>{value}</p>
-      {hint && <p className="text-[10px] text-zinc-600">{hint}</p>}
-    </div>
+      <p className="text-[10px] uppercase tracking-wide text-subtle">{label}</p>
+      <p className={`mt-0.5 font-mono text-lg ${accent ? "text-red-200" : "text-foreground"}`}>{value}</p>
+      {hint && <p className="text-[10px] text-faint">{hint}</p>}
+    </StaggerItem>
   );
 }

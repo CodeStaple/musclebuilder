@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { api, getToken } from "@/core/api-client";
+import { api } from "@/core/api-client";
+import { useIsAuthed } from "@/core/useIsAuthed";
 import { useAppStore } from "@/core/store";
 import { useHeatmapValues } from "../hooks/useHeatmap";
 import { DEMO_MUSCLE_EVENTS, getMuscleLabel } from "../model/muscles";
@@ -13,12 +15,13 @@ interface PanelProps {
 export function MuscleEventsPanel({ muscle }: PanelProps) {
   const setSelectedMuscle = useAppStore((s) => s.setSelectedMuscle);
   const { isDemo } = useHeatmapValues();
+  const authed = useIsAuthed();
   const label = getMuscleLabel(muscle);
 
   const { data: events } = useQuery({
     queryKey: ["muscle-events", muscle, isDemo],
     queryFn: async () => {
-      if (isDemo || !getToken()) {
+      if (isDemo || !authed) {
         return DEMO_MUSCLE_EVENTS[muscle] ?? [];
       }
       try {
@@ -32,32 +35,32 @@ export function MuscleEventsPanel({ muscle }: PanelProps) {
   });
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 max-h-48 overflow-y-auto rounded-t-xl border border-zinc-700 bg-zinc-900/95 p-4 backdrop-blur-md">
+    <div className="absolute bottom-0 left-0 right-0 max-h-48 overflow-y-auto rounded-t-xl border border-border-strong bg-surface/95 p-4 backdrop-blur-md">
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="font-semibold capitalize text-white">{label}</h3>
+        <h3 className="font-semibold capitalize text-foreground">{label}</h3>
         <button
           type="button"
           onClick={() => setSelectedMuscle(null)}
-          className="rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+          className="rounded p-1 text-muted hover:bg-surface-2 hover:text-foreground"
           aria-label="Close"
         >
           ✕
         </button>
       </div>
-      <p className="mb-2 text-xs text-zinc-500">Events that raised heat on this muscle (decay model ~36h)</p>
+      <p className="mb-2 text-xs text-subtle">Events that raised heat on this muscle (decay model ~36h)</p>
       <ul className="space-y-1.5">
         {(events ?? []).slice(0, 8).map((e, i) => (
           <li key={i} className="flex justify-between text-sm">
-            <span className="text-zinc-300">{e.exercise}</span>
+            <span className="text-muted">{e.exercise}</span>
             <span className="font-mono text-red-400">+{e.contribution?.toFixed(2)}</span>
           </li>
         ))}
         {(!events || events.length === 0) && (
-          <li className="text-sm text-zinc-500">
+          <li className="text-sm text-subtle">
             No recent stimulus —{" "}
-            <a href="/workouts/new" className="text-red-400 hover:underline">
+            <Link href="/workouts/new" className="text-red-400 hover:underline">
               log a workout
-            </a>{" "}
+            </Link>{" "}
             targeting this muscle.
           </li>
         )}

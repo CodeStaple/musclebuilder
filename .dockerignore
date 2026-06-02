@@ -1,0 +1,23 @@
+# Keep host-specific and heavy artifacts out of the build context so images are
+# reproducible and don't inherit macOS/local binaries.
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+.git
+.direnv
+.envrc.local
+# Next.js local dev env (localhost values) must never enter the prod build —
+# production env comes from the server-side .env at runtime.
+**/.env.local
+**/.env*.local
+**/.DS_Store
+**/coverage
+**/playwright-report
+**/.cursor

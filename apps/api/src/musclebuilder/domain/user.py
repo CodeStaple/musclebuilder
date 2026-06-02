@@ -31,6 +31,7 @@ class User(BaseModel):
     units: UnitPref = UnitPref.KG
     locale: str = "en"
     timezone: str = "UTC"
+    experience: Literal["beginner", "intermediate", "advanced"] | None = None
     created_at: datetime | None = None
     deleted_at: datetime | None = None
 

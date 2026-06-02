@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MuscleBuilder — Free hypertrophy training, AI everywhere</title>
+    <meta
+      name="description"
+      content="A live 3D muscle recovery heatmap, an AI coach in every screen, readiness scoring and progress tracking. Everything free."
+    />
+    <meta property="og:title" content="MuscleBuilder — Free, with AI everywhere" />
+    <meta property="og:description" content="Watch every set light up a live muscle recovery heatmap, then let AI plan your next session. 100% free." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://musclebuilder.io" />
+    <meta property="og:image" content="https://musclebuilder.io/assets/workout-hero.png" />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="/">
+        <img src="/assets/icon.svg" alt="" width="26" height="26" />
+        <span>Muscle<strong>Builder</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#heatmap">Heatmap</a>
+        <a href="#ai">AI</a>
+        <a href="#features">Features</a>
+        <a class="btn btn-primary" href="https://app.musclebuilder.io">Open the app — free</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="heatmap">
+        <!-- Live 3D anatomy arena as a full-bleed hero background (same model as the app) -->
+        <div class="hero-bg">
+          <iframe
+            id="arena-embed"
+            title="MuscleBuilder 3D muscle recovery heatmap"
+            loading="lazy"
+            allow="fullscreen"
+          ></iframe>
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-inner">
+          <div class="badges reveal">
+            <span class="pill pill-free">100% Free</span>
+            <span class="pill pill-ai"><span class="dot"></span> AI everywhere</span>
+          </div>
+          <h1 class="reveal">
+            Train by <span class="accent">recovery</span>.<br />
+            Coached by <span class="ai-text">AI</span>. <span class="free-text">Free.</span>
+          </h1>
+          <p class="lede reveal">
+            Every set you log lights up a live 3D muscle recovery heatmap. An AI coach reads it —
+            and your readiness, streak and PRs — to tell you exactly what to train today.
+          </p>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary btn-lg" href="https://app.musclebuilder.io">Start training — it's free</a>
+            <a class="btn btn-ghost btn-lg" href="https://app.musclebuilder.io">Open the heatmap</a>
+          </div>
+          <p class="micro reveal">No credit card · No paywalls · AI built into every screen</p>
+        </div>
+
+        <div class="hero-overlay">
+          <span class="figure-title">Live recovery heatmap</span>
+          <span class="legend">
+            <i class="lg lg-hot"></i> fatigued
+            <i class="lg lg-warm"></i> working
+            <i class="lg lg-cool"></i> fresh
+          </span>
+          <span class="hero-hint">Tap a muscle for progress &amp; AI next steps · drag to rotate</span>
+        </div>
+      </section>
+
+      <!-- AI EVERYWHERE -->
+      <section class="ai" id="ai">
+        <div class="section-head reveal">
+          <p class="kicker"><span class="dot"></span> AI everywhere</p>
+          <h2>Not a chatbot bolted on. AI in every step.</h2>
+          <p>From the first question to your last set, intelligence is woven through the whole loop.</p>
+        </div>
+        <div class="ai-grid">
+          <div class="ai-chip reveal">Conversational onboarding</div>
+          <div class="ai-chip reveal">Daily workout suggestions</div>
+          <div class="ai-chip reveal">Next-set weight &amp; reps</div>
+          <div class="ai-chip reveal">Snap-a-meal macros</div>
+          <div class="ai-chip reveal">Readiness auto-regulation</div>
+          <div class="ai-chip reveal">Personalized daily email</div>
+          <div class="ai-chip reveal">Form &amp; recovery Q&amp;A</div>
+          <div class="ai-chip reveal">Plateau &amp; stall detection</div>
+        </div>
+        <div class="chat-demo reveal">
+          <div class="bubble user">What should I train today?</div>
+          <div class="bubble ai">
+            Your chest and front delts are still fatigued — let's do a <b>pull day</b>. I queued 5 lifts and set
+            your top working weights from last session.
+          </div>
+          <div class="bubble action">▶ Start this workout</div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="features" id="features">
+        <div class="section-head reveal">
+          <h2>One app, the whole training loop</h2>
+          <p>Log, recover, plan, repeat — with the science handled for you. All free.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="ico ico-red">❤</div>
+            <h3>Live recovery heatmap</h3>
+            <p>A real 3D anatomical model glows by how fatigued each muscle is, cooling as you recover.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico ico-amber">✦</div>
+            <h3>AI hypertrophy coach</h3>
+            <p>Chat a coach that reads your data and can set goals, plans and your next set — with your OK.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico ico-emerald">
+              <svg class="mini-ring" viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-fg" cx="18" cy="18" r="15"/></svg>
+            </div>
+            <h3>Daily readiness</h3>
+            <p>HRV, sleep, resting HR and check-ins blend into a score that auto-regulates today's load.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico ico-cyan">
+              <svg class="mini-bars" viewBox="0 0 36 24"><rect class="bar b1" x="2" width="6" rx="2"/><rect class="bar b2" x="11" width="6" rx="2"/><rect class="bar b3" x="20" width="6" rx="2"/><rect class="bar b4" x="29" width="6" rx="2"/></svg>
+            </div>
+            <h3>Progress &amp; PRs</h3>
+            <p>Automatic estimated-1RM curves, weekly volume vs. target, streaks and PR celebrations.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico ico-violet">⟳</div>
+            <h3>Smart planner</h3>
+            <p>Double-progression and stall detection prescribe weight and reps from your own history.</p>
+          </article>
+          <article class="card reveal">
+            <div class="ico ico-rose">⌾</div>
+            <h3>Nutrition &amp; sync</h3>
+            <p>Snap a meal for macros, and sync Apple Health or Garmin so recovery stays honest.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FREE BAND -->
+      <section class="free-band">
+        <div class="free-inner reveal">
+          <p class="kicker">Pricing</p>
+          <h2>Everything above. <span class="free-text">Free.</span></h2>
+          <p class="free-sub">No tiers, no trials, no "upgrade for AI". The whole app, every feature, zero cost.</p>
+          <a class="btn btn-primary btn-lg" href="https://app.musclebuilder.io">Create your free account</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="brand">
+        <img src="/assets/icon.svg" alt="" width="22" height="22" />
+        <span>Muscle<strong>Builder</strong></span>
+      </div>
+      <p>&copy; <span id="yr"></span> MuscleBuilder · Free, with AI everywhere · <a href="https://app.musclebuilder.io">app.musclebuilder.io</a></p>
+    </footer>
+
+    <script src="/app.js?v=2" defer></script>
+  </body>
+</html>

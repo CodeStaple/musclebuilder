@@ -18,7 +18,13 @@ const WorkoutScene = dynamic(() => import("./WorkoutScene").then((m) => m.Workou
   loading: () => <ArenaLoadingOverlay label="Loading workout avatar…" />,
 });
 
-export function AvatarStage({ fullBleed = false }: { fullBleed?: boolean }) {
+export function AvatarStage({
+  fullBleed = false,
+  showcase = false,
+}: {
+  fullBleed?: boolean;
+  showcase?: boolean;
+}) {
   const mode = useAppStore((s) => s.avatarMode);
   const selectedMuscle = useAppStore((s) => s.selectedMuscle);
   const anatomySceneLoading = useAppStore((s) => s.anatomySceneLoading);
@@ -26,8 +32,8 @@ export function AvatarStage({ fullBleed = false }: { fullBleed?: boolean }) {
   return (
     <div
       className={cn(
-        "relative h-full w-full overflow-hidden bg-zinc-950",
-        !fullBleed && "flex min-h-0 flex-col rounded-2xl border border-zinc-800 shadow-xl ring-1 ring-red-950/30",
+        "relative h-full w-full overflow-hidden bg-background",
+        !fullBleed && "flex min-h-0 flex-col rounded-2xl border border-border shadow-xl ring-1 ring-red-950/30",
         !fullBleed && "h-[min(75vh,680px)]",
       )}
     >
@@ -35,7 +41,7 @@ export function AvatarStage({ fullBleed = false }: { fullBleed?: boolean }) {
         <div className="arena-vignette pointer-events-none absolute inset-0 z-[1]" />
         {mode === "anatomy" ? (
           <>
-            <AnatomyArena />
+            <AnatomyArena showcase={showcase} />
             {anatomySceneLoading && <ArenaLoadingOverlay />}
             <HudOverlay />
           </>

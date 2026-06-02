@@ -314,7 +314,7 @@ async def suggest_day_route(
     events = await workout_repo.get_stimulus_events(user_id, datetime.now(timezone.utc) - timedelta(days=14))
     heat_events = [(ts, stim) for ts, _name, _eid, _idx, stim in events]
     heatmap_vals = compute_current_heatmap(heat_events, datetime.now(timezone.utc))
-    heatmap = {k: v.heat for k, v in heatmap_vals.items()}
+    heatmap = {k: float(v) for k, v in heatmap_vals.items()}
 
     week_start = day - timedelta(days=day.weekday())
     r = await session.execute(
@@ -322,7 +322,14 @@ async def suggest_day_route(
     )
     week_entries = [{"weekday": m.weekday, "kind": m.kind, "split": None} for m in r.scalars()]
 
-    return suggest_day(user_id, day, heatmap, recent, equipment, week_entries)
+    from musclebuilder.adapters.outbound.db.repositories import SqlHealthRepo
+    from musclebuilder.application.readiness import compute_readiness
+
+    readiness = compute_readiness(await SqlHealthRepo(session).readiness_inputs(user_id))
+
+    return suggest_day(
+        user_id, day, heatmap, recent, equipment, week_entries, readiness=readiness["score"]
+    )
 
 
 equipment_extra = APIRouter(prefix="/equipment", tags=["equipment"])

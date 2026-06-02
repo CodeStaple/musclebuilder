@@ -25,13 +25,13 @@ function RecoveryRing({ value }: { value: number }) {
             strokeLinecap="round"
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-white">
+        <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-foreground">
           {recovery}
         </span>
       </div>
       <div className="text-center">
-        <p className="text-[10px] uppercase tracking-wider text-zinc-500">Recovery</p>
-        <p className="text-xs font-semibold text-white">{recovery}% ready</p>
+        <p className="text-[10px] uppercase tracking-wider text-subtle">Recovery</p>
+        <p className="text-xs font-semibold text-foreground">{recovery}% ready</p>
       </div>
     </div>
   );
@@ -46,18 +46,18 @@ export function InsightsRail({ className }: { className?: string }) {
     <GlassPanel
       variant="panel"
       className={cn(
-        "z-20 flex w-56 shrink-0 flex-col gap-4 border-r border-zinc-800/80 p-4 lg:w-60",
+        "z-20 flex w-56 shrink-0 flex-col gap-4 border-r border-border/80 p-4 lg:w-60",
         className,
       )}
     >
       <RecoveryRing value={fatigue} />
 
       <div>
-        <p className="mb-2 text-[10px] uppercase tracking-wider text-zinc-500">Hottest muscles</p>
+        <p className="mb-2 text-[10px] uppercase tracking-wider text-subtle">Hottest muscles</p>
         {isLoading ? (
           <div className="space-y-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-6 animate-pulse rounded bg-zinc-800" />
+              <div key={i} className="h-6 animate-pulse rounded bg-surface-2" />
             ))}
           </div>
         ) : (
@@ -73,7 +73,7 @@ export function InsightsRail({ className }: { className?: string }) {
       </div>
 
       <div>
-        <p className="mb-2 text-[10px] uppercase tracking-wider text-zinc-500">Quick actions</p>
+        <p className="mb-2 text-[10px] uppercase tracking-wider text-subtle">Quick actions</p>
         <div className="flex flex-col gap-1.5">
           <Link
             href="/workouts/new"
@@ -83,7 +83,7 @@ export function InsightsRail({ className }: { className?: string }) {
           </Link>
           <Link
             href="/schedule"
-            className="rounded-lg bg-zinc-800/80 px-3 py-2 text-center text-xs text-zinc-300 hover:bg-zinc-700"
+            className="rounded-lg bg-surface-2/80 px-3 py-2 text-center text-xs text-muted hover:bg-surface-2"
           >
             Planner
           </Link>

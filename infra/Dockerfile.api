@@ -1,17 +1,40 @@
-FROM python:3.12-slim
+# syntax=docker/dockerfile:1
+# Multi-stage build for the FastAPI API + arq worker (shared image).
+# The worker reuses this image with a command override (see compose/Helm).
 
-WORKDIR /app
-
-RUN pip install uv
-
-COPY apps/api/pyproject.toml apps/api/
-COPY apps/api/src apps/api/src
-
+# ---- builder: resolve deps into a venv with uv ----
+FROM python:3.12-slim AS builder
+# Pin uv to the image's system Python (3.12) and never download a managed
+# interpreter — otherwise the venv links to a uv-managed Python that isn't
+# present in the runtime stage.
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+RUN pip install --no-cache-dir uv
 WORKDIR /app/apps/api
-RUN uv sync
 
-ENV PYTHONPATH=/app/apps/api/src
+# Install dependencies first (cached layer) then the project.
+COPY apps/api/pyproject.toml apps/api/uv.lock* ./
+RUN uv sync --no-install-project --no-dev --python python3.12 || uv sync --no-dev --python python3.12
+COPY apps/api/ ./
+COPY apps/api/alembic.ini ./alembic.ini
+RUN uv sync --no-dev --python python3.12
 
+# ---- runtime: slim, non-root ----
+FROM python:3.12-slim AS runtime
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PATH="/app/apps/api/.venv/bin:$PATH" \
+    PYTHONPATH=/app/apps/api/src
+RUN useradd --create-home --uid 10001 appuser \
+    && apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app/apps/api
+COPY --from=builder /app/apps/api /app/apps/api
+USER appuser
 EXPOSE 8000
 
-CMD ["uv", "run", "uvicorn", "musclebuilder.main:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD curl -fsS http://localhost:8000/ops/healthz || exit 1
+
+# Default: API server. Worker overrides CMD with:
+#   arq musclebuilder.workers.WorkerSettings
+CMD ["uvicorn", "musclebuilder.main:app", "--host", "0.0.0.0", "--port", "8000"]

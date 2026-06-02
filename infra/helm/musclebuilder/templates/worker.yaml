@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-worker
+  labels:
+    {{- include "mb.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: worker
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: worker
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: worker
+          image: {{ include "mb.apiImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # Shared API image, arq command override.
+          command: ["arq", "musclebuilder.workers.WorkerSettings"]
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+            - secretRef:
+                name: {{ include "mb.secretName" . }}
+          # No HTTP endpoint — liveness via a process check (arq running).
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pgrep -f 'arq musclebuilder.workers.WorkerSettings' > /dev/null"]
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}

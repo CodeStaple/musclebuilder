@@ -39,7 +39,7 @@ const labelize = (id: string) =>
 export function EquipmentExerciseList({ ranked, onPreview }: Props) {
   if (ranked.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-400">
+      <div className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted">
         No curated exercises for this equipment yet.
       </div>
     );
@@ -56,7 +56,7 @@ export function EquipmentExerciseList({ ranked, onPreview }: Props) {
           <li
             key={ex.exercise_id}
             className={`group relative rounded-xl border ${
-              isPick ? "border-red-900/50 bg-red-950/10" : "border-zinc-800 bg-zinc-900/60"
+              isPick ? "border-red-900/50 bg-red-950/10" : "border-border bg-surface/60"
             } transition hover:border-red-800`}
           >
             <Link
@@ -64,33 +64,33 @@ export function EquipmentExerciseList({ ranked, onPreview }: Props) {
               className="flex items-stretch gap-3 p-3"
             >
               <div className="flex w-7 shrink-0 flex-col items-center justify-center">
-                <span className={`font-mono text-xs ${isPick ? "text-red-400" : "text-zinc-500"}`}>
+                <span className={`font-mono text-xs ${isPick ? "text-red-400" : "text-subtle"}`}>
                   #{idx + 1}
                 </span>
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="truncate font-medium text-white">{ex.name}</p>
+                  <p className="truncate font-medium text-foreground">{ex.name}</p>
                   {ex.is_compound && (
-                    <span className="rounded-full bg-zinc-800 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-zinc-400">
+                    <span className="rounded-full bg-surface-2 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-muted">
                       Compound
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 truncate text-xs text-zinc-500">
+                <p className="mt-0.5 truncate text-xs text-subtle">
                   {ex.primary_muscles.slice(0, 3).map(labelize).join(" · ") || "—"}
                 </p>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-zinc-400">
-                  <span className="font-mono text-zinc-300">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted">
+                  <span className="font-mono text-muted">
                     {ex.prescription.sets}×{ex.prescription.reps} @ {ex.prescription.weight_kg}kg
                   </span>
                   {ex.last_session && (
-                    <span className="text-zinc-500">
+                    <span className="text-subtle">
                       last: {ex.last_session.reps}×{ex.last_session.weight_kg}kg
                     </span>
                   )}
                   {ex.personal_best && (
-                    <span className="text-zinc-500">
+                    <span className="text-subtle">
                       1RM ≈ {ex.personal_best.estimated_1rm}kg
                     </span>
                   )}
@@ -103,7 +103,7 @@ export function EquipmentExerciseList({ ranked, onPreview }: Props) {
                     {Math.round(fresh * 100)}%
                   </span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-600" />
+                <ChevronRight className="h-4 w-4 text-faint" />
               </div>
             </Link>
             <button
@@ -116,7 +116,7 @@ export function EquipmentExerciseList({ ranked, onPreview }: Props) {
                   muscles: ex.primary_muscles.map(labelize),
                 });
               }}
-              className="absolute right-12 top-3 rounded-lg bg-zinc-800/80 p-1.5 text-zinc-300 opacity-0 ring-1 ring-zinc-700 transition group-hover:opacity-100 hover:bg-zinc-700"
+              className="absolute right-12 top-3 rounded-lg bg-surface-2/80 p-1.5 text-muted opacity-0 ring-1 ring-border-strong transition group-hover:opacity-100 hover:bg-surface-2"
               aria-label={getExerciseMedia(ex.exercise_id)?.youtubeId ? "Watch demo" : "Find demo"}
               title={getExerciseMedia(ex.exercise_id)?.youtubeId ? "Watch demo" : "Search YouTube"}
             >

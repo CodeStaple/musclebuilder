@@ -2,10 +2,12 @@
 
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Dumbbell } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { Stagger, fadeUpVariants, motion } from "@/components/motion";
 import { api } from "@/core/api-client";
 import { useIsAuthed } from "@/core/useIsAuthed";
 import { POPULAR_EXERCISES, toDisplayExercise, type DisplayExercise, type RawExercise } from "../lib/exerciseDisplay";
+import { muscleGroupVisual } from "../lib/muscleGroupVisual";
 
 type Props = {
   onPick: (exercise: DisplayExercise) => void;
@@ -34,34 +36,52 @@ export function PopularExerciseGrid({ onPick, onMore, limit = 8 }: Props) {
   const heading = (recents?.length ?? 0) > 0 ? "Continue where you left off" : "Quick start";
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-medium text-zinc-300">{heading}</h2>
-        <button type="button" onClick={onMore} className="text-xs text-red-400 hover:underline">
+        <h2 className="text-sm font-semibold text-foreground">{heading}</h2>
+        <button type="button" onClick={onMore} className="text-xs font-medium text-red-400 hover:text-red-300">
           Browse all
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        {list.map((ex) => (
-          <button
-            key={ex.id}
-            type="button"
-            onClick={() => onPick(ex)}
-            className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3 text-left hover:border-red-800 hover:bg-zinc-900"
-          >
-            <div className="flex items-center gap-2">
-              <Dumbbell className="h-4 w-4 shrink-0 text-zinc-500" />
-              <p className="truncate text-sm font-medium text-white">{ex.name}</p>
-            </div>
-            <p className="mt-1 truncate text-xs text-zinc-500">
-              {ex.muscles.slice(0, 2).join(" · ") || ex.muscle_group} · {ex.equipment}
-            </p>
-            <p className="mt-1 font-mono text-[11px] text-zinc-600">
-              {ex.defaults.sets}×{ex.defaults.reps} @ RPE {ex.defaults.rpe}
-            </p>
-          </button>
-        ))}
-      </div>
+      <Stagger className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {list.map((ex) => {
+          const v = muscleGroupVisual(ex.muscle_group);
+          const Icon = v.Icon;
+          return (
+            <motion.button
+              key={ex.id}
+              type="button"
+              onClick={() => onPick(ex)}
+              variants={fadeUpVariants}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.97 }}
+              className="group flex w-full items-center gap-3 rounded-2xl border border-border bg-surface/60 p-3 text-left transition-colors hover:border-border-strong hover:bg-surface hover:shadow-lg hover:shadow-black/40"
+            >
+              <div
+                className={`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${v.gradient}`}
+              >
+                <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_60%)]" />
+                <Icon className="relative h-6 w-6 text-foreground drop-shadow" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-foreground">{ex.name}</p>
+                <p className="mt-0.5 truncate text-xs text-muted">
+                  {ex.muscles.slice(0, 2).join(" · ") || v.label}
+                </p>
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-medium capitalize text-muted">
+                    {ex.equipment}
+                  </span>
+                  <span className="font-mono text-[10px] text-subtle">
+                    {ex.defaults.sets}×{ex.defaults.reps}
+                  </span>
+                </div>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0 text-faint transition-colors group-hover:text-red-400" />
+            </motion.button>
+          );
+        })}
+      </Stagger>
     </div>
   );
 }

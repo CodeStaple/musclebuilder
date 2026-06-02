@@ -131,8 +131,8 @@ db.up: ## Start postgres only
 	@$(COMPOSE) up -d postgres
 
 .PHONY: db.migrate
-db.migrate: ## Create/update database schema (uses SQLAlchemy create_all until alembic is wired)
-	@cd $(API_DIR) && $(PYTHON) -m musclebuilder.adapters.outbound.db.bootstrap
+db.migrate: ## Apply database migrations (alembic upgrade head)
+	@cd $(API_DIR) && $(ALEMBIC) upgrade head
 
 .PHONY: db.revision
 db.revision: ## Create a new alembic revision  (usage: make db.revision M="add foo")
@@ -358,6 +358,32 @@ anatomy.optimize: ## Optimize anatomy.glb -> anatomy.draco.glb (preserves per-mu
 .PHONY: anatomy.ensure
 anatomy.ensure: ## Fetch + optimize anatomy GLB if missing (idempotent)
 	@bash infra/scripts/anatomy-ensure.sh
+
+# ============================================================================
+# Voice coach avatar (rigged GLB with viseme / ARKit blendshapes)
+# ============================================================================
+COACH_DIR := apps/web/public/coach
+COACH_OUT := $(COACH_DIR)/coach.glb
+# Provide a GLB that exposes Oculus viseme (`viseme_*`) or ARKit-52 blendshape
+# morph targets so lip-sync can drive the mouth. Sources: a Ready Player Me
+# avatar (https://readyplayer.me) exported with visemes, or a MetaHuman GLB
+# export. The app falls back to a procedural reactive head when this is absent.
+COACH_AVATAR_URL ?=
+
+.PHONY: coach.fetch
+coach.fetch: ## Download the voice-coach avatar GLB (set COACH_AVATAR_URL=)
+	@mkdir -p $(COACH_DIR)
+	@if [ -f "$(COACH_OUT)" ]; then \
+	  echo "Already exists: $(COACH_OUT) (delete to re-fetch)"; \
+	elif [ -n "$(COACH_AVATAR_URL)" ]; then \
+	  echo "Fetching $(COACH_AVATAR_URL) -> $(COACH_OUT)"; \
+	  curl -fsSL "$(COACH_AVATAR_URL)" -o "$(COACH_OUT)"; \
+	  echo "Saved $(COACH_OUT)"; \
+	else \
+	  echo "No COACH_AVATAR_URL set and $(COACH_OUT) missing."; \
+	  echo "The voice coach will use the procedural fallback head."; \
+	  echo "  make coach.fetch COACH_AVATAR_URL=https://models.readyplayer.me/<id>.glb?morphTargets=ARKit,Oculus%20Visemes"; \
+	fi
 
 # ============================================================================
 # Housekeeping

@@ -23,7 +23,7 @@ function Segment({
   activeClass?: string;
 }) {
   return (
-    <div className="flex rounded-lg bg-zinc-900/80 p-0.5 ring-1 ring-zinc-800/80">
+    <div className="flex rounded-lg bg-surface/80 p-0.5 ring-1 ring-border/80">
       {options.map((o) => (
         <button
           key={o.id}
@@ -31,7 +31,7 @@ function Segment({
           onClick={() => onChange(o.id)}
           className={cn(
             "rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors",
-            value === o.id ? activeClass : "text-zinc-400 hover:text-white",
+            value === o.id ? activeClass : "text-muted hover:text-foreground",
           )}
         >
           {o.label}
@@ -90,7 +90,7 @@ export function ArenaCommandBar() {
             aria-pressed={xrayEnabled}
             className={cn(
               "rounded-lg px-3 py-1.5 text-xs font-medium",
-              xrayEnabled ? "bg-cyan-700 text-white" : "bg-zinc-900/80 text-zinc-400 ring-1 ring-zinc-800",
+              xrayEnabled ? "bg-cyan-700 text-white" : "bg-surface/80 text-muted ring-1 ring-border",
             )}
           >
             X-Ray
@@ -100,7 +100,7 @@ export function ArenaCommandBar() {
               <button
                 type="button"
                 onClick={() => setLayersOpen((o) => !o)}
-                className="rounded-lg bg-zinc-900/80 px-3 py-1.5 text-xs text-zinc-300 ring-1 ring-zinc-800"
+                className="rounded-lg bg-surface/80 px-3 py-1.5 text-xs text-muted ring-1 ring-border"
               >
                 Layers
               </button>
@@ -112,7 +112,7 @@ export function ArenaCommandBar() {
           <button
             type="button"
             onClick={() => setPalette(palette === "viridis" ? "ryb" : "viridis")}
-            className="rounded-lg bg-zinc-900/80 px-3 py-1.5 text-xs text-zinc-400 ring-1 ring-zinc-800 hover:text-white"
+            className="rounded-lg bg-surface/80 px-3 py-1.5 text-xs text-muted ring-1 ring-border hover:text-foreground"
           >
             {palette}
           </button>
@@ -122,7 +122,7 @@ export function ArenaCommandBar() {
             aria-pressed={autoRotate}
             className={cn(
               "rounded-lg px-3 py-1.5 text-xs font-medium",
-              autoRotate ? "bg-violet-700 text-white" : "bg-zinc-900/80 text-zinc-400 ring-1 ring-zinc-800",
+              autoRotate ? "bg-violet-700 text-white" : "bg-surface/80 text-muted ring-1 ring-border",
             )}
           >
             Auto-rotate
@@ -134,7 +134,7 @@ export function ArenaCommandBar() {
         <select
           value={selectedClipId}
           onChange={(e) => setSelectedClipId(e.target.value)}
-          className="rounded-lg bg-zinc-900/80 px-2 py-1.5 text-xs text-zinc-300 ring-1 ring-zinc-800"
+          className="rounded-lg bg-surface/80 px-2 py-1.5 text-xs text-muted ring-1 ring-border"
         >
           {ANIMATION_CLIPS.map((c) => (
             <option key={c.id} value={c.id}>
@@ -157,7 +157,7 @@ export function ArenaCommandBar() {
           <button
             type="button"
             onClick={() => setAudioEnabled(!audioEnabled)}
-            className="rounded-lg p-2 text-zinc-400 hover:text-white"
+            className="rounded-lg p-2 text-muted hover:text-foreground"
             aria-label={audioEnabled ? "Mute" : "Sound on"}
           >
             {audioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -167,7 +167,7 @@ export function ArenaCommandBar() {
           <button
             type="button"
             onClick={() => setMoreOpen((o) => !o)}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-zinc-400"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-muted"
             aria-label="More options"
           >
             <MoreHorizontal className="h-5 w-5" />
@@ -187,27 +187,27 @@ export function ArenaCommandBar() {
               onChange={(id) => setHeatmapMode(id as "current" | "predicted")}
               activeClass="bg-orange-600 text-white"
             />
-            <button type="button" onClick={toggleXrayLayers} className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs">
+            <button type="button" onClick={toggleXrayLayers} className="rounded-lg bg-surface-2 px-3 py-1.5 text-xs">
               X-Ray
             </button>
             <button
               type="button"
               onClick={() => setPalette(palette === "viridis" ? "ryb" : "viridis")}
-              className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs"
+              className="rounded-lg bg-surface-2 px-3 py-1.5 text-xs"
             >
               Palette
             </button>
             <button
               type="button"
               onClick={() => setAutoRotate(!autoRotate)}
-              className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs"
+              className="rounded-lg bg-surface-2 px-3 py-1.5 text-xs"
             >
               Rotate
             </button>
             <button
               type="button"
               onClick={() => setAudioEnabled(!audioEnabled)}
-              className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs"
+              className="rounded-lg bg-surface-2 px-3 py-1.5 text-xs"
             >
               Sound
             </button>
@@ -228,7 +228,7 @@ export function ArenaCommandBar() {
   }
 
   return (
-    <div className="relative shrink-0 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
+    <div className="relative shrink-0 border-b border-border bg-background/90 backdrop-blur-sm">
       {barInner}
     </div>
   );

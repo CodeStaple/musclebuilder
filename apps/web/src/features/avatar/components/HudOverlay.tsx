@@ -32,9 +32,9 @@ export function HudOverlay() {
       </AnimatePresence>
 
       {hoverHeat !== null && hoveredMuscle && !mobile && (
-        <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-zinc-950/80 px-4 py-1.5 text-xs text-zinc-300 ring-1 ring-zinc-800 backdrop-blur-md">
-          <span className="font-medium text-white">{getMuscleLabel(hoveredMuscle)}</span>
-          <span className="mx-2 text-zinc-600">·</span>
+        <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-background/80 px-4 py-1.5 text-xs text-muted ring-1 ring-border backdrop-blur-md">
+          <span className="font-medium text-foreground">{getMuscleLabel(hoveredMuscle)}</span>
+          <span className="mx-2 text-faint">·</span>
           <span className="text-orange-400">{(hoverHeat * 100).toFixed(0)}% heat</span>
         </div>
       )}

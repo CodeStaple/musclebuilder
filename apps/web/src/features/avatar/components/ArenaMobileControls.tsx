@@ -37,7 +37,7 @@ export function ArenaMobileControls({
           <button
             type="button"
             onClick={() => onInsightsOpen(!insightsOpen)}
-            className="flex items-center gap-1.5 text-xs font-medium text-zinc-200"
+            className="flex items-center gap-1.5 text-xs font-medium text-foreground"
           >
             <BarChart3 className="h-4 w-4" />
             Insights
@@ -52,7 +52,7 @@ export function ArenaMobileControls({
             <button
               type="button"
               onClick={() => onLayersOpen(!layersOpen)}
-              className="flex items-center gap-1.5 text-xs font-medium text-zinc-200"
+              className="flex items-center gap-1.5 text-xs font-medium text-foreground"
             >
               <Layers className="h-4 w-4" />
               Layers
@@ -71,7 +71,7 @@ export function ArenaMobileControls({
             )}
             aria-label="Toggle X-Ray"
           >
-            <ScanEye className="h-5 w-5 text-zinc-200" />
+            <ScanEye className="h-5 w-5 text-foreground" />
           </button>
           <button
             type="button"
@@ -79,7 +79,7 @@ export function ArenaMobileControls({
             className="flex h-11 w-11 items-center justify-center rounded-full glass-light"
             aria-label="Reset view"
           >
-            <RotateCcw className="h-5 w-5 text-zinc-200" />
+            <RotateCcw className="h-5 w-5 text-foreground" />
           </button>
         </div>
 
@@ -100,7 +100,7 @@ export function ArenaMobileControls({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+              className="fixed inset-0 z-40 bg-overlay lg:hidden"
               onClick={() => onLayersOpen(false)}
               aria-label="Close layers"
             />
@@ -111,7 +111,7 @@ export function ArenaMobileControls({
               className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-45 lg:hidden"
             >
               <GlassPanel variant="sheet" className="p-4 pb-6">
-                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-600" />
+                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-surface-2" />
                 <LayerToggleContent />
               </GlassPanel>
             </motion.div>

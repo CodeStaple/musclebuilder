@@ -197,7 +197,7 @@ function Scene({
       <Suspense
         fallback={
           <Html center>
-            <div className="text-xs text-zinc-500">Loading…</div>
+            <div className="text-xs text-subtle">Loading…</div>
           </Html>
         }
       >
@@ -240,7 +240,7 @@ export function Exercise3DAnimator({ pattern, cycleSeconds = 4, equipmentId }: P
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative h-full w-full overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950">
+    <div ref={wrapperRef} className="relative h-full w-full overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-surface/60 to-background">
       {!contextLost ? (
         <Canvas
           camera={{ position: [2.2, 1.6, 2.4], fov: 32 }}
@@ -270,7 +270,7 @@ export function Exercise3DAnimator({ pattern, cycleSeconds = 4, equipmentId }: P
         </Canvas>
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-          <p className="text-sm text-zinc-300">3D view paused</p>
+          <p className="text-sm text-muted">3D view paused</p>
           <button
             type="button"
             onClick={() => setContextLost(false)}
@@ -284,20 +284,20 @@ export function Exercise3DAnimator({ pattern, cycleSeconds = 4, equipmentId }: P
       {/* Overlay */}
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full bg-black/50 px-2 py-1 text-[10px] backdrop-blur">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
-        <span className="text-zinc-200">{phaseLabel}</span>
+        <span className="text-white">{phaseLabel}</span>
       </div>
       <div className="absolute right-3 top-3 z-10 flex items-center gap-1">
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
-          className="rounded-full bg-black/50 p-1.5 text-zinc-200 backdrop-blur hover:bg-black/70"
+          className="rounded-full bg-black/50 p-1.5 text-white backdrop-blur hover:bg-black/70"
           aria-label={playing ? "Pause" : "Play"}
         >
           {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         </button>
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-black/40 px-2 py-1 text-[10px] text-zinc-400 backdrop-blur">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-black/40 px-2 py-1 text-[10px] text-zinc-300 backdrop-blur">
         Drag to rotate
       </div>
     </div>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>MuscleBuilder</string>
+  <key>UILaunchScreen</key>
+  <dict/>
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>remote-notification</string>
+    <string>processing</string>
+  </array>
+  <!-- HealthKit usage descriptions are REQUIRED by App Store review. -->
+  <key>NSHealthShareUsageDescription</key>
+  <string>MuscleBuilder reads your workouts, heart rate variability, resting heart rate, and sleep to compute your daily readiness score and recovery heatmap.</string>
+  <key>NSHealthUpdateUsageDescription</key>
+  <string>MuscleBuilder does not write to Health; this permission is only requested if you choose to export sessions.</string>
+  <key>BGTaskSchedulerPermittedIdentifiers</key>
+  <array>
+    <string>app.musclebuilder.healthsync</string>
+  </array>
+</dict>
+</plist>

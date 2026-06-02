@@ -101,22 +101,22 @@ export default function LibraryPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Library</h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             Coaching tools, periodized programs, and recovery science — pick a tab.
           </p>
         </div>
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-subtle" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search…"
-            className="w-56 rounded-lg bg-zinc-900 py-2 pl-9 pr-3 text-sm text-white ring-1 ring-zinc-800"
+            className="w-56 rounded-lg bg-surface py-2 pl-9 pr-3 text-sm text-foreground ring-1 ring-border"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-1 border-b border-zinc-800">
+      <div className="flex flex-wrap gap-1 border-b border-border">
         {(
           [
             { id: "tricks", label: "Training Tricks", count: tricks?.length },
@@ -130,13 +130,13 @@ export default function LibraryPage() {
             onClick={() => setTab(t.id)}
             className={`relative -mb-px border-b-2 px-3 py-2 text-sm transition ${
               tab === t.id
-                ? "border-red-500 text-white"
-                : "border-transparent text-zinc-400 hover:text-zinc-200"
+                ? "border-red-500 text-foreground"
+                : "border-transparent text-muted hover:text-foreground"
             }`}
           >
             {t.label}
             {t.count != null && (
-              <span className="ml-2 rounded-full bg-zinc-800 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+              <span className="ml-2 rounded-full bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted">
                 {t.count}
               </span>
             )}
@@ -147,7 +147,7 @@ export default function LibraryPage() {
       {tab === "tricks" && (
         <>
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <Filter className="h-3.5 w-3.5 text-zinc-500" />
+            <Filter className="h-3.5 w-3.5 text-subtle" />
             {TRICK_CATEGORIES.map((c) => (
               <button
                 key={c.label}
@@ -156,7 +156,7 @@ export default function LibraryPage() {
                 className={`rounded-full px-3 py-1 transition ${
                   trickCat === c.id
                     ? "bg-red-600 text-white"
-                    : "bg-zinc-900 text-zinc-400 hover:bg-zinc-800"
+                    : "bg-surface text-muted hover:bg-surface-2"
                 }`}
               >
                 {c.label}
@@ -168,7 +168,7 @@ export default function LibraryPage() {
               <TrickCard key={t.id} trick={t} />
             ))}
             {filteredTricks.length === 0 && (
-              <p className="col-span-full text-sm text-zinc-500">No tricks match.</p>
+              <p className="col-span-full text-sm text-subtle">No tricks match.</p>
             )}
           </div>
         </>
@@ -177,7 +177,7 @@ export default function LibraryPage() {
       {tab === "programs" && (
         <>
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <Filter className="h-3.5 w-3.5 text-zinc-500" />
+            <Filter className="h-3.5 w-3.5 text-subtle" />
             {PROGRAM_LEVELS.map((l) => (
               <button
                 key={l.label}
@@ -186,7 +186,7 @@ export default function LibraryPage() {
                 className={`rounded-full px-3 py-1 transition ${
                   programLevel === l.id
                     ? "bg-cyan-600 text-white"
-                    : "bg-zinc-900 text-zinc-400 hover:bg-zinc-800"
+                    : "bg-surface text-muted hover:bg-surface-2"
                 }`}
               >
                 {l.label}
@@ -198,7 +198,7 @@ export default function LibraryPage() {
               <ProgramCard key={p.id} program={p} />
             ))}
             {filteredPrograms.length === 0 && (
-              <p className="col-span-full text-sm text-zinc-500">No programs match.</p>
+              <p className="col-span-full text-sm text-subtle">No programs match.</p>
             )}
           </div>
         </>
@@ -207,16 +207,16 @@ export default function LibraryPage() {
       {tab === "science" && (
         <div className="grid gap-4 md:grid-cols-2">
           {(science ?? []).map((f) => (
-            <div key={f.id} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+            <div key={f.id} className="rounded-2xl border border-border bg-surface/60 p-4">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-medium text-white">{f.title}</h3>
+                <h3 className="font-medium text-foreground">{f.title}</h3>
                 {f.tau_hours != null && (
-                  <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
+                  <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">
                     τ {f.tau_hours}h
                   </span>
                 )}
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{f.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{f.body}</p>
               {f.citation_url && (
                 <a
                   href={f.citation_url}

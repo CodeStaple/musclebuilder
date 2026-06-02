@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { motion } from "@/components/motion";
 
 type TrickCardProps = {
   trick: {
@@ -28,44 +29,53 @@ export function TrickCard({ trick }: TrickCardProps) {
   const diff = trick.difficulty ?? 0;
 
   return (
-    <Link
-      href={`/library/tricks/${encodeURIComponent(trick.id)}`}
-      className={`group block rounded-2xl border border-zinc-800 bg-gradient-to-br ${cat?.from ?? "from-zinc-900/60"} to-zinc-950 p-4 ring-1 ring-zinc-800/40 transition hover:border-red-800 hover:${cat?.ring ?? "ring-red-900/40"}`}
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
     >
+      <Link
+        href={`/library/tricks/${encodeURIComponent(trick.id)}`}
+        className={`group block rounded-2xl border border-border bg-gradient-to-br ${cat?.from ?? "from-surface/60"} to-background p-4 ring-1 ring-border/40 transition hover:border-red-800 hover:${cat?.ring ?? "ring-red-900/40"}`}
+      >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+          <p className="text-[10px] uppercase tracking-wider text-subtle">
             {cat?.label ?? "Technique"}
           </p>
-          <h3 className="mt-0.5 font-medium text-white">{trick.name}</h3>
+          <h3 className="mt-0.5 font-medium text-foreground">{trick.name}</h3>
         </div>
-        <ChevronRight className="h-4 w-4 shrink-0 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:text-red-400" />
+        <ChevronRight className="h-4 w-4 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:text-red-400" />
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-zinc-400 line-clamp-3">{trick.description}</p>
-      <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
+      <p className="mt-2 text-xs leading-relaxed text-muted line-clamp-3">{trick.description}</p>
+      <div className="mt-3 flex items-center justify-between text-[11px] text-subtle">
         <div className="flex items-center gap-2">
           {trick.tempo && (
-            <span className="rounded-full bg-zinc-800/80 px-2 py-0.5 font-mono">
+            <span className="rounded-full bg-surface-2/80 px-2 py-0.5 font-mono">
               {trick.tempo}
             </span>
           )}
           {trick.rir_target != null && (
-            <span className="rounded-full bg-zinc-800/80 px-2 py-0.5">
+            <span className="rounded-full bg-surface-2/80 px-2 py-0.5">
               RIR {trick.rir_target}
             </span>
           )}
         </div>
-        {diff > 0 && (
-          <div className="flex items-center gap-0.5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div
-                key={i}
-                className={`h-1.5 w-1.5 rounded-full ${i < diff ? "bg-red-500" : "bg-zinc-700"}`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-    </Link>
+          {diff > 0 && (
+            <div className="flex items-center gap-0.5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-1.5 w-1.5 rounded-full ${i < diff ? "bg-red-500" : "bg-surface-2"}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </Link>
+    </motion.div>
   );
 }

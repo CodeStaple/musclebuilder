@@ -64,30 +64,30 @@ export function GarminCard() {
   });
 
   if (isLoading) {
-    return <div className="h-32 animate-pulse rounded-xl bg-zinc-900" />;
+    return <div className="h-32 animate-pulse rounded-xl bg-surface" />;
   }
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
+    <div className="rounded-xl border border-border bg-surface/60 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-medium text-white">Garmin</h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <h2 className="font-medium text-foreground">Garmin</h2>
+          <p className="mt-1 text-sm text-muted">
             Pull steps, sleep, HRV, VO₂ and workouts straight from your Garmin device.
           </p>
         </div>
         {status?.connected ? (
           <span className="rounded-full bg-emerald-900/40 px-2 py-0.5 text-xs text-emerald-200">Connected</span>
         ) : (
-          <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs text-zinc-400">Not connected</span>
+          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted">Not connected</span>
         )}
       </div>
 
       {!status?.configured && (
         <div className="mt-3 rounded-lg border border-amber-900/40 bg-amber-950/20 p-3 text-xs text-amber-200">
           Garmin Health API requires a partner key. Once you have one, set{" "}
-          <code className="rounded bg-zinc-900 px-1">GARMIN_CONSUMER_KEY</code> and{" "}
-          <code className="rounded bg-zinc-900 px-1">GARMIN_CONSUMER_SECRET</code> in <code>.envrc.local</code>.{" "}
+          <code className="rounded bg-surface px-1">GARMIN_CONSUMER_KEY</code> and{" "}
+          <code className="rounded bg-surface px-1">GARMIN_CONSUMER_SECRET</code> in <code>.envrc.local</code>.{" "}
           <a
             href="https://developer.garmin.com/health-api/"
             target="_blank"
@@ -116,7 +116,7 @@ export function GarminCard() {
             <button
               type="button"
               onClick={() => disconnect.mutate()}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 hover:border-red-700"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-border-strong px-4 py-2 text-sm text-muted hover:border-red-700"
             >
               <Trash2 className="h-4 w-4" />
               Disconnect
@@ -135,9 +135,9 @@ export function GarminCard() {
         )}
       </div>
 
-      <div className="mt-4 border-t border-zinc-800 pt-3">
-        <p className="text-xs uppercase tracking-wide text-zinc-500">Manual activity import</p>
-        <p className="mt-1 text-xs text-zinc-400">
+      <div className="mt-4 border-t border-border pt-3">
+        <p className="text-xs uppercase tracking-wide text-subtle">Manual activity import</p>
+        <p className="mt-1 text-xs text-muted">
           Export an activity from Garmin Connect — either <strong>.fit</strong> or <strong>.tcx</strong> works — and drop it
           here.{" "}
           <a
@@ -154,7 +154,7 @@ export function GarminCard() {
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={upload.isPending}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200 hover:border-red-700 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg border border-border-strong px-3 py-2 text-xs text-foreground hover:border-red-700 disabled:opacity-60"
           >
             <Upload className="h-3.5 w-3.5" />
             {upload.isPending ? "Uploading…" : "Upload .fit or .tcx"}
@@ -174,7 +174,7 @@ export function GarminCard() {
       </div>
 
       {status?.last_synced_at && (
-        <p className="mt-3 text-[11px] text-zinc-600">
+        <p className="mt-3 text-[11px] text-faint">
           Last sync: {new Date(status.last_synced_at).toLocaleString()}
         </p>
       )}

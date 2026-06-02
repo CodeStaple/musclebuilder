@@ -188,7 +188,7 @@ function Scene({
           <Suspense
             fallback={
               <Html center>
-                <div className="text-xs text-zinc-500">Loading anatomy…</div>
+                <div className="text-xs text-subtle">Loading anatomy…</div>
               </Html>
             }
           >
@@ -265,8 +265,8 @@ export function EquipmentAnatomyHero({
 
       {contextLost && (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-          <p className="text-sm text-zinc-300">3D view paused</p>
-          <p className="text-xs text-zinc-500">
+          <p className="text-sm text-muted">3D view paused</p>
+          <p className="text-xs text-subtle">
             Browser limited GPU resources. Refresh to restore.
           </p>
           <button

@@ -126,13 +126,13 @@ export function RepTempoAnimator({ pattern }: Props) {
   };
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 to-zinc-950 p-4">
+    <div className="rounded-2xl border border-border bg-gradient-to-b from-surface/80 to-background p-4">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-xs uppercase tracking-wider text-zinc-500">Rep Tempo Animator</p>
-          <h3 className="mt-0.5 text-sm font-medium text-white">
+          <p className="text-xs uppercase tracking-wider text-subtle">Rep Tempo Animator</p>
+          <h3 className="mt-0.5 text-sm font-medium text-foreground">
             {currentPhase?.label ?? "Idle"}
-            <span className="ml-2 font-mono text-xs text-zinc-500">
+            <span className="ml-2 font-mono text-xs text-subtle">
               {currentPhase ? `${repIndex}/${currentPhase.count}` : ""}
             </span>
           </h3>
@@ -149,7 +149,7 @@ export function RepTempoAnimator({ pattern }: Props) {
           <button
             type="button"
             onClick={reset}
-            className="rounded-lg bg-zinc-800 p-2 text-zinc-300 hover:bg-zinc-700"
+            className="rounded-lg bg-surface-2 p-2 text-muted hover:bg-surface-2"
             aria-label="Reset"
           >
             <RotateCcw className="h-4 w-4" />
@@ -159,8 +159,8 @@ export function RepTempoAnimator({ pattern }: Props) {
 
       {/* Bar travel visualization */}
       <div className="mt-4 grid grid-cols-[80px_1fr_80px] items-end gap-3">
-        <div className="text-right text-[10px] uppercase tracking-wide text-zinc-500">Top</div>
-        <div className="relative h-32 overflow-hidden rounded-lg bg-zinc-900/70 ring-1 ring-zinc-800">
+        <div className="text-right text-[10px] uppercase tracking-wide text-subtle">Top</div>
+        <div className="relative h-32 overflow-hidden rounded-lg bg-surface/70 ring-1 ring-border">
           {/* Gradient track */}
           <div className="absolute inset-0 bg-gradient-to-b from-red-950/30 via-transparent to-emerald-950/30" />
           {/* Bar */}
@@ -178,7 +178,7 @@ export function RepTempoAnimator({ pattern }: Props) {
             {phaseLabel}
           </div>
         </div>
-        <div className="text-left text-[10px] uppercase tracking-wide text-zinc-500">Bottom</div>
+        <div className="text-left text-[10px] uppercase tracking-wide text-subtle">Bottom</div>
       </div>
 
       {/* Phase progress strip */}
@@ -187,7 +187,7 @@ export function RepTempoAnimator({ pattern }: Props) {
           <div
             key={i}
             className={`relative h-1.5 flex-1 overflow-hidden rounded-full ${
-              i < phaseIndex ? "bg-emerald-600" : i === phaseIndex ? "bg-zinc-700" : "bg-zinc-900"
+              i < phaseIndex ? "bg-emerald-600" : i === phaseIndex ? "bg-surface-2" : "bg-surface"
             }`}
             title={`${p.label} · ${p.count} reps @ ${p.tempo}`}
           >
@@ -201,7 +201,7 @@ export function RepTempoAnimator({ pattern }: Props) {
         ))}
       </div>
 
-      <div className="mt-3 text-xs text-zinc-500">
+      <div className="mt-3 text-xs text-subtle">
         Tempo {currentPhase?.tempo ?? "—"} · 1 rep ≈ {repDur.toFixed(1)}s · @ {Math.round((currentPhase?.intensity_factor ?? 0) * 100)}% load
         {currentPhase?.rest_after_s ? ` · rest ${currentPhase.rest_after_s}s` : ""}
       </div>

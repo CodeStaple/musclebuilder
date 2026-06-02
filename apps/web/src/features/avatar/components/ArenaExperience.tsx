@@ -10,15 +10,25 @@ import { MuscleStatPanel } from "./MuscleStatPanel";
 import { ArenaMobileControls } from "./ArenaMobileControls";
 import { ArenaInsightsDrawer } from "./ArenaInsightsDrawer";
 import { useIsMobileArena } from "../hooks/useIsMobileArena";
+import { useAppStore } from "@/core/store";
+import type { MuscleId } from "../model/muscles";
 
 export function ArenaExperience() {
   const mobile = useIsMobileArena();
+  const setSelectedMuscle = useAppStore((s) => s.setSelectedMuscle);
   const [insightsOpen, setInsightsOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
 
   useEffect(() => {
     preloadAnatomyAsset();
   }, []);
+
+  // Deep-link: /avatar?muscle=<id> selects that muscle on arrival.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const m = new URLSearchParams(window.location.search).get("muscle");
+    if (m) setSelectedMuscle(m as MuscleId);
+  }, [setSelectedMuscle]);
 
   useEffect(() => {
     const lock = insightsOpen || layersOpen;

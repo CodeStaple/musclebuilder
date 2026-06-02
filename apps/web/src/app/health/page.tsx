@@ -12,7 +12,7 @@ import { GarminCard } from "@/features/health/GarminCard";
 
 export default function HealthPage() {
   return (
-    <Suspense fallback={<div className="p-6 h-40 animate-pulse rounded-xl bg-zinc-900" />}>
+    <Suspense fallback={<div className="p-6 h-40 animate-pulse rounded-xl bg-surface" />}>
       <HealthPageInner />
     </Suspense>
   );
@@ -58,27 +58,27 @@ function HealthPageInner() {
       {authed && (
         <>
           <section className="space-y-3">
-            <h2 className="text-sm font-medium text-zinc-300">Apple Health</h2>
+            <h2 className="text-sm font-medium text-muted">Apple Health</h2>
             <AppleShortcutCard />
 
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
-              <h3 className="font-medium text-white">Bulk import from export.zip</h3>
-              <p className="mt-1 text-sm text-zinc-400">
+            <div className="rounded-xl border border-border bg-surface/60 p-4">
+              <h3 className="font-medium text-foreground">Bulk import from export.zip</h3>
+              <p className="mt-1 text-sm text-muted">
                 For full history: open Health app → tap your avatar → <em>Export All Health Data</em> → upload the resulting ZIP here.
                 Steps, resting HR, HRV, sleep, weight and VO₂ records will be ingested.
               </p>
               <div className="mt-3 flex items-center gap-3">
-                <label className="inline-flex cursor-pointer items-center rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200 hover:border-red-700">
+                <label className="inline-flex cursor-pointer items-center rounded-lg border border-border-strong px-3 py-2 text-xs text-foreground hover:border-red-700">
                   <input type="file" accept=".zip,.xml" onChange={handleUpload} disabled={importing} className="hidden" />
                   {importing ? "Uploading…" : "Choose export.zip"}
                 </label>
-                {jobId && <span className="text-xs text-zinc-500">Job {jobId.slice(0, 8)} — processing in background</span>}
+                {jobId && <span className="text-xs text-subtle">Job {jobId.slice(0, 8)} — processing in background</span>}
               </div>
             </div>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-medium text-zinc-300">Garmin</h2>
+            <h2 className="text-sm font-medium text-muted">Garmin</h2>
             <GarminCard />
           </section>
         </>

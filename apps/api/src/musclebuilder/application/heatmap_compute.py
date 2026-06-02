@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Iterable
 
-from musclebuilder.domain.muscle import HeatValue, MuscleGroup
+from musclebuilder.domain.muscle import HeatValue
 from musclebuilder.domain.workout import Exercise, SetLog
 
 
@@ -37,13 +37,18 @@ def compute_current_heatmap(
     events: Iterable[tuple[datetime, dict[str, float]]],
     now: datetime,
     tau_by_muscle: dict[str, float] | None = None,
+    tau_scale: float = 1.0,
 ) -> dict[str, HeatValue]:
-    """Sum decayed stimulus across all events."""
+    """Sum decayed stimulus across all events.
+
+    `tau_scale` globally stretches recovery time constants — driven by the
+    user's daily readiness (low readiness -> >1.0 -> heat lingers longer).
+    """
     heat: dict[str, float] = {}
     for ts, stimulus_map in events:
         hours_ago = (now - ts).total_seconds() / 3600
         for muscle, stimulus in stimulus_map.items():
-            tau = (tau_by_muscle or {}).get(muscle, DEFAULT_TAU_HOURS)
+            tau = (tau_by_muscle or {}).get(muscle, DEFAULT_TAU_HOURS) * tau_scale
             heat[muscle] = heat.get(muscle, 0) + decay(stimulus, hours_ago, tau)
     return {m: HeatValue(v) for m, v in heat.items()}
 

@@ -58,12 +58,12 @@ export default function WorkoutEditorPage() {
 
   const inProgress = session && !session.finished_at;
 
-  if (isLoading) return <div className="p-6 animate-pulse h-40 bg-zinc-900 rounded-xl" />;
+  if (isLoading) return <div className="p-6 animate-pulse h-40 bg-surface rounded-xl" />;
 
   return (
     <div className="space-y-4 p-6 max-w-2xl">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link href="/workouts" className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white">
+        <Link href="/workouts" className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground">
           <ArrowLeft className="h-3 w-3" />
           Workouts
         </Link>
@@ -80,7 +80,7 @@ export default function WorkoutEditorPage() {
             type="button"
             onClick={confirmDeleteSession}
             disabled={deleteSession.isPending}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400 hover:border-red-700 hover:text-red-300 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs text-muted hover:border-red-700 hover:text-red-300 disabled:opacity-50"
           >
             <Trash2 className="h-3.5 w-3.5" />
             {deleteSession.isPending ? "Deleting…" : "Delete session"}
@@ -91,7 +91,7 @@ export default function WorkoutEditorPage() {
       <div>
         <h1 className="text-xl font-bold">Workout session</h1>
         {session && (
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-subtle">
             {new Date(session.started_at).toLocaleString()} ·{" "}
             <span className={inProgress ? "text-amber-300" : "text-emerald-400"}>
               {inProgress ? "In progress" : "Complete"}
@@ -101,22 +101,22 @@ export default function WorkoutEditorPage() {
       </div>
 
       {(sets?.length ?? 0) === 0 ? (
-        <div className="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">
+        <div className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-subtle">
           No sets logged. {inProgress && "Tap Continue logging to add sets, or delete this session."}
         </div>
       ) : (
         <ul className="space-y-2">
           {(sets ?? []).map((s) => (
-            <li key={s.set_index} className="flex items-center justify-between rounded-lg border border-zinc-800 bg-zinc-900/60 p-3">
-              <span className="text-sm text-zinc-300">
-                <span className="font-mono text-xs text-zinc-500 mr-2">#{s.set_index + 1}</span>
+            <li key={s.set_index} className="flex items-center justify-between rounded-lg border border-border bg-surface/60 p-3">
+              <span className="text-sm text-muted">
+                <span className="font-mono text-xs text-subtle mr-2">#{s.set_index + 1}</span>
                 {labelize(s.exercise_id)} — {s.reps}×{s.weight_kg}kg
-                {s.rpe != null && <span className="text-zinc-500"> @ RPE {s.rpe}</span>}
+                {s.rpe != null && <span className="text-subtle"> @ RPE {s.rpe}</span>}
               </span>
               <button
                 type="button"
                 onClick={() => deleteSet.mutate(s.set_index)}
-                className="rounded p-1 text-zinc-500 hover:text-red-400"
+                className="rounded p-1 text-subtle hover:text-red-400"
                 aria-label="Delete set"
               >
                 <Trash2 className="h-3.5 w-3.5" />

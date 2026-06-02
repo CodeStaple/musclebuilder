@@ -37,11 +37,11 @@ export function AppleShortcutCard() {
   };
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
+    <div className="rounded-xl border border-border bg-surface/60 p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="font-medium text-white">Apple Health → Daily via Shortcut</h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <h2 className="font-medium text-foreground">Apple Health → Daily via Shortcut</h2>
+          <p className="mt-1 text-sm text-muted">
             Easiest no-app option. Create an iOS Shortcut that pulls today&apos;s HealthKit numbers and POSTs them here automatically each morning.
           </p>
         </div>
@@ -60,56 +60,56 @@ export function AppleShortcutCard() {
       {config && (
         <div className="mt-4 space-y-3">
           <div className="grid gap-2">
-            <div className="rounded-lg bg-zinc-950 p-3 ring-1 ring-zinc-800">
+            <div className="rounded-lg bg-background p-3 ring-1 ring-border">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-wide text-zinc-500">Endpoint</span>
+                <span className="text-xs uppercase tracking-wide text-subtle">Endpoint</span>
                 <button
                   type="button"
                   onClick={() => copy(config.endpoint)}
-                  className="text-xs text-zinc-400 hover:text-white"
+                  className="text-xs text-muted hover:text-foreground"
                   aria-label="Copy endpoint"
                 >
                   <Copy className="h-3 w-3" />
                 </button>
               </div>
-              <p className="mt-1 break-all font-mono text-xs text-zinc-200">{config.endpoint}</p>
+              <p className="mt-1 break-all font-mono text-xs text-foreground">{config.endpoint}</p>
             </div>
-            <div className="rounded-lg bg-zinc-950 p-3 ring-1 ring-zinc-800">
+            <div className="rounded-lg bg-background p-3 ring-1 ring-border">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-wide text-zinc-500">Auth header (long-lived)</span>
+                <span className="text-xs uppercase tracking-wide text-subtle">Auth header (long-lived)</span>
                 <button
                   type="button"
                   onClick={() => copy(`Bearer ${config.token}`)}
-                  className="text-xs text-zinc-400 hover:text-white"
+                  className="text-xs text-muted hover:text-foreground"
                   aria-label="Copy token"
                 >
                   <Copy className="h-3 w-3" />
                 </button>
               </div>
-              <p className="mt-1 break-all font-mono text-xs text-zinc-200">Bearer {config.token}</p>
+              <p className="mt-1 break-all font-mono text-xs text-foreground">Bearer {config.token}</p>
             </div>
-            <div className="rounded-lg bg-zinc-950 p-3 ring-1 ring-zinc-800">
+            <div className="rounded-lg bg-background p-3 ring-1 ring-border">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-wide text-zinc-500">JSON body template</span>
+                <span className="text-xs uppercase tracking-wide text-subtle">JSON body template</span>
                 <button
                   type="button"
                   onClick={() => copy(JSON.stringify(config.body_template, null, 2))}
-                  className="text-xs text-zinc-400 hover:text-white"
+                  className="text-xs text-muted hover:text-foreground"
                   aria-label="Copy body"
                 >
                   <Copy className="h-3 w-3" />
                 </button>
               </div>
-              <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap font-mono text-[11px] text-zinc-300">
+              <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap font-mono text-[11px] text-muted">
                 {JSON.stringify(config.body_template, null, 2)}
               </pre>
             </div>
           </div>
 
-          <ol className="space-y-1.5 text-xs text-zinc-400">
+          <ol className="space-y-1.5 text-xs text-muted">
             {config.instructions.map((step, i) => (
               <li key={i} className="flex gap-2">
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[10px] text-zinc-300">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[10px] text-muted">
                   {i + 1}
                 </span>
                 <span>{step}</span>
@@ -124,7 +124,7 @@ export function AppleShortcutCard() {
         </div>
       )}
 
-      <div className="mt-4 flex items-center gap-3 border-t border-zinc-800 pt-3 text-xs text-zinc-500">
+      <div className="mt-4 flex items-center gap-3 border-t border-border pt-3 text-xs text-subtle">
         <FileDown className="h-3.5 w-3.5" />
         <span>Or upload an export.zip below for full historical backfill.</span>
       </div>

@@ -8,8 +8,9 @@ from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from musclebuilder.adapters.inbound.http.middleware.auth_jwt import get_current_user_id
-from musclebuilder.adapters.outbound.db.repositories import SqlWorkoutRepo
+from musclebuilder.adapters.outbound.db.repositories import SqlPRRepo, SqlWorkoutRepo
 from musclebuilder.adapters.outbound.db.session import get_session
+from musclebuilder.application.prs import detect_pr
 from musclebuilder.domain.workout import SetLog, WorkoutSession
 
 router = APIRouter(prefix="/workouts", tags=["workouts"])
@@ -49,7 +50,28 @@ async def add_set(session_id: UUID, body: AddSetRequest, user_id: UUID = Depends
         exercise_id=body.exercise_id, set_index=body.set_index, reps=body.reps,
         weight_kg=body.weight_kg, rpe=body.rpe, rir=body.rir, completed_at=datetime.now(timezone.utc),
     )
-    return await repo.add_set(session_id, sl)
+    saved = await repo.add_set(session_id, sl)
+
+    # Persist a PR if this set's estimated 1RM beats the prior best for the lift.
+    pr_repo = SqlPRRepo(session)
+    best = await pr_repo.get_best(user_id, body.exercise_id)
+    pr = detect_pr(
+        user_id, body.exercise_id, body.weight_kg, body.reps,
+        best_e1rm=best.e1rm if best else None,
+        achieved_at=saved.completed_at,
+    )
+    pr_out = None
+    if pr is not None:
+        saved_pr = await pr_repo.add(pr)
+        pr_out = {
+            "exercise_id": saved_pr.exercise_id,
+            "weight_kg": saved_pr.weight_kg,
+            "reps": saved_pr.reps,
+            "e1rm": saved_pr.e1rm,
+            "previous_e1rm": best.e1rm if best else None,
+        }
+
+    return {"set": saved, "pr": pr_out, "is_pr": pr_out is not None}
 
 
 @router.patch("/{session_id}")

@@ -1,0 +1,114 @@
+## Global image settings
+image:
+  registry: ghcr.io
+  repository: musclebuilder
+  # api + worker share one image; web is separate. Tags overridden in CI.
+  apiTag: latest
+  webTag: latest
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+## API (FastAPI)
+api:
+  replicas: 2
+  port: 8000
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 512Mi }
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 70
+
+## arq worker (same image, command override). No HTTP — exec liveness only.
+worker:
+  replicas: 1
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 512Mi }
+
+## Next.js web (NEXT_PUBLIC_API_URL is baked at build time — see Dockerfile.web)
+web:
+  replicas: 2
+  port: 3000
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+## Ingress (TLS via cert-manager)
+ingress:
+  enabled: true
+  className: nginx
+  tls: true
+  clusterIssuer: letsencrypt-prod
+  apiHost: api.musclebuilder.example.com
+  webHost: app.musclebuilder.example.com
+
+## Non-secret config (ConfigMap). DATABASE_URL/REDIS_URL/S3_ENDPOINT default to
+## the in-cluster dev stores; override for managed services in prod.
+config:
+  DATABASE_URL: postgresql+asyncpg://musclebuilder:musclebuilder@{{ .Release.Name }}-postgres:5432/musclebuilder
+  REDIS_URL: redis://{{ .Release.Name }}-redis:6379/0
+  S3_ENDPOINT: http://{{ .Release.Name }}-minio:9000
+  S3_BUCKET: musclebuilder
+  LOG_LEVEL: info
+  # Auth0 (non-secret). AUTH0_DOMAIN has no scheme; AUTH0_AUDIENCE is the API id.
+  AUTH0_DOMAIN: ""
+  AUTH0_AUDIENCE: ""
+  AUTH0_CLIENT_ID: ""
+  VAPID_SUBJECT: "mailto:admin@musclebuilder.app"
+  APNS_BUNDLE_ID: app.musclebuilder.MuscleBuilder
+  # Daily newsletter SMTP (non-secret bits). Leave SMTP_HOST empty to disable
+  # email; the sender + cron degrade to a logged no-op.
+  SMTP_HOST: ""
+  SMTP_PORT: "587"
+  SMTP_USE_TLS: "true"
+  SMTP_FROM_EMAIL: "coach@musclebuilder.app"
+  SMTP_FROM_NAME: "MuscleBuilder"
+
+## Secrets. For real deployments prefer external-secrets / sealed-secrets and set
+## `secrets.create: false`, referencing an existing Secret via `secrets.existingSecret`.
+secrets:
+  create: true
+  existingSecret: ""
+  data:
+    # Auth0 web SDK: client secret + session encryption key (openssl rand -hex 32).
+    AUTH0_CLIENT_SECRET: "change-me"
+    AUTH0_SECRET: "change-me-too"
+    GROQ_API_KEY: ""
+    USDA_FDC_API_KEY: ""
+    S3_ACCESS_KEY: "minioadmin"
+    S3_SECRET_KEY: "minioadmin"
+    GARMIN_CONSUMER_KEY: ""
+    GARMIN_CONSUMER_SECRET: ""
+    SENTRY_DSN: ""
+    VAPID_PUBLIC_KEY: ""
+    VAPID_PRIVATE_KEY: ""
+    APNS_KEY_P8: ""
+    SMTP_USER: ""
+    SMTP_PASSWORD: ""
+
+## Pre-upgrade DB migration job (alembic upgrade head)
+migrations:
+  enabled: true
+  seed: true   # also run an idempotent seed after migrate
+
+## Prometheus scraping of /ops/metrics
+metrics:
+  serviceMonitor:
+    enabled: false
+
+## Lightweight in-cluster dev backing stores (DISABLE in production)
+backingStores:
+  postgres:
+    enabled: true
+    image: postgres:16-alpine
+    storage: 5Gi
+  redis:
+    enabled: true
+    image: redis:7-alpine
+  minio:
+    enabled: true
+    image: minio/minio:latest
+    storage: 5Gi

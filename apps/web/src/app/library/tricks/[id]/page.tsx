@@ -65,10 +65,10 @@ export default function TrickDetailPage() {
   });
 
   if (isLoading) {
-    return <div className="m-6 h-40 animate-pulse rounded-xl bg-zinc-900" />;
+    return <div className="m-6 h-40 animate-pulse rounded-xl bg-surface" />;
   }
   if (!data) {
-    return <p className="p-6 text-sm text-zinc-400">Trick not found.</p>;
+    return <p className="p-6 text-sm text-muted">Trick not found.</p>;
   }
 
   const ytId = data.video_youtube_id;
@@ -77,44 +77,44 @@ export default function TrickDetailPage() {
     <div className="space-y-6 p-6 pb-24 max-w-4xl">
       <Link
         href="/library"
-        className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white"
+        className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground"
       >
         <ArrowLeft className="h-3 w-3" />
         Library
       </Link>
 
       {/* Hero */}
-      <div className="rounded-2xl border border-zinc-800 bg-gradient-to-br from-red-950/30 via-zinc-900/80 to-zinc-950 p-6">
+      <div className="rounded-2xl border border-border bg-gradient-to-br from-red-950/30 via-surface/80 to-background p-6">
         <p className="text-[10px] uppercase tracking-wider text-red-400">
           {CATEGORY_LABEL[data.category ?? ""] ?? "Technique"}
         </p>
         <h1 className="mt-1 text-3xl font-bold">{data.name}</h1>
-        <p className="mt-2 text-sm text-zinc-300 max-w-2xl">{data.description}</p>
+        <p className="mt-2 text-sm text-muted max-w-2xl">{data.description}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {data.tempo && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-3 py-1 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs">
               <Timer className="h-3 w-3" />
               Tempo <span className="font-mono">{data.tempo}</span>
             </span>
           )}
           {data.rir_target != null && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-3 py-1 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs">
               <Target className="h-3 w-3" /> RIR {data.rir_target}
             </span>
           )}
           {data.duration_minutes_per_set != null && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-3 py-1 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs">
               <Timer className="h-3 w-3" /> ~{data.duration_minutes_per_set} min / set
             </span>
           )}
           {!!data.difficulty && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-zinc-900 px-3 py-1 text-xs">
+            <span className="inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 text-xs">
               Difficulty
               <span className="ml-1 inline-flex gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <span
                     key={i}
-                    className={`h-1.5 w-1.5 rounded-full ${i < (data.difficulty ?? 0) ? "bg-red-500" : "bg-zinc-700"}`}
+                    className={`h-1.5 w-1.5 rounded-full ${i < (data.difficulty ?? 0) ? "bg-red-500" : "bg-surface-2"}`}
                   />
                 ))}
               </span>
@@ -134,12 +134,12 @@ export default function TrickDetailPage() {
         {data.rep_pattern && data.rep_pattern.length > 0 ? (
           <RepTempoAnimator pattern={data.rep_pattern} />
         ) : (
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-500">
+          <div className="rounded-2xl border border-border bg-surface/40 p-6 text-sm text-subtle">
             This technique has no rep pattern — focus on the cues + science below.
           </div>
         )}
 
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3">
+        <div className="rounded-2xl border border-border bg-surface/40 p-3">
           {ytId ? (
             showVideo ? (
               <div className="aspect-video overflow-hidden rounded-xl bg-black">
@@ -156,17 +156,17 @@ export default function TrickDetailPage() {
               <button
                 type="button"
                 onClick={() => setShowVideo(true)}
-                className="flex aspect-video w-full items-center justify-center rounded-xl bg-zinc-950 ring-1 ring-zinc-800 hover:ring-red-700"
+                className="flex aspect-video w-full items-center justify-center rounded-xl bg-background ring-1 ring-border hover:ring-red-700"
               >
                 <PlayCircle className="h-10 w-10 text-red-500" />
               </button>
             )
           ) : (
-            <div className="flex aspect-video items-center justify-center rounded-xl bg-zinc-950 text-xs text-zinc-500">
+            <div className="flex aspect-video items-center justify-center rounded-xl bg-background text-xs text-subtle">
               No video yet
             </div>
           )}
-          <p className="mt-3 text-xs text-zinc-500">Demo video</p>
+          <p className="mt-3 text-xs text-subtle">Demo video</p>
         </div>
       </div>
 
@@ -179,7 +179,7 @@ export default function TrickDetailPage() {
             </h2>
             <ul className="mt-3 space-y-2">
               {data.key_cues.map((c, i) => (
-                <li key={i} className="flex gap-2 text-sm text-zinc-300">
+                <li key={i} className="flex gap-2 text-sm text-muted">
                   <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-900/60 text-[10px] text-emerald-200">
                     {i + 1}
                   </span>
@@ -196,7 +196,7 @@ export default function TrickDetailPage() {
             </h2>
             <ul className="mt-3 space-y-2">
               {data.common_mistakes.map((c, i) => (
-                <li key={i} className="flex gap-2 text-sm text-zinc-300">
+                <li key={i} className="flex gap-2 text-sm text-muted">
                   <span className="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
                   <span>{c}</span>
                 </li>
@@ -208,8 +208,8 @@ export default function TrickDetailPage() {
 
       {/* Best-for + apply */}
       {data.best_for_exercises && data.best_for_exercises.length > 0 && (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+        <div className="rounded-2xl border border-border bg-surface/40 p-4">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Dumbbell className="h-4 w-4" /> Best applied to
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -217,7 +217,7 @@ export default function TrickDetailPage() {
               <Link
                 key={eid}
                 href={`/workouts/new?exercise=${encodeURIComponent(eid)}&tempo=${encodeURIComponent(data.tempo ?? "")}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-zinc-200 hover:border-red-700 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5 text-xs text-foreground hover:border-red-700 hover:text-foreground"
               >
                 {labelize(eid)}
                 <Sparkles className="h-3 w-3 text-red-400" />
@@ -229,12 +229,12 @@ export default function TrickDetailPage() {
 
       {/* Science */}
       {(data.science_summary || data.research_url) && (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+        <div className="rounded-2xl border border-border bg-surface/40 p-4">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <BookOpen className="h-4 w-4" /> Why it works
           </h2>
           {data.science_summary && (
-            <p className="mt-2 text-sm leading-relaxed text-zinc-300">{data.science_summary}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{data.science_summary}</p>
           )}
           {data.research_url && (
             <a

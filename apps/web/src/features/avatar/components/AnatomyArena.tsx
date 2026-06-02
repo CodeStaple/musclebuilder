@@ -19,6 +19,7 @@ import { AnatomyLoader } from "./AnatomyLoader";
 import { CameraRig } from "./CameraRig";
 import { SparkBurst } from "./SparkBurst";
 import { useIsMobile, useReducedMotion } from "../hooks/useReducedMotion";
+import { useAppStore } from "@/core/store";
 
 const CHROMATIC_OFFSET = new Vector2(0.0006, 0.0006);
 
@@ -113,7 +114,7 @@ function ArenaScene({ postFx, reduced }: { postFx: boolean; reduced: boolean }) 
       <CameraRig />
       {postFx && (
         <EffectComposer multisampling={4}>
-          <Bloom luminanceThreshold={0.25} luminanceSmoothing={0.85} intensity={0.9} mipmapBlur radius={0.7} />
+          <Bloom luminanceThreshold={0.45} luminanceSmoothing={0.9} intensity={0.45} mipmapBlur radius={0.5} />
           <ChromaticAberration
             offset={CHROMATIC_OFFSET}
             blendFunction={BlendFunction.NORMAL}
@@ -128,17 +129,26 @@ function ArenaScene({ postFx, reduced }: { postFx: boolean; reduced: boolean }) 
   );
 }
 
-export function AnatomyArena() {
+export function AnatomyArena({ showcase = false }: { showcase?: boolean }) {
   const reduced = useReducedMotion();
   const mobile = useIsMobile();
-  const postFx = !reduced && !mobile;
+  // Showcase (e.g. the marketing embed) renders in a narrow iframe that would
+  // otherwise be detected as "mobile" and drop the bloom that makes the heat
+  // colors glow. Keep post-FX on there regardless of width.
+  const postFx = !reduced && (showcase || !mobile);
+  const setSelectedMuscle = useAppStore((s) => s.setSelectedMuscle);
+  // Pause this heavy Canvas while the immersive voice coach owns the screen so
+  // we never run two post-FX WebGL contexts at once (rough on mobile GPUs).
+  const coachVoiceActive = useAppStore((s) => s.coachVoiceActive);
 
   return (
     <div className="absolute inset-0 h-full w-full bg-[radial-gradient(ellipse_at_50%_30%,#1a0a0a_0%,#040407_60%,#000000_100%)]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(239,68,68,0.06)_0%,transparent_55%)]" />
       <Canvas
         shadows
+        frameloop={coachVoiceActive ? "never" : "always"}
         camera={{ position: [0, 1.15, 2.8], fov: 38 }}
+        onPointerMissed={() => setSelectedMuscle(null)}
         className="!absolute !inset-0 !h-full !w-full"
         gl={{
           antialias: !mobile,

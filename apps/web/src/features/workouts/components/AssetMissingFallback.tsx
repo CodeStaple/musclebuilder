@@ -10,7 +10,7 @@ const Exercise3DAnimator = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center text-xs text-zinc-500">
+      <div className="flex h-full w-full items-center justify-center text-xs text-subtle">
         Loading preview…
       </div>
     ),
@@ -48,38 +48,38 @@ export function AssetMissingFallback({ pattern, mixamoSearchTerm, equipmentId }:
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-surface/60 to-background">
       {/* Faded procedural preview behind the card */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.18]">
         <Exercise3DAnimator pattern={pattern} equipmentId={equipmentId} cycleSeconds={6} />
       </div>
 
       <div className="relative flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-        <div className="rounded-full bg-zinc-800/80 p-3">
+        <div className="rounded-full bg-surface-2/80 p-3">
           <Download className="h-6 w-6 text-red-400" />
         </div>
 
         <div className="max-w-xs space-y-2">
-          <p className="text-sm font-medium text-zinc-100">3D demo asset not yet downloaded</p>
-          <p className="text-xs text-zinc-400">
+          <p className="text-sm font-medium text-foreground">3D demo asset not yet downloaded</p>
+          <p className="text-xs text-muted">
             Get the free Mixamo asset for{" "}
-            <span className="font-medium text-zinc-200">&ldquo;{mixamoSearchTerm}&rdquo;</span>
+            <span className="font-medium text-foreground">&ldquo;{mixamoSearchTerm}&rdquo;</span>
           </p>
         </div>
 
-        <ol className="max-w-xs space-y-1.5 text-left text-[11px] text-zinc-400">
+        <ol className="max-w-xs space-y-1.5 text-left text-[11px] text-muted">
           <li className="flex gap-2">
-            <span className="font-mono text-zinc-500">1.</span>
+            <span className="font-mono text-subtle">1.</span>
             Visit mixamo.com (free Adobe account)
           </li>
           <li className="flex gap-2">
-            <span className="font-mono text-zinc-500">2.</span>
+            <span className="font-mono text-subtle">2.</span>
             Search &ldquo;{mixamoSearchTerm}&rdquo;, apply to Y Bot, download FBX
           </li>
           <li className="flex gap-2">
-            <span className="font-mono text-zinc-500">3.</span>
+            <span className="font-mono text-subtle">3.</span>
             Convert with FBX2glTF → save as{" "}
-            <code className="text-zinc-300">public/3d/animations/{pattern}.glb</code>
+            <code className="text-muted">public/3d/animations/{pattern}.glb</code>
           </li>
         </ol>
 
@@ -96,7 +96,7 @@ export function AssetMissingFallback({ pattern, mixamoSearchTerm, equipmentId }:
           <button
             type="button"
             onClick={() => setShowProcedural(true)}
-            className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:border-zinc-500 hover:text-white"
+            className="rounded-lg border border-border-strong px-3 py-1.5 text-xs text-muted hover:border-border-strong hover:text-foreground"
           >
             Show basic preview
           </button>

@@ -49,11 +49,11 @@ export default function EquipmentPage() {
     <div className="space-y-8 p-6 pb-24 max-w-4xl">
       <div>
         <h1 className="text-2xl font-bold">Your gym</h1>
-        <p className="text-sm text-zinc-400">Pick a preset or browse equipment to see exercises you can do.</p>
+        <p className="text-sm text-muted">Pick a preset or browse equipment to see exercises you can do.</p>
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-medium text-zinc-300">Quick presets</h2>
+        <h2 className="text-sm font-medium text-muted">Quick presets</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {(presets ?? []).map((p) => (
             <button
@@ -61,11 +61,11 @@ export default function EquipmentPage() {
               type="button"
               onClick={() => save.mutate(p.id)}
               disabled={save.isPending}
-              className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 text-left hover:border-red-700"
+              className="rounded-xl border border-border bg-surface/80 p-4 text-left hover:border-red-700"
             >
-              <p className="font-medium text-white">{p.name}</p>
-              <p className="mt-1 text-xs text-zinc-500">{p.equipment_ids.length} pieces</p>
-              <p className="mt-2 text-xs text-zinc-400">{p.description}</p>
+              <p className="font-medium text-foreground">{p.name}</p>
+              <p className="mt-1 text-xs text-subtle">{p.equipment_ids.length} pieces</p>
+              <p className="mt-2 text-xs text-muted">{p.description}</p>
             </button>
           ))}
         </div>
@@ -73,43 +73,43 @@ export default function EquipmentPage() {
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-zinc-300">Browse equipment</h2>
+          <h2 className="text-sm font-medium text-muted">Browse equipment</h2>
           <div className="relative">
-            <Search className="absolute left-2 top-2 h-3.5 w-3.5 text-zinc-500" />
+            <Search className="absolute left-2 top-2 h-3.5 w-3.5 text-subtle" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search machines"
-              className="w-48 rounded-lg bg-zinc-900 py-1.5 pl-7 pr-2 text-xs text-white ring-1 ring-zinc-800"
+              className="w-48 rounded-lg bg-surface py-1.5 pl-7 pr-2 text-xs text-foreground ring-1 ring-border"
             />
           </div>
         </div>
 
         {filteredEquipment.length === 0 ? (
-          <p className="text-sm text-zinc-500">No matches.</p>
+          <p className="text-sm text-subtle">No matches.</p>
         ) : (
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {filteredEquipment.map((eq) => (
               <Link
                 key={eq.id}
                 href={`/equipment/${encodeURIComponent(eq.id)}`}
-                className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3 transition hover:border-red-800"
+                className="flex items-center gap-3 rounded-xl border border-border bg-surface/60 p-3 transition hover:border-red-800"
               >
                 {eq.image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={eq.image_url}
                     alt={eq.name}
-                    className="h-12 w-16 shrink-0 rounded bg-zinc-800 object-cover"
+                    className="h-12 w-16 shrink-0 rounded bg-surface-2 object-cover"
                   />
                 ) : (
-                  <div className="h-12 w-16 shrink-0 rounded bg-zinc-800" />
+                  <div className="h-12 w-16 shrink-0 rounded bg-surface-2" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-white">{eq.name || labelize(eq.id)}</p>
-                  {eq.line && <p className="truncate text-xs text-zinc-500">{eq.line}</p>}
+                  <p className="truncate text-sm font-medium text-foreground">{eq.name || labelize(eq.id)}</p>
+                  {eq.line && <p className="truncate text-xs text-subtle">{eq.line}</p>}
                 </div>
-                <ChevronRight className="h-4 w-4 shrink-0 text-zinc-500" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-subtle" />
               </Link>
             ))}
           </div>

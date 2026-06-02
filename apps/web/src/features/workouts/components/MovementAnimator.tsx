@@ -50,7 +50,7 @@ export function MovementAnimator({ pattern, cycleSeconds = 4 }: Props) {
   const phaseLabel = phase < 0.4 ? "Bottom / Stretch" : phase > 0.6 ? "Top / Lockout" : "Mid-rep";
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-surface/60 to-background">
       <div className="absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full bg-black/40 px-2 py-1 text-[10px] backdrop-blur">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
         <span className="text-zinc-300">{phaseLabel}</span>
@@ -58,7 +58,7 @@ export function MovementAnimator({ pattern, cycleSeconds = 4 }: Props) {
       <button
         type="button"
         onClick={() => setPlaying((p) => !p)}
-        className="absolute right-3 top-3 z-10 rounded-full bg-black/40 p-1.5 text-zinc-200 backdrop-blur hover:bg-black/60"
+        className="absolute right-3 top-3 z-10 rounded-full bg-black/40 p-1.5 text-white backdrop-blur hover:bg-black/60"
         aria-label={playing ? "Pause animation" : "Play animation"}
       >
         {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}

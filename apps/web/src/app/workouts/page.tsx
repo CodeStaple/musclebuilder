@@ -41,14 +41,14 @@ function SessionCard({ s, onDelete }: { s: Session; onDelete: (id: string) => vo
   const isEmpty = (sets?.length ?? 0) === 0;
 
   return (
-    <div className="group relative rounded-xl border border-zinc-800 bg-zinc-900/60 transition hover:border-red-800">
+    <div className="group relative rounded-xl border border-border bg-surface/60 transition hover:border-red-800">
       <Link href={`/workouts/${s.id}`} className="block p-4">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-foreground">
               {new Date(s.started_at).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
             </p>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-subtle">
               {formatDistanceToNow(new Date(s.started_at), { addSuffix: true })}
             </p>
           </div>
@@ -62,21 +62,21 @@ function SessionCard({ s, onDelete }: { s: Session; onDelete: (id: string) => vo
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {distinct.length === 0 ? (
-            <span className="text-xs text-zinc-500">No sets logged</span>
+            <span className="text-xs text-subtle">No sets logged</span>
           ) : (
             distinct.slice(0, 4).map((eid) => (
-              <span key={eid} className="rounded-full bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
+              <span key={eid} className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] text-muted">
                 {labelize(eid)}
               </span>
             ))
           )}
           {distinct.length > 4 && (
-            <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-400">
+            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] text-muted">
               +{distinct.length - 4}
             </span>
           )}
         </div>
-        <div className="mt-3 flex items-center justify-between text-xs text-zinc-500">
+        <div className="mt-3 flex items-center justify-between text-xs text-subtle">
           <span>{sets?.length ?? 0} sets</span>
           <span className="font-mono">{volume.toFixed(0)} kg volume</span>
         </div>
@@ -92,7 +92,7 @@ function SessionCard({ s, onDelete }: { s: Session; onDelete: (id: string) => vo
               : `Delete this session and its ${sets?.length} set(s)? This cannot be undone.`;
             if (window.confirm(msg)) onDelete(s.id);
           }}
-          className="absolute right-2 top-2 rounded-lg bg-zinc-900/80 p-1.5 text-zinc-400 opacity-0 ring-1 ring-zinc-700 transition group-hover:opacity-100 focus:opacity-100 hover:text-red-400"
+          className="absolute right-2 top-2 rounded-lg bg-surface/80 p-1.5 text-muted opacity-0 ring-1 ring-border-strong transition group-hover:opacity-100 focus:opacity-100 hover:text-red-400"
           aria-label="Delete in-progress session"
           title="Delete session"
         >
@@ -165,7 +165,7 @@ export default function WorkoutsPage() {
                 className="flex-1 rounded-xl border border-amber-900/50 bg-amber-950/30 p-4 hover:border-amber-700"
               >
                 <p className="text-xs font-medium uppercase text-amber-300">Continue session</p>
-                <p className="mt-1 text-sm text-zinc-200">
+                <p className="mt-1 text-sm text-foreground">
                   Started {formatDistanceToNow(new Date(inProgress.started_at), { addSuffix: true })}.
                 </p>
               </Link>
@@ -173,7 +173,7 @@ export default function WorkoutsPage() {
                 type="button"
                 onClick={discardInProgress}
                 disabled={deleteSession.isPending}
-                className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 px-3 text-xs text-zinc-400 hover:border-red-700 hover:text-red-300 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl border border-border px-3 text-xs text-muted hover:border-red-700 hover:text-red-300 disabled:opacity-50"
                 aria-label="Discard in-progress session"
                 title="Discard session"
               >
@@ -195,18 +195,18 @@ export default function WorkoutsPage() {
           />
 
           <div className="space-y-2">
-            <h2 className="text-sm font-medium text-zinc-300">History</h2>
+            <h2 className="text-sm font-medium text-muted">History</h2>
             {isLoading ? (
               <div className="grid gap-2 sm:grid-cols-2">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="h-28 animate-pulse rounded-xl bg-zinc-900" />
+                  <div key={i} className="h-28 animate-pulse rounded-xl bg-surface" />
                 ))}
               </div>
             ) : ordered.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-zinc-700 p-6 text-center">
-                <Dumbbell className="mx-auto h-8 w-8 text-zinc-600" />
-                <p className="mt-2 text-sm text-zinc-300">No workouts yet</p>
-                <p className="text-xs text-zinc-500">Tap an exercise above or start a blank session.</p>
+              <div className="rounded-xl border border-dashed border-border-strong p-6 text-center">
+                <Dumbbell className="mx-auto h-8 w-8 text-faint" />
+                <p className="mt-2 text-sm text-muted">No workouts yet</p>
+                <p className="text-xs text-subtle">Tap an exercise above or start a blank session.</p>
                 <Link
                   href="/workouts/new"
                   className="mt-3 inline-block rounded-lg bg-red-600 px-4 py-2 text-xs text-white"

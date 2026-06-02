@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ArrowLeftRight, CheckCircle2, ChevronRight, Pause, Play, PlayCircle, Plus, RotateCcw, Sparkles } from "lucide-react";
 import { api } from "@/core/api-client";
 import { useAppStore } from "@/core/store";
+import { invalidateAfterSet } from "@/core/invalidation";
 import { useIsAuthed } from "@/core/useIsAuthed";
 import { track } from "@/core/analytics";
 import { AuthPrompt } from "@/components/AuthPrompt";
@@ -18,8 +19,16 @@ import { NumberStepper } from "@/features/workouts/components/NumberStepper";
 import { SessionLog } from "@/features/workouts/components/SessionLog";
 import { ExerciseVideoSheet } from "@/features/workouts/components/ExerciseVideoSheet";
 import { TodaySuggestionCard } from "@/features/schedule/components/TodaySuggestionCard";
+import { PrCelebration, type PrInfo } from "@/features/dashboard/components/PrCelebration";
+import { fireRestAlert } from "@/features/workouts/lib/restAlert";
 import type { DisplayExercise, RawExercise } from "@/features/workouts/lib/exerciseDisplay";
 import { toDisplayExercise } from "@/features/workouts/lib/exerciseDisplay";
+
+type AddSetResponse = {
+  set: { exercise_id: string; reps: number };
+  pr: PrInfo | null;
+  is_pr: boolean;
+};
 
 type ActiveExercise = {
   exercise: DisplayExercise;
@@ -32,7 +41,7 @@ type ActiveExercise = {
 
 export default function NewWorkoutPage() {
   return (
-    <Suspense fallback={<div className="m-6 h-40 animate-pulse rounded-xl bg-zinc-900" />}>
+    <Suspense fallback={<div className="m-6 h-40 animate-pulse rounded-xl bg-surface" />}>
       <NewWorkoutContent />
     </Suspense>
   );
@@ -47,6 +56,7 @@ function NewWorkoutContent() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [pickOpen, setPickOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
+  const [celebratePr, setCelebratePr] = useState<PrInfo | null>(null);
   const [active, setActive] = useState<ActiveExercise | null>(null);
 
   const restTimer = useAppStore((s) => s.restTimerSeconds);
@@ -107,7 +117,7 @@ function NewWorkoutContent() {
   const addSet = useMutation({
     mutationFn: () => {
       if (!sessionId || !active) throw new Error("No active exercise");
-      return api(`/workouts/${sessionId}/sets`, {
+      return api<AddSetResponse>(`/workouts/${sessionId}/sets`, {
         method: "POST",
         body: JSON.stringify({
           exercise_id: active.exercise.id,
@@ -118,11 +128,15 @@ function NewWorkoutContent() {
         }),
       });
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       track("set_logged");
-      toast.success("Set logged");
-      qc.invalidateQueries({ queryKey: ["workout", sessionId, "sets"] });
-      qc.invalidateQueries({ queryKey: ["heatmap"] });
+      if (data?.is_pr && data.pr) {
+        setCelebratePr(data.pr);
+        toast.success("New personal record!", { icon: "🏆" });
+      } else {
+        toast.success("Set logged");
+      }
+      invalidateAfterSet(qc, sessionId);
       setActive((prev) => (prev ? { ...prev, set_index: prev.set_index + 1 } : null));
       const rest = active?.exercise.defaults.rest_s ?? 90;
       setRunning(true);
@@ -159,10 +173,16 @@ function NewWorkoutContent() {
       }
     }
     const deeplinkId = search.get("exercise");
-    if (deeplinkId) {
+    const muscleId = search.get("muscle");
+    const tempo = search.get("tempo");
+    if (deeplinkId || muscleId) {
       (async () => {
         try {
-          const ex = await api<RawExercise>(`/exercises/${encodeURIComponent(deeplinkId)}`);
+          // Resolve a specific exercise, or the top exercise targeting a muscle.
+          const ex = deeplinkId
+            ? await api<RawExercise>(`/exercises/${encodeURIComponent(deeplinkId)}`)
+            : (await api<RawExercise[]>(`/exercises?muscle=${encodeURIComponent(muscleId!)}&limit=1`))?.[0];
+          if (!ex) return;
           const disp = toDisplayExercise(ex);
           startBlank.mutate(undefined, {
             onSuccess: (d) => {
@@ -174,10 +194,11 @@ function NewWorkoutContent() {
                 rpe: disp.defaults.rpe,
                 set_index: 0,
               });
+              if (tempo) toast.message(`Target tempo: ${tempo}`);
             },
           });
         } catch {
-          /* ignore unknown id */
+          /* ignore unknown id/muscle */
         }
       })();
     }
@@ -191,6 +212,7 @@ function NewWorkoutContent() {
       if (current <= 1) {
         setRunning(false);
         setRestTimer(0);
+        fireRestAlert();
       } else setRestTimer(current - 1);
     }, 1000);
     return () => clearInterval(t);
@@ -223,8 +245,9 @@ function NewWorkoutContent() {
     return (
       <div className="space-y-6 p-6 pb-24 max-w-2xl">
         <div>
-          <h1 className="text-2xl font-bold">Log Workout</h1>
-          <p className="mt-1 text-sm text-zinc-400">Pick where to start. We&apos;ll pre-fill sets from your last session.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-red-500">Train</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">Log Workout</h1>
+          <p className="mt-1.5 text-sm text-muted">Pick where to start — we&apos;ll pre-fill sets from your last session.</p>
         </div>
 
         <TodaySuggestionCard />
@@ -247,22 +270,32 @@ function NewWorkoutContent() {
           if (!sessionId && !startBlank.isPending) startBlank.mutate();
         }} />
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={() => startBlank.mutate()}
             disabled={startBlank.isPending}
-            className="rounded-lg border border-zinc-700 px-4 py-3 text-sm text-zinc-200 hover:border-red-700"
+            className="group flex items-center gap-3 rounded-2xl border border-border bg-surface/60 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-red-700/60 hover:bg-surface disabled:opacity-60"
           >
-            <Plus className="mr-2 inline h-4 w-4" />
-            Start blank session
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-foreground transition-colors group-hover:bg-red-600 group-hover:text-white">
+              <Plus className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-foreground">Blank session</span>
+              <span className="block text-xs text-subtle">Build it as you go</span>
+            </span>
           </button>
           <Link
             href="/schedule"
-            className="rounded-lg border border-zinc-700 px-4 py-3 text-center text-sm text-zinc-200 hover:border-red-700"
+            className="group flex items-center gap-3 rounded-2xl border border-border bg-surface/60 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-red-700/60 hover:bg-surface"
           >
-            <Sparkles className="mr-2 inline h-4 w-4" />
-            See weekly plan
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-foreground transition-colors group-hover:bg-red-600 group-hover:text-white">
+              <Sparkles className="h-5 w-5" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-foreground">Weekly plan</span>
+              <span className="block text-xs text-subtle">See your schedule</span>
+            </span>
           </Link>
         </div>
 
@@ -295,12 +328,13 @@ function NewWorkoutContent() {
   // --- In a session: full logger ---
   return (
     <div className="space-y-4 p-4 pb-32 max-w-2xl">
+      <PrCelebration pr={celebratePr} onDone={() => setCelebratePr(null)} />
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold">Active workout</h1>
         <button
           type="button"
           onClick={() => cancelEmpty.mutate()}
-          className="text-xs text-zinc-500 hover:text-red-400"
+          className="text-xs text-subtle hover:text-red-400"
         >
           Cancel session
         </button>
@@ -308,20 +342,20 @@ function NewWorkoutContent() {
 
       {/* Active exercise card */}
       {active ? (
-        <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/70 p-4">
+        <div className="space-y-3 rounded-xl border border-border bg-surface/70 p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs uppercase tracking-wide text-zinc-500">
+              <p className="text-xs uppercase tracking-wide text-subtle">
                 {active.exercise.muscle_group} · set {active.set_index + 1} / {active.exercise.defaults.sets}
               </p>
-              <h2 className="mt-0.5 text-lg font-semibold text-white">{active.exercise.name}</h2>
-              <p className="text-xs text-zinc-500">{active.exercise.muscles.join(" · ")}</p>
+              <h2 className="mt-0.5 text-lg font-semibold text-foreground">{active.exercise.name}</h2>
+              <p className="text-xs text-subtle">{active.exercise.muscles.join(" · ")}</p>
             </div>
             <div className="flex shrink-0 gap-1">
               <button
                 type="button"
                 onClick={() => setVideoOpen(true)}
-                className="rounded-lg bg-zinc-800 px-2.5 py-1.5 text-xs text-zinc-200 hover:bg-zinc-700"
+                className="rounded-lg bg-surface-2 px-2.5 py-1.5 text-xs text-foreground hover:bg-surface-2"
                 aria-label="Watch demo"
                 title="Watch demo"
               >
@@ -330,7 +364,7 @@ function NewWorkoutContent() {
               <button
                 type="button"
                 onClick={() => setPickOpen(true)}
-                className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs text-zinc-200 hover:bg-zinc-700"
+                className="rounded-lg bg-surface-2 px-3 py-1.5 text-xs text-foreground hover:bg-surface-2"
               >
                 <ArrowLeftRight className="mr-1 inline h-3 w-3" />
                 Swap
@@ -339,9 +373,9 @@ function NewWorkoutContent() {
           </div>
 
           {active.exercise.cues.length > 0 && (
-            <ul className="flex flex-wrap gap-2 text-[11px] text-zinc-400">
+            <ul className="flex flex-wrap gap-2 text-[11px] text-muted">
               {active.exercise.cues.map((c) => (
-                <li key={c} className="rounded-full bg-zinc-800 px-2 py-0.5">{c}</li>
+                <li key={c} className="rounded-full bg-surface-2 px-2 py-0.5">{c}</li>
               ))}
             </ul>
           )}
@@ -356,7 +390,7 @@ function NewWorkoutContent() {
                     : p,
                 )
               }
-              className="flex w-full items-center justify-between rounded-lg border border-dashed border-zinc-700 px-3 py-2 text-xs text-zinc-400 hover:border-zinc-500"
+              className="flex w-full items-center justify-between rounded-lg border border-dashed border-border-strong px-3 py-2 text-xs text-muted hover:border-border-strong"
             >
               <span>
                 Last time: {active.last_set.reps} × {active.last_set.weight_kg}kg @ RPE {active.last_set.rpe}
@@ -393,9 +427,9 @@ function NewWorkoutContent() {
             />
           </div>
 
-          <div className="flex items-center justify-between text-xs text-zinc-500">
-            <span>Est. 1RM: <span className="font-mono text-zinc-300">{oneRm.toFixed(1)} kg</span></span>
-            <span>Rest: <span className="font-mono text-zinc-300">{active.exercise.defaults.rest_s}s</span></span>
+          <div className="flex items-center justify-between text-xs text-subtle">
+            <span>Est. 1RM: <span className="font-mono text-muted">{oneRm.toFixed(1)} kg</span></span>
+            <span>Rest: <span className="font-mono text-muted">{active.exercise.defaults.rest_s}s</span></span>
           </div>
 
           {active.exercise.equipment === "barbell" && (
@@ -416,13 +450,13 @@ function NewWorkoutContent() {
         <button
           type="button"
           onClick={() => setPickOpen(true)}
-          className="flex w-full items-center justify-between rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 p-4 text-left hover:border-red-700"
+          className="flex w-full items-center justify-between rounded-xl border border-dashed border-border-strong bg-surface/50 p-4 text-left hover:border-red-700"
         >
           <span>
-            <span className="block text-sm font-medium text-white">Pick an exercise</span>
-            <span className="mt-0.5 block text-xs text-zinc-500">Choose from 50+ exercises or your recent picks.</span>
+            <span className="block text-sm font-medium text-foreground">Pick an exercise</span>
+            <span className="mt-0.5 block text-xs text-subtle">Choose from 50+ exercises or your recent picks.</span>
           </span>
-          <ChevronRight className="h-5 w-5 text-zinc-500" />
+          <ChevronRight className="h-5 w-5 text-subtle" />
         </button>
       )}
 
@@ -435,7 +469,7 @@ function NewWorkoutContent() {
             <button
               type="button"
               onClick={() => setRunning(false)}
-              className="rounded bg-zinc-800 p-2 text-zinc-300"
+              className="rounded bg-surface-2 p-2 text-muted"
               aria-label="Pause"
             >
               <Pause className="h-4 w-4" />
@@ -446,7 +480,7 @@ function NewWorkoutContent() {
                 setRestTimer(0);
                 setRunning(false);
               }}
-              className="rounded bg-zinc-800 p-2 text-zinc-300"
+              className="rounded bg-surface-2 p-2 text-muted"
               aria-label="Skip"
             >
               <Play className="h-4 w-4" />
@@ -463,7 +497,7 @@ function NewWorkoutContent() {
         <button
           type="button"
           onClick={() => setPickOpen(true)}
-          className="rounded-lg border border-zinc-700 py-3 text-sm text-zinc-200 hover:border-red-700"
+          className="rounded-lg border border-border-strong py-3 text-sm text-foreground hover:border-red-700"
         >
           <Plus className="mr-2 inline h-4 w-4" />
           Add exercise

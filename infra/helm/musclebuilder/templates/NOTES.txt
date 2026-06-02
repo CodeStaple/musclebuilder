@@ -1,0 +1,22 @@
+MuscleBuilder {{ .Chart.AppVersion }} deployed as release "{{ .Release.Name }}".
+
+Components:
+  - API     : {{ .Release.Name }}-api     (probes /ops/healthz, metrics /ops/metrics)
+  - Worker  : {{ .Release.Name }}-worker  (arq; shared API image)
+  - Web     : {{ .Release.Name }}-web
+{{- if .Values.migrations.enabled }}
+  - Migrate : pre-install/pre-upgrade Job runs `alembic upgrade head`{{ if .Values.migrations.seed }} + seed{{ end }}
+{{- end }}
+
+{{- if .Values.ingress.enabled }}
+URLs:
+  Web : https://{{ .Values.ingress.webHost }}
+  API : https://{{ .Values.ingress.apiHost }}
+{{- end }}
+
+{{- if or .Values.backingStores.postgres.enabled .Values.backingStores.redis.enabled .Values.backingStores.minio.enabled }}
+
+WARNING: in-cluster dev backing stores are ENABLED. For production set
+  backingStores.*.enabled=false and point config.DATABASE_URL / REDIS_URL /
+  S3_ENDPOINT at managed services.
+{{- end }}

@@ -34,12 +34,23 @@ class _AccessLogFilter(logging.Filter):
 logging.getLogger("uvicorn.access").addFilter(_AccessLogFilter())
 
 from musclebuilder.adapters.inbound.http.middleware.request_id import RequestIDMiddleware
-from musclebuilder.adapters.inbound.http.routes_auth import router as auth_router
+from musclebuilder.adapters.inbound.http.routes_analytics import router as analytics_router
+from musclebuilder.adapters.inbound.http.routes_api_tokens import router as api_tokens_router
 from musclebuilder.adapters.inbound.http.routes_chat import router as chat_router
+from musclebuilder.adapters.inbound.http.routes_v1 import router as v1_router
 from musclebuilder.adapters.inbound.http.routes_health import apple_router as health_apple_router
 from musclebuilder.adapters.inbound.http.routes_health import router as health_router
 from musclebuilder.adapters.inbound.http.routes_heatmap import router as heatmap_router
 from musclebuilder.adapters.inbound.http.routes_me import router as me_router
+from musclebuilder.adapters.inbound.http.routes_readiness import router as readiness_router
+from musclebuilder.adapters.inbound.http.routes_newsletter import (
+    public_router as newsletter_public_router,
+    router as newsletter_router,
+)
+from musclebuilder.adapters.inbound.http.routes_notifications import (
+    devices_router,
+    push_router,
+)
 from musclebuilder.adapters.inbound.http.routes_misc import (
     calc_router,
     equipment_router,
@@ -74,8 +85,9 @@ def create_app() -> FastAPI:
     app.add_middleware(RequestIDMiddleware)
     app.add_middleware(SilenceProbeMiddleware)
 
-    app.include_router(auth_router)
     app.include_router(me_router)
+    app.include_router(api_tokens_router)
+    app.include_router(v1_router)
     app.include_router(workouts_router)
     app.include_router(schedule_router)
     app.include_router(heatmap_router)
@@ -94,16 +106,18 @@ def create_app() -> FastAPI:
     app.include_router(equipment_extra)
     app.include_router(health_router)
     app.include_router(health_apple_router)
+    app.include_router(analytics_router)
+    app.include_router(readiness_router)
+    app.include_router(newsletter_router)
+    app.include_router(newsletter_public_router)
+    app.include_router(push_router)
+    app.include_router(devices_router)
     app.include_router(ops_router)
 
-    @app.on_event("startup")
-    async def startup():
-        from musclebuilder.seeds.load import seed_all
-        try:
-            await seed_all()
-        except Exception:
-            pass
-
+    # Schema + seeds are no longer applied in-process at startup. Run migrations
+    # and seeding as explicit steps (Makefile `db.migrate` -> `alembic upgrade head`,
+    # `db.seed`); in Kubernetes these run as a pre-upgrade Job. This keeps boot
+    # fast, idempotent, and safe for multi-replica deploys.
     return app
 
 

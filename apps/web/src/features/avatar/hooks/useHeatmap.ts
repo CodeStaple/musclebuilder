@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { api, getToken } from "@/core/api-client";
+import { api } from "@/core/api-client";
+import { useIsAuthed } from "@/core/useIsAuthed";
 import { useAppStore } from "@/core/store";
 import { DEMO_HEATMAP, heatToColor, type MuscleId } from "@/features/avatar/model/muscles";
 
@@ -11,15 +12,27 @@ function toHeatmapData(raw: Record<string, number>, palette: "viridis" | "ryb") 
   );
 }
 
+/**
+ * The public marketing embed renders under /embed and shares the app origin's
+ * localStorage — so a logged-in visitor would otherwise see their *real*
+ * (often empty/zero) heatmap. Force the demo heatmap there so the showcase is
+ * always lit up regardless of auth.
+ */
+function isShowcaseContext() {
+  return typeof window !== "undefined" && window.location.pathname.startsWith("/embed");
+}
+
 export function useHeatmap() {
   const mode = useAppStore((s) => s.heatmapMode);
   const palette = useAppStore((s) => s.palette);
-  const hasToken = typeof window !== "undefined" && !!getToken();
+  const showcase = isShowcaseContext();
+  const authed = useIsAuthed();
+  const hasToken = authed && !showcase;
 
   return useQuery({
-    queryKey: ["heatmap", mode, palette, hasToken],
+    queryKey: ["heatmap", mode, palette, hasToken, showcase],
     queryFn: async () => {
-      if (!getToken()) {
+      if (showcase || !authed) {
         return { data: toHeatmapData(DEMO_HEATMAP, palette), isDemo: true as const };
       }
       try {

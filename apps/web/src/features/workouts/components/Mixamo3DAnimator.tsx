@@ -122,14 +122,14 @@ function LoadedCanvas({
       onError={onLoadError}
       fallback={
         <Html center>
-          <div className="text-xs text-zinc-400">Failed to load 3D asset</div>
+          <div className="text-xs text-muted">Failed to load 3D asset</div>
         </Html>
       }
     >
       <Suspense
         fallback={
           <Html center>
-            <div className="text-xs text-zinc-500">Loading character…</div>
+            <div className="text-xs text-subtle">Loading character…</div>
           </Html>
         }
       >
@@ -209,7 +209,7 @@ export function Mixamo3DAnimator({
 
   if (readiness === null) {
     return (
-      <div className="flex h-full w-full items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-950 text-xs text-zinc-500">
+      <div className="flex h-full w-full items-center justify-center rounded-2xl border border-border bg-background text-xs text-subtle">
         Checking 3D assets…
       </div>
     );
@@ -228,7 +228,7 @@ export function Mixamo3DAnimator({
   return (
     <div
       ref={wrapperRef}
-      className="relative h-full w-full overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/60 to-zinc-950"
+      className="relative h-full w-full overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-surface/60 to-background"
     >
       {!contextLost ? (
         <Canvas
@@ -253,7 +253,7 @@ export function Mixamo3DAnimator({
         </Canvas>
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-          <p className="text-sm text-zinc-300">3D view paused</p>
+          <p className="text-sm text-muted">3D view paused</p>
           <button
             type="button"
             onClick={() => setContextLost(false)}
@@ -266,7 +266,7 @@ export function Mixamo3DAnimator({
 
       <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full bg-black/50 px-2 py-1 text-[10px] backdrop-blur">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
-        <span className="text-zinc-200">{phaseLabel}</span>
+        <span className="text-white">{phaseLabel}</span>
       </div>
 
       {usePlaceholder && (
@@ -290,14 +290,14 @@ export function Mixamo3DAnimator({
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
-          className="rounded-full bg-black/50 p-1.5 text-zinc-200 backdrop-blur hover:bg-black/70"
+          className="rounded-full bg-black/50 p-1.5 text-white backdrop-blur hover:bg-black/70"
           aria-label={playing ? "Pause" : "Play"}
         >
           {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         </button>
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-black/40 px-2 py-1 text-[10px] text-zinc-400 backdrop-blur">
+      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-black/40 px-2 py-1 text-[10px] text-zinc-300 backdrop-blur">
         Drag to rotate
       </div>
     </div>

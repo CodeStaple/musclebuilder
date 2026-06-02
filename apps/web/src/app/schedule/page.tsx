@@ -29,8 +29,8 @@ export default function SchedulePage() {
       <TodaySuggestionCard />
 
       {!hasPlan && (
-        <div className="rounded-xl border border-dashed border-zinc-700 p-4">
-          <p className="text-sm text-zinc-400">No plan yet — pick a template below.</p>
+        <div className="rounded-xl border border-dashed border-border-strong p-4">
+          <p className="text-sm text-muted">No plan yet — pick a template below.</p>
         </div>
       )}
 
@@ -44,10 +44,10 @@ export default function SchedulePage() {
         {DAYS.map((day, i) => {
           const entry = data?.plan?.entries?.find((e) => e.weekday === i);
           return (
-            <div key={day} className="min-h-24 rounded-xl border border-zinc-800 bg-zinc-900/50 p-2">
-              <div className="mb-1 text-xs font-medium text-zinc-500">{day}</div>
+            <div key={day} className="min-h-24 rounded-xl border border-border bg-surface/50 p-2">
+              <div className="mb-1 text-xs font-medium text-subtle">{day}</div>
               <div
-                className={`rounded-lg p-2 text-xs capitalize ${entry?.kind === "rest" ? "bg-zinc-800 text-zinc-400" : "bg-red-900/40 text-red-200"}`}
+                className={`rounded-lg p-2 text-xs capitalize ${entry?.kind === "rest" ? "bg-surface-2 text-muted" : "bg-red-900/40 text-red-200"}`}
               >
                 {entry?.kind || "rest"}
               </div>
@@ -57,7 +57,7 @@ export default function SchedulePage() {
       </div>
 
       <div>
-        <h2 className="mb-3 text-sm font-medium text-zinc-400">Quick-start templates</h2>
+        <h2 className="mb-3 text-sm font-medium text-muted">Quick-start templates</h2>
         <ScheduleTemplatePicker />
       </div>
     </div>

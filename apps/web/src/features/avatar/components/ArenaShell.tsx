@@ -13,7 +13,7 @@ export function ArenaShell({
   return (
     <div
       className={cn(
-        "flex h-full min-h-0 flex-1 flex-col overflow-hidden overscroll-none bg-zinc-950",
+        "flex h-full min-h-0 flex-1 flex-col overflow-hidden overscroll-none bg-background",
         className,
       )}
     >

@@ -19,7 +19,7 @@ const EquipmentAnatomyHero = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center text-xs text-zinc-500">
+      <div className="flex h-full w-full items-center justify-center text-xs text-subtle">
         Loading anatomy…
       </div>
     ),
@@ -89,7 +89,7 @@ export default function EquipmentDetailPage() {
     <div className="space-y-6 p-6 pb-24 max-w-5xl">
       <Link
         href="/equipment"
-        className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white"
+        className="inline-flex items-center gap-1 text-xs text-muted hover:text-foreground"
       >
         <ArrowLeft className="h-3 w-3" />
         All equipment
@@ -97,7 +97,7 @@ export default function EquipmentDetailPage() {
 
       {/* Hero: 3D anatomy + metadata */}
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <div className="relative h-[420px] overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black">
+        <div className="relative h-[420px] overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-surface via-background to-black">
           <EquipmentAnatomyHero activations={activations} rotationSpeed={0.18} />
           {/* Equipment image inset */}
           {eq?.image_url && (
@@ -105,34 +105,34 @@ export default function EquipmentDetailPage() {
             <img
               src={eq.image_url}
               alt={eq.name}
-              className="pointer-events-none absolute bottom-3 right-3 h-20 w-28 rounded-lg border border-zinc-800 bg-zinc-950 object-cover opacity-90 shadow-xl"
+              className="pointer-events-none absolute bottom-3 right-3 h-20 w-28 rounded-lg border border-border bg-background object-cover opacity-90 shadow-xl"
             />
           )}
         </div>
 
         <div className="space-y-4">
           {loadingEq ? (
-            <div className="h-32 animate-pulse rounded-xl bg-zinc-900" />
+            <div className="h-32 animate-pulse rounded-xl bg-surface" />
           ) : eq ? (
             <div>
-              <p className="text-xs uppercase tracking-wide text-zinc-500">
+              <p className="text-xs uppercase tracking-wide text-subtle">
                 {eq.manufacturer ?? "Equipment"}
                 {eq.line ? ` · ${eq.line}` : ""}
               </p>
               <h1 className="mt-0.5 text-2xl font-bold leading-tight">{eq.name}</h1>
               {eq.movement_pattern && (
-                <span className="mt-2 inline-block rounded-full bg-zinc-800 px-2 py-0.5 text-xs capitalize text-zinc-300">
+                <span className="mt-2 inline-block rounded-full bg-surface-2 px-2 py-0.5 text-xs capitalize text-muted">
                   {eq.movement_pattern}
                 </span>
               )}
             </div>
           ) : (
-            <p className="text-sm text-zinc-400">Equipment not found.</p>
+            <p className="text-sm text-muted">Equipment not found.</p>
           )}
 
           {eq?.primary_muscles && Object.keys(eq.primary_muscles).length > 0 && (
             <div>
-              <p className="mb-2 text-xs uppercase tracking-wide text-zinc-500">
+              <p className="mb-2 text-xs uppercase tracking-wide text-subtle">
                 Muscle activation
               </p>
               <MuscleActivationBar
@@ -144,7 +144,7 @@ export default function EquipmentDetailPage() {
 
           {eq?.secondary_muscles && Object.keys(eq.secondary_muscles).length > 0 && (
             <div>
-              <p className="mb-2 text-xs uppercase tracking-wide text-zinc-500">Synergists</p>
+              <p className="mb-2 text-xs uppercase tracking-wide text-subtle">Synergists</p>
               <MuscleActivationBar
                 muscles={eq.secondary_muscles}
                 freshness={rec?.muscle_freshness}
@@ -156,7 +156,7 @@ export default function EquipmentDetailPage() {
 
       {/* Recommendation */}
       {loadingRec ? (
-        <div className="h-48 animate-pulse rounded-2xl bg-zinc-900" />
+        <div className="h-48 animate-pulse rounded-2xl bg-surface" />
       ) : rec ? (
         <EquipmentRecommendationCard data={rec} />
       ) : null}
@@ -174,19 +174,19 @@ export default function EquipmentDetailPage() {
       {/* Ranked exercise list */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-medium text-zinc-300">
+          <h2 className="text-sm font-medium text-muted">
             All exercises on this equipment
             {rec?.ranked.length ? (
-              <span className="ml-2 text-xs text-zinc-500">({rec.ranked.length})</span>
+              <span className="ml-2 text-xs text-subtle">({rec.ranked.length})</span>
             ) : null}
           </h2>
-          <p className="text-[11px] text-zinc-600">Sorted by recovery score for today</p>
+          <p className="text-[11px] text-faint">Sorted by recovery score for today</p>
         </div>
 
         {loadingRec ? (
           <div className="space-y-2">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-20 animate-pulse rounded-xl bg-zinc-900" />
+              <div key={i} className="h-20 animate-pulse rounded-xl bg-surface" />
             ))}
           </div>
         ) : rec ? (
@@ -195,8 +195,8 @@ export default function EquipmentDetailPage() {
             onPreview={(ex) => setVideo(ex)}
           />
         ) : (
-          <div className="rounded-xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">
-            <Dumbbell className="mx-auto h-6 w-6 text-zinc-700" />
+          <div className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-subtle">
+            <Dumbbell className="mx-auto h-6 w-6 text-faint" />
             <p className="mt-2">No exercises found.</p>
           </div>
         )}

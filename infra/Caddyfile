@@ -1,0 +1,82 @@
+{
+	email admin@musclebuilder.io
+}
+
+# --- Marketing site ---
+musclebuilder.io, www.musclebuilder.io {
+	encode gzip zstd
+	root * /srv/marketing
+	file_server
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+# --- App + API (same origin; /api is reverse-proxied to the FastAPI service) ---
+app.musclebuilder.io {
+	encode gzip zstd
+
+	# Access log (JSON to stdout -> captured by `docker compose logs caddy`).
+	log {
+		output stdout
+		format json
+	}
+
+	# API: strip the /api prefix and proxy to FastAPI. flush_interval -1 keeps
+	# the chat SSE stream unbuffered.
+	handle_path /api/* {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+
+	# Everything else -> Next.js.
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+# --- Dedicated API host. Cloudflare proxies api.musclebuilder.io and opens a
+# TLS connection to this origin with SNI api.musclebuilder.io; without a site
+# block here Caddy cannot complete that handshake and Cloudflare returns 525. ---
+api.musclebuilder.io {
+	encode gzip zstd
+
+	log {
+		output stdout
+		format json
+	}
+
+	reverse_proxy api:8000 {
+		flush_interval -1
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+# --- Interim plain-HTTP access for any other host (e.g. the raw server IP) so
+# the app is reachable before DNS/TLS is in place. The web app uses a relative
+# /api base, so same-origin routing works on the IP and the domain alike. ---
+:80 {
+	encode gzip zstd
+	handle_path /api/* {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

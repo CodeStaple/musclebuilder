@@ -21,15 +21,15 @@ export function AvatarToolbar() {
   const { isDemo } = useHeatmapValues();
 
   return (
-    <div className="relative z-30 flex flex-wrap items-center gap-2 border-b border-zinc-800 bg-zinc-950/90 p-3 backdrop-blur-sm">
-      <div className="flex rounded-lg bg-zinc-900 p-0.5 ring-1 ring-zinc-800">
+    <div className="relative z-30 flex flex-wrap items-center gap-2 border-b border-border bg-background/90 p-3 backdrop-blur-sm">
+      <div className="flex rounded-lg bg-surface p-0.5 ring-1 ring-border">
         {(["anatomy", "workout"] as const).map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => setAvatarMode(m)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
-              avatarMode === m ? "bg-red-600 text-white shadow" : "text-zinc-400 hover:text-white"
+              avatarMode === m ? "bg-red-600 text-white shadow" : "text-muted hover:text-foreground"
             }`}
           >
             {m === "anatomy" ? "Arena" : m}
@@ -38,14 +38,14 @@ export function AvatarToolbar() {
       </div>
       {avatarMode === "anatomy" && (
         <>
-          <div className="flex rounded-lg bg-zinc-900 p-0.5 ring-1 ring-zinc-800">
+          <div className="flex rounded-lg bg-surface p-0.5 ring-1 ring-border">
             {(["current", "predicted"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setHeatmapMode(m)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize ${
-                  heatmapMode === m ? "bg-orange-600 text-white" : "text-zinc-400 hover:text-white"
+                  heatmapMode === m ? "bg-orange-600 text-white" : "text-muted hover:text-foreground"
                 }`}
               >
                 {m}
@@ -56,7 +56,7 @@ export function AvatarToolbar() {
             type="button"
             onClick={toggleXrayLayers}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-              xrayEnabled ? "bg-cyan-700 text-white" : "bg-zinc-900 text-zinc-400 ring-1 ring-zinc-800"
+              xrayEnabled ? "bg-cyan-700 text-white" : "bg-surface text-muted ring-1 ring-border"
             }`}
           >
             X-Ray
@@ -69,7 +69,7 @@ export function AvatarToolbar() {
           <button
             type="button"
             onClick={() => setPalette(palette === "viridis" ? "ryb" : "viridis")}
-            className="rounded-lg bg-zinc-900 px-3 py-1.5 text-xs text-zinc-400 ring-1 ring-zinc-800 hover:text-white"
+            className="rounded-lg bg-surface px-3 py-1.5 text-xs text-muted ring-1 ring-border hover:text-foreground"
           >
             Palette: {palette}
           </button>
@@ -77,7 +77,7 @@ export function AvatarToolbar() {
             type="button"
             onClick={() => setAutoRotate(!autoRotate)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
-              autoRotate ? "bg-violet-700 text-white" : "bg-zinc-900 text-zinc-400 ring-1 ring-zinc-800"
+              autoRotate ? "bg-violet-700 text-white" : "bg-surface text-muted ring-1 ring-border"
             }`}
           >
             Auto-rotate
@@ -88,7 +88,7 @@ export function AvatarToolbar() {
         <select
           value={selectedClipId}
           onChange={(e) => setSelectedClipId(e.target.value)}
-          className="rounded-lg bg-zinc-900 px-2 py-1.5 text-xs text-zinc-300 ring-1 ring-zinc-800"
+          className="rounded-lg bg-surface px-2 py-1.5 text-xs text-muted ring-1 ring-border"
         >
           {ANIMATION_CLIPS.map((c) => (
             <option key={c.id} value={c.id}>

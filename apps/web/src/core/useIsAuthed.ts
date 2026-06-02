@@ -1,19 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AUTH_EVENT, getToken } from "./api-client";
+import { useUser } from "@auth0/nextjs-auth0";
 
+/** True when an Auth0 session is present. */
 export function useIsAuthed() {
-  const [authed, setAuthed] = useState(false);
-  useEffect(() => {
-    setAuthed(!!getToken());
-    const sync = () => setAuthed(!!getToken());
-    window.addEventListener("storage", sync);
-    window.addEventListener(AUTH_EVENT, sync);
-    return () => {
-      window.removeEventListener("storage", sync);
-      window.removeEventListener(AUTH_EVENT, sync);
-    };
-  }, []);
-  return authed;
+  const { user } = useUser();
+  return !!user;
 }

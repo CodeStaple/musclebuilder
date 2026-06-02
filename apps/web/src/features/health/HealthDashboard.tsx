@@ -14,7 +14,7 @@ type Summary = {
 type Point = { value: number; recorded_at: string };
 
 function Sparkline({ points, color }: { points: Point[]; color: string }) {
-  if (!points.length) return <div className="h-10 text-xs text-zinc-600">No data</div>;
+  if (!points.length) return <div className="h-10 text-xs text-faint">No data</div>;
   const vals = points.map((p) => p.value);
   const min = Math.min(...vals);
   const max = Math.max(...vals) || 1;
@@ -65,7 +65,7 @@ export function HealthDashboard() {
       {!hasLive && !isDemo && (
         <div className="rounded-xl border border-cyan-900/50 bg-cyan-950/20 p-4">
           <h2 className="font-medium text-cyan-300">Optional: Connect iPhone</h2>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             For automatic sync, install the MuscleBuilder Health companion and enter a pairing code. Manual sync above works without it.
           </p>
           <button
@@ -76,11 +76,11 @@ export function HealthDashboard() {
             Generate pairing code
           </button>
           {pairing.data && (
-            <p className="mt-3 font-mono text-2xl tracking-widest text-white" aria-live="polite">
+            <p className="mt-3 font-mono text-2xl tracking-widest text-foreground" aria-live="polite">
               {pairing.data.code}
             </p>
           )}
-          <p className="mt-2 text-xs text-zinc-500">Deep link: musclebuilder://pair</p>
+          <p className="mt-2 text-xs text-subtle">Deep link: musclebuilder://pair</p>
         </div>
       )}
 
@@ -118,9 +118,9 @@ function MetricCard({
   }));
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-      <p className="text-xs text-zinc-500">{label}</p>
-      <p className="font-mono text-xl text-white">{avg != null ? avg.toFixed(1) : isDemo ? "—" : "—"}</p>
+    <div className="rounded-xl border border-border bg-surface/50 p-4">
+      <p className="text-xs text-subtle">{label}</p>
+      <p className="font-mono text-xl text-foreground">{avg != null ? avg.toFixed(1) : isDemo ? "—" : "—"}</p>
       <Sparkline points={isDemo ? demoPoints.reverse() : series ?? []} color={color} />
     </div>
   );

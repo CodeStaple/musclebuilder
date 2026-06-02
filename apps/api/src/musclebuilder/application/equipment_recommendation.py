@@ -14,8 +14,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from musclebuilder.application.catalogs import list_exercises_enriched
-from musclebuilder.application.day_suggester import _progress_weight
+from musclebuilder.application.progression import COMPOUND_IDS, suggest_progression
 
 
 def _exercise_freshness(exercise: dict, heatmap: dict[str, float]) -> float:
@@ -86,8 +85,6 @@ def recommend_for_equipment(
     recent_sets: list[dict],
 ) -> dict[str, Any]:
     """Score every exercise on this equipment and return a structured plan."""
-    from musclebuilder.application.day_suggester import COMPOUND_IDS
-
     ranked: list[dict] = []
     for ex in exercises_on_equipment:
         eid = ex["id"]
@@ -97,12 +94,20 @@ def recommend_for_equipment(
         score = _score(freshness, days_since, eid in COMPOUND_IDS)
 
         last_weight = (last or {}).get("weight_kg")
-        last_rpe = (last or {}).get("rpe")
         default_sets = ex.get("default_sets", 3)
         default_reps = ex.get("default_reps", 8)
         default_rpe = ex.get("default_rpe", 8.0)
+        prescribed_reps = default_reps
+        prescription_scheme = None
         if last_weight is not None:
-            prescribed_weight = _progress_weight(float(last_weight), last_rpe, eid)
+            history = [s for s in recent_sets if s.get("exercise_id") == eid]
+            prog = suggest_progression(
+                history, exercise_id=eid, rep_low=default_reps, rep_high=default_reps + 4
+            )
+            prescribed_weight = prog["weight_kg"] or float(last_weight)
+            prescribed_reps = prog["reps"]
+            default_rpe = prog["rpe_target"]
+            prescription_scheme = prog["scheme"]
             source = "progression"
         else:
             prescribed_weight = float(ex.get("default_weight_kg") or 40.0)
@@ -133,10 +138,11 @@ def recommend_for_equipment(
                 "personal_best": pb,
                 "prescription": {
                     "sets": default_sets,
-                    "reps": default_reps,
+                    "reps": prescribed_reps,
                     "weight_kg": prescribed_weight,
                     "rpe": default_rpe,
                     "source": source,
+                    "scheme": prescription_scheme,
                 },
                 "cues": list(ex.get("cues") or []),
                 "split_tags": list(ex.get("split_tags") or []),

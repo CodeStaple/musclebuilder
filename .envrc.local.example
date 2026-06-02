@@ -2,6 +2,20 @@
 export GROQ_API_KEY=""
 export USDA_FDC_API_KEY=""
 
+# --- Auth0 (primary authentication) ---
+# API validates Auth0 access tokens; the Next.js app runs the login flow.
+# AUTH0_DOMAIN must NOT include a scheme (https://).
+export AUTH0_DOMAIN=""              # e.g. dev-xxxx.eu.auth0.com
+export AUTH0_AUDIENCE=""            # API identifier, e.g. http://localhost:8000
+# Web app (@auth0/nextjs-auth0):
+export AUTH0_CLIENT_ID=""
+export AUTH0_CLIENT_SECRET=""
+export AUTH0_SECRET=""              # openssl rand -hex 32
+export APP_BASE_URL="http://localhost:3000"
+# Optional overrides:
+# export AUTH0_ISSUER=""
+# export AUTH0_CLAIMS_NAMESPACE="https://musclebuilder.app/"
+
 # Garmin Health API (optional, requires partner approval).
 # Apply: https://developer.garmin.com/health-api/
 # Without these, TCX upload still works; OAuth connect surfaces a friendly error.
@@ -20,8 +34,5 @@ export SENTRY_DSN_WEB=""
 # Optional: disable auto-fetching anatomy GLB on `cd` (see .envrc)
 # export MB_AUTO_ANATOMY=0
 
-# Optional: override dev auth secrets or infra (defaults live in .envrc)
-# export JWT_SECRET="..."
-# export REFRESH_TOKEN_SECRET="..."
-# export NEXTAUTH_SECRET="..."
+# Optional: override dev infra (defaults live in .envrc)
 # export DATABASE_URL="postgresql+asyncpg://..."

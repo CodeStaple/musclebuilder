@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Header, UploadFile
+from fastapi import APIRouter, Header, UploadFile
 from pydantic import BaseModel
 
-from musclebuilder.adapters.inbound.http.middleware.auth_jwt import get_current_user_id
 from musclebuilder.adapters.outbound.ai.groq_chat import GroqVisionAdapter
 from musclebuilder.adapters.outbound.food.usda_fdc import USDAFDCClient
 from musclebuilder.application.calculators import calc_1rm, calc_plate_load, calc_tdee, calc_warmup_sets
@@ -111,17 +110,18 @@ async def equipment_recommendation(
     a cold-start plan derived purely from catalog defaults. Public on purpose:
     signed-out visitors should still see a useful equipment page."""
     from datetime import datetime, timedelta, timezone
-    from uuid import UUID
 
     from fastapi import HTTPException
 
-    from musclebuilder.adapters.inbound.http.middleware.auth_jwt import decode_token
+    from musclebuilder.adapters.inbound.http.middleware.auth0 import (
+        auth0_verifier,
+        provision_user_id,
+    )
     from musclebuilder.adapters.outbound.db.repositories import SqlWorkoutRepo
     from musclebuilder.adapters.outbound.db.session import SessionLocal
     from musclebuilder.application import catalogs
     from musclebuilder.application.equipment_recommendation import recommend_for_equipment
     from musclebuilder.application.heatmap_compute import compute_current_heatmap
-    from musclebuilder.config import settings as _settings
     from musclebuilder.seeds.load import load_json
 
     items = load_json("technogym.json")
@@ -137,19 +137,18 @@ async def equipment_recommendation(
     if authorization and authorization.lower().startswith("bearer "):
         token = authorization.split(" ", 1)[1]
         try:
-            payload = decode_token(token, _settings.jwt_secret)
-            if payload.get("type") == "access":
-                user_id = UUID(payload["sub"])
-                async with SessionLocal() as session:
-                    repo = SqlWorkoutRepo(session)
-                    since = datetime.now(timezone.utc) - timedelta(days=21)
-                    events = await repo.get_stimulus_events(user_id, since)
-                    heatmap_vals = compute_current_heatmap(
-                        [(ts, stim) for ts, _n, _e, _i, stim in events],
-                        datetime.now(timezone.utc),
-                    )
-                    heatmap = {m: v.heat for m, v in heatmap_vals.items()}
-                    recent_sets = await repo.list_sets_for_user(user_id, since)
+            claims = await auth0_verifier.verify(token)
+            user_id = await provision_user_id(claims, token)
+            async with SessionLocal() as session:
+                repo = SqlWorkoutRepo(session)
+                since = datetime.now(timezone.utc) - timedelta(days=21)
+                events = await repo.get_stimulus_events(user_id, since)
+                heatmap_vals = compute_current_heatmap(
+                    [(ts, stim) for ts, _n, _e, _i, stim in events],
+                    datetime.now(timezone.utc),
+                )
+                heatmap = {m: float(v) for m, v in heatmap_vals.items()}
+                recent_sets = await repo.list_sets_for_user(user_id, since)
         except HTTPException:
             pass  # token invalid → fall back to cold start
         except Exception:

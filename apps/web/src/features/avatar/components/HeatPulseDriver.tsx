@@ -27,7 +27,7 @@ export function getMuscleMaterial(
     mat = new THREE.MeshPhysicalMaterial({
       color: xray ? "#1a3040" : "#4a1212",
       emissive: h > 0.05 ? new THREE.Color(heatToHex(h, palette)) : new THREE.Color(xray ? "#0a2030" : REST_EMISSIVE),
-      emissiveIntensity: xray ? 0.15 + h * 0.6 : 0.25 + h * 1.1,
+      emissiveIntensity: xray ? 0.12 + h * 0.4 : 0.16 + h * 0.5,
       metalness: 0.08,
       roughness: 0.52,
       transparent: xray,
@@ -58,8 +58,8 @@ export function HeatPulseDriver() {
         const key = `${getMuscleMaterialKey(muscleId as MuscleId, heat, palette)}${xray ? "-xray" : ""}`;
         const mat = muscleMaterialCache.get(key);
         if (!mat) continue;
-        const pulse = Math.sin(t * 4) * 0.2 * heat;
-        const base = xray ? 0.15 + heat * 0.6 : 0.25 + heat * 1.1;
+        const pulse = Math.sin(t * 4) * 0.08 * heat;
+        const base = xray ? 0.12 + heat * 0.4 : 0.16 + heat * 0.5;
         mat.emissiveIntensity = base + pulse;
         if (heat > 0.05) mat.emissive.set(heatToHex(heat, palette));
       }

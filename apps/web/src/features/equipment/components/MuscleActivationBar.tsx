@@ -26,16 +26,16 @@ export function MuscleActivationBar({
         const freshPct = fresh != null ? Math.round(fresh * 100) : null;
         return (
           <div key={id} className="text-xs">
-            <div className="flex items-center justify-between text-zinc-400">
+            <div className="flex items-center justify-between text-muted">
               <span>{labelize(id)}</span>
-              <span className="font-mono text-zinc-500">
+              <span className="font-mono text-subtle">
                 {activation}%
                 {freshPct != null && (
-                  <span className="ml-2 text-zinc-600">{freshPct}% fresh</span>
+                  <span className="ml-2 text-faint">{freshPct}% fresh</span>
                 )}
               </span>
             </div>
-            <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-zinc-900">
+            <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-surface">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-red-700 to-red-400"
                 style={{ width: `${activation}%` }}

@@ -20,7 +20,7 @@ export function ArenaInsightsDrawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+            className="fixed inset-0 z-40 bg-overlay lg:hidden"
             aria-label="Close insights"
             onClick={onClose}
           />
@@ -32,7 +32,7 @@ export function ArenaInsightsDrawer({
             className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-45 max-h-[60dvh] lg:hidden"
           >
             <GlassPanel variant="sheet" className="max-h-[60dvh] overflow-y-auto p-4 pb-6">
-              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-zinc-600" />
+              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-surface-2" />
               <InsightsContent />
             </GlassPanel>
           </motion.div>

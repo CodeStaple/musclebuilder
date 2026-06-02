@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { Dumbbell, Calendar, Apple, Activity, BookOpen, Settings, Heart, Camera } from "lucide-react";
+import { springSnappy } from "@/components/motion";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -25,21 +28,30 @@ export function Nav({ compact = false }: { compact?: boolean }) {
       {NAV.map(({ href, label, icon: Icon }) => {
         const active = pathname === href;
         return (
-          <Link
-            key={href}
-            href={href}
-            title={compact ? label : undefined}
-            className={cn(
-              "flex items-center rounded-lg text-sm transition-colors",
-              compact ? "justify-center p-2.5" : "gap-2 px-3 py-2",
-              active ? "bg-red-600/20 text-red-400" : "text-zinc-400 hover:bg-zinc-800 hover:text-white",
-            )}
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            {!compact && label}
-          </Link>
+          <motion.div key={href} whileHover={{ x: compact ? 0 : 2 }} whileTap={{ scale: 0.97 }} transition={springSnappy}>
+            <Link
+              href={href}
+              title={compact ? label : undefined}
+              className={cn(
+                "relative flex items-center rounded-lg text-sm transition-colors",
+                compact ? "justify-center p-2.5" : "gap-2 px-3 py-2",
+                active ? "text-red-400" : "text-muted hover:bg-surface-2 hover:text-foreground",
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId="navActive"
+                  className="absolute inset-0 rounded-lg bg-red-600/20"
+                  transition={springSnappy}
+                />
+              )}
+              <Icon className="relative h-4 w-4 shrink-0" />
+              {!compact && <span className="relative">{label}</span>}
+            </Link>
+          </motion.div>
         );
       })}
+      <ThemeToggle variant={compact ? "icon" : "full"} className="mt-1" />
     </nav>
   );
 }

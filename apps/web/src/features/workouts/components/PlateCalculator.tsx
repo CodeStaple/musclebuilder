@@ -22,9 +22,9 @@ export function PlateCalculator({ targetKg, barKg = 20, plates = DEFAULT_PLATES 
   const actual = barKg + eachSide.reduce((a, b) => a + b, 0) * 2;
 
   return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-3 text-sm">
-      <p className="text-xs text-zinc-500">Plates per side ({barKg}kg bar)</p>
-      <p className="mt-1 font-mono text-white">
+    <div className="rounded-lg border border-border bg-surface/60 p-3 text-sm">
+      <p className="text-xs text-subtle">Plates per side ({barKg}kg bar)</p>
+      <p className="mt-1 font-mono text-foreground">
         {eachSide.length ? eachSide.join(" + ") : "—"} → {actual.toFixed(1)} kg total
       </p>
     </div>

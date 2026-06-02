@@ -1,41 +1,52 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { toast } from "sonner";
-import { AUTH_EVENT, getToken } from "./api-client";
+import { useUser } from "@auth0/nextjs-auth0";
+import { AUTH_EVENT } from "./api-client";
 
 const PUBLIC_ROUTES = new Set(["/login", "/signup", "/"]);
 
+function isPublicRoute(pathname: string) {
+  return PUBLIC_ROUTES.has(pathname) || pathname.startsWith("/embed");
+}
+
+function loginUrl(pathname: string) {
+  const returnTo = encodeURIComponent(pathname || "/");
+  return `/auth/login?returnTo=${returnTo}`;
+}
+
 /**
- * Mounts a single global listener that redirects to /login when the user
- * loses auth (e.g. refresh token expired) — and shows a toast so they know
- * what just happened. Re-run on every route change so we always know the
- * current pathname.
+ * Redirects to the Auth0 login when there is no session, or when the API
+ * signals that our access token is no longer valid (mb:unauthorized).
  */
 export function useAuthRedirect() {
-  const router = useRouter();
+  const { user, isLoading } = useUser();
   const pathname = usePathname();
   const lastNotified = useRef(false);
 
+  // No session on a protected route → bounce to login immediately.
+  useEffect(() => {
+    if (isLoading) return;
+    if (user) {
+      lastNotified.current = false;
+      return;
+    }
+    if (isPublicRoute(pathname)) return;
+    window.location.assign(loginUrl(pathname));
+  }, [user, isLoading, pathname]);
+
+  // The API rejected our token mid-session (expired). Toast + redirect once.
   useEffect(() => {
     const handler = () => {
-      const token = getToken();
-      if (token) {
-        lastNotified.current = false;
-        return;
-      }
-      if (PUBLIC_ROUTES.has(pathname)) return;
+      if (isPublicRoute(pathname)) return;
       if (lastNotified.current) return;
       lastNotified.current = true;
       toast.message("Session expired — please sign in again");
-      router.push("/login");
+      window.location.assign(loginUrl(pathname));
     };
     window.addEventListener(AUTH_EVENT, handler);
-    window.addEventListener("storage", handler);
-    return () => {
-      window.removeEventListener(AUTH_EVENT, handler);
-      window.removeEventListener("storage", handler);
-    };
-  }, [pathname, router]);
+    return () => window.removeEventListener(AUTH_EVENT, handler);
+  }, [pathname]);
 }

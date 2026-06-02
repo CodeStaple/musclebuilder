@@ -9,9 +9,26 @@ export interface FloatingDamage {
   screen?: { x: number; y: number };
 }
 
+export interface AiPrefill {
+  prompt?: string;
+  context?: Record<string, unknown>;
+}
+
 interface AppState {
   drawerOpen: boolean;
   setDrawerOpen: (open: boolean) => void;
+  /** True while the immersive 3D voice coach is on screen, so the heavy
+   * dashboard arena Canvas can pause its render loop to free the GPU. */
+  coachVoiceActive: boolean;
+  setCoachVoiceActive: (v: boolean) => void;
+  /** Cross-feature: open the AI coach with a seeded prompt + screen context. */
+  aiPrefill: AiPrefill | null;
+  setAiPrefill: (p: AiPrefill | null) => void;
+  openCoachWith: (prompt?: string, context?: Record<string, unknown>) => void;
+  /** Cross-feature: a single global exercise-demo surface addressable from anywhere. */
+  demoExerciseId: string | null;
+  openDemo: (id: string) => void;
+  closeDemo: () => void;
   selectedMuscle: MuscleId | null;
   setSelectedMuscle: (m: MuscleId | null) => void;
   hoveredMuscle: MuscleId | null;
@@ -60,6 +77,14 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       drawerOpen: false,
       setDrawerOpen: (open) => set({ drawerOpen: open }),
+      coachVoiceActive: false,
+      setCoachVoiceActive: (v) => set({ coachVoiceActive: v }),
+      aiPrefill: null,
+      setAiPrefill: (p) => set({ aiPrefill: p }),
+      openCoachWith: (prompt, context) => set({ aiPrefill: { prompt, context }, drawerOpen: true }),
+      demoExerciseId: null,
+      openDemo: (id) => set({ demoExerciseId: id }),
+      closeDemo: () => set({ demoExerciseId: null }),
       selectedMuscle: null,
       setSelectedMuscle: (m) => set({ selectedMuscle: m }),
       hoveredMuscle: null,

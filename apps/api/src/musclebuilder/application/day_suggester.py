@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 from uuid import UUID
 
 from musclebuilder.application.catalogs import get_exercise_enriched, list_exercises_enriched
-from musclebuilder.application.heatmap_compute import compute_current_heatmap
+from musclebuilder.application.progression import suggest_progression
 from musclebuilder.domain.catalog import ScheduleTemplate
 
 SPLIT_MUSCLES: dict[str, set[str]] = {
@@ -16,12 +16,6 @@ SPLIT_MUSCLES: dict[str, set[str]] = {
     "lower": {"quadriceps_rectus_femoris", "hamstrings", "gluteus_maximus", "gastrocnemius"},
     "full_body": {"pectoralis_upper", "latissimus_dorsi", "quadriceps_rectus_femoris", "gluteus_maximus", "anterior_deltoid"},
 }
-
-COMPOUND_IDS = {
-    "barbell_bench_press", "barbell_back_squat", "deadlift", "overhead_press", "barbell_row",
-    "front_squat", "romanian_deadlift", "hip_thrust", "leg_press",
-}
-
 
 def _freshness(heatmap: dict[str, float], muscles: set[str]) -> float:
     if not muscles:
@@ -51,16 +45,6 @@ def _pick_split(heatmap: dict[str, float], template_entry_split: str | None, las
     return best, reason_codes
 
 
-def _progress_weight(last_weight: float, last_rpe: float | None, exercise_id: str) -> float:
-    rpe = last_rpe or 8.0
-    delta = 2.5 if exercise_id in COMPOUND_IDS else 1.0
-    if rpe <= 7:
-        return round(last_weight + delta, 1)
-    if rpe >= 9.5:
-        return round(last_weight * 0.95, 1)
-    return last_weight
-
-
 def suggest_day(
     user_id: UUID,
     target_date: date,
@@ -69,6 +53,7 @@ def suggest_day(
     gym_equipment: list[str],
     week_entries: list[dict],
     schedule_template: ScheduleTemplate | None = None,
+    readiness: int | None = None,
 ) -> dict[str, Any]:
     heatmap = heatmap or {}
     weekday = target_date.weekday()
@@ -87,6 +72,18 @@ def suggest_day(
 
     split, reason_codes = _pick_split(heatmap, template_split, last_split)
 
+    # Very low readiness overrides into a recovery day regardless of freshness.
+    if readiness is not None and readiness < 35 and split != "rest":
+        reason_codes.append("low_readiness")
+        return {
+            "date": str(target_date),
+            "split": "rest",
+            "rationale": f"Recovery day — readiness is low ({readiness}/100).",
+            "confidence": 0.8,
+            "reason_codes": reason_codes,
+            "exercises": [],
+        }
+
     if split == "rest":
         return {
             "date": str(target_date),
@@ -101,11 +98,13 @@ def suggest_day(
     all_ex = list_exercises_enriched(limit=200)
     done_recent: dict[str, int] = {}
     last_by_ex: dict[str, dict] = {}
+    history_by_ex: dict[str, list[dict]] = {}
     for s in recent_sets:
         eid = s["exercise_id"]
         days_ago = (datetime.now(timezone.utc) - s["completed_at"]).days if s.get("completed_at") else 99
         done_recent[eid] = min(done_recent.get(eid, 99), days_ago)
         last_by_ex[eid] = s
+        history_by_ex.setdefault(eid, []).append(s)
 
     gym_set = set(gym_equipment) if gym_equipment else None
     filtered = []
@@ -130,21 +129,36 @@ def suggest_day(
     count = 6 if split == "full_body" else 5 if split in ("upper", "lower") else 4
     picked = filtered[:count]
 
+    # Sub-par readiness pulls back load slightly (autoregulation).
+    deload_factor = 1.0
+    if readiness is not None and readiness < 50:
+        deload_factor = 0.92
+        reason_codes.append("readiness_autoregulation")
+
     exercises_out = []
     for ex in picked:
         eid = ex["id"]
         last = last_by_ex.get(eid)
+        default_reps = ex.get("default_reps", 8)
         weight = 60.0
-        reps = ex.get("default_reps", 8)
+        reps = default_reps
         sets = ex.get("default_sets", 3)
         rpe = ex.get("default_rpe", 8.0)
         source = "default"
+        scheme = None
         last_session = None
         if last:
-            weight = _progress_weight(last["weight_kg"], last.get("rpe"), eid)
-            reps = last.get("reps", reps)
-            rpe = last.get("rpe") or rpe
+            prog = suggest_progression(
+                history_by_ex.get(eid, []),
+                exercise_id=eid,
+                rep_low=default_reps,
+                rep_high=default_reps + 4,
+            )
+            weight = round((prog["weight_kg"] or last["weight_kg"]) * deload_factor, 1)
+            reps = prog["reps"]
+            rpe = prog["rpe_target"]
             source = "progression"
+            scheme = prog["scheme"]
             last_session = {
                 "weight_kg": last["weight_kg"],
                 "rpe": last.get("rpe"),
@@ -159,6 +173,7 @@ def suggest_day(
                 "weight_kg": weight,
                 "rpe": rpe,
                 "source": source,
+                "scheme": scheme,
                 "last_session": last_session,
             }
         )

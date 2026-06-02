@@ -1,7 +1,7 @@
 "use client";
 
-import { ArenaExperience } from "@/features/avatar/components/ArenaExperience";
+import { TodayDashboard } from "@/features/dashboard/TodayDashboard";
 
 export default function DashboardPage() {
-  return <ArenaExperience />;
+  return <TodayDashboard />;
 }

@@ -11,7 +11,7 @@ const Mixamo3DAnimator = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-950 text-xs text-zinc-500">
+      <div className="flex h-full w-full items-center justify-center rounded-2xl border border-border bg-background text-xs text-subtle">
         Loading 3D…
       </div>
     ),
@@ -42,12 +42,12 @@ export function ExerciseTechniqueCard({
   const embed = buildVideoEmbedUrl(exerciseId, exerciseName);
 
   return (
-    <div className="space-y-3 rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900/70 to-zinc-950 p-4">
+    <div className="space-y-3 rounded-2xl border border-border bg-gradient-to-br from-surface/70 to-background p-4">
       <div>
-        <p className="text-[10px] uppercase tracking-wider text-zinc-500">
+        <p className="text-[10px] uppercase tracking-wider text-subtle">
           How to perform
         </p>
-        <h2 className="text-lg font-semibold text-white">{exerciseName}</h2>
+        <h2 className="text-lg font-semibold text-foreground">{exerciseName}</h2>
       </div>
 
       {/* Animator + (optional) video side-by-side */}
@@ -60,7 +60,7 @@ export function ExerciseTechniqueCard({
         </div>
         <div className="md:h-[320px]">
           {media?.youtubeId && showVideo ? (
-            <div className="h-full overflow-hidden rounded-2xl border border-zinc-800 bg-black">
+            <div className="h-full overflow-hidden rounded-2xl border border-border bg-black">
               <iframe
                 src={embed.src + "&autoplay=1"}
                 title={`${exerciseName} demo`}
@@ -74,13 +74,13 @@ export function ExerciseTechniqueCard({
             <button
               type="button"
               onClick={() => setShowVideo(true)}
-              className="flex h-full w-full items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-950 hover:border-red-700"
+              className="flex h-full w-full items-center justify-center rounded-2xl border border-border bg-background hover:border-red-700"
             >
-              <div className="flex flex-col items-center gap-2 text-zinc-400">
+              <div className="flex flex-col items-center gap-2 text-muted">
                 <PlayCircle className="h-10 w-10 text-red-500" />
                 <span className="text-xs">Watch video demo</span>
                 {media.source && (
-                  <span className="text-[10px] text-zinc-600">{media.source}</span>
+                  <span className="text-[10px] text-faint">{media.source}</span>
                 )}
               </div>
             </button>
@@ -89,9 +89,9 @@ export function ExerciseTechniqueCard({
               href={embed.href}
               target="_blank"
               rel="noreferrer"
-              className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-zinc-800 bg-zinc-950 text-xs text-zinc-400 hover:border-red-700"
+              className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-background text-xs text-muted hover:border-red-700"
             >
-              <PlayCircle className="h-8 w-8 text-zinc-600" />
+              <PlayCircle className="h-8 w-8 text-faint" />
               Search YouTube tutorials
             </a>
           )}
@@ -111,14 +111,14 @@ export function ExerciseTechniqueCard({
             <Wind className="h-3 w-3" />
             Breathing
           </p>
-          <p className="mt-1 text-sm text-zinc-300">{technique.breathing}</p>
+          <p className="mt-1 text-sm text-muted">{technique.breathing}</p>
         </div>
         <div className="rounded-xl border border-red-900/30 bg-red-950/10 p-3">
           <p className="flex items-center gap-1.5 text-xs font-semibold uppercase text-red-300">
             <AlertTriangle className="h-3 w-3" />
             Watch for
           </p>
-          <ul className="mt-1 space-y-1 text-sm text-zinc-300">
+          <ul className="mt-1 space-y-1 text-sm text-muted">
             {technique.red_flags.map((f, i) => (
               <li key={i} className="flex gap-2">
                 <span className="mt-1.5 inline-block h-1 w-1 shrink-0 rounded-full bg-red-500" />
@@ -154,10 +154,10 @@ function StepList({
       : "bg-cyan-900/50 text-cyan-200";
   return (
     <div className={`rounded-xl border ${ringClass} p-3`}>
-      <p className="text-xs font-semibold uppercase text-zinc-300">{title}</p>
+      <p className="text-xs font-semibold uppercase text-muted">{title}</p>
       <ol className="mt-2 space-y-2">
         {steps.map((s, i) => (
-          <li key={i} className="flex gap-2 text-sm text-zinc-300">
+          <li key={i} className="flex gap-2 text-sm text-muted">
             <span
               className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${badgeClass}`}
             >
@@ -174,11 +174,11 @@ function StepList({
 function CoachCues({ cues }: { cues: string[] }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-xl border border-zinc-800">
+    <div className="rounded-xl border border-border">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between px-3 py-2 text-xs text-zinc-400 hover:text-white"
+        className="flex w-full items-center justify-between px-3 py-2 text-xs text-muted hover:text-foreground"
       >
         <span className="flex items-center gap-2">
           <BookOpen className="h-3.5 w-3.5" />
@@ -187,10 +187,10 @@ function CoachCues({ cues }: { cues: string[] }) {
         <ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="border-t border-zinc-800 px-3 py-2">
+        <div className="border-t border-border px-3 py-2">
           <ul className="flex flex-wrap gap-1.5">
             {cues.map((c) => (
-              <li key={c} className="rounded-full bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-200">
+              <li key={c} className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] text-foreground">
                 {c}
               </li>
             ))}

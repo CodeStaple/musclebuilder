@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { api, apiForm, getToken } from "@/core/api-client";
+import { api, apiForm } from "@/core/api-client";
 import { useIsAuthed } from "@/core/useIsAuthed";
 import { AuthPrompt } from "@/components/AuthPrompt";
 import { QuickPickSheet, type QuickPickItem } from "@/components/QuickPickSheet";
@@ -46,7 +46,7 @@ export default function NutritionPage() {
 
   const logFood = useMutation({
     mutationFn: (body: { food_id: string; grams: number }) => {
-      if (!getToken()) throw new Error("Sign in to log food");
+      if (!authed) throw new Error("Sign in to log food");
       return api("/nutrition/log", { method: "POST", body: JSON.stringify(body) });
     },
     onSuccess: () => {
@@ -107,7 +107,7 @@ export default function NutritionPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold">Nutrition</h1>
         <div className="flex gap-2">
-          <button type="button" onClick={() => setMealOpen(true)} className="rounded-lg bg-zinc-800 px-3 py-2 text-xs text-white">
+          <button type="button" onClick={() => setMealOpen(true)} className="rounded-lg bg-surface-2 px-3 py-2 text-xs text-foreground">
             Meal templates
           </button>
           <button type="button" onClick={() => setPickOpen(true)} className="rounded-lg bg-red-600 px-3 py-2 text-xs text-white">
@@ -117,8 +117,8 @@ export default function NutritionPage() {
       </div>
 
       {empty && (
-        <div className="rounded-xl border border-dashed border-zinc-700 p-6 text-center">
-          <p className="text-sm text-zinc-400">No meals logged today.</p>
+        <div className="rounded-xl border border-dashed border-border-strong p-6 text-center">
+          <p className="text-sm text-muted">No meals logged today.</p>
           <button type="button" onClick={() => setPickOpen(true)} className="mt-3 text-sm text-red-400">
             Log your first meal →
           </button>
@@ -131,15 +131,15 @@ export default function NutritionPage() {
           const k = keys[i];
           const pct = target[k] > 0 ? Math.min(100, (total[k] / target[k]) * 100) : 0;
           return (
-            <div key={label} className="rounded-xl border border-zinc-800 p-4 text-center">
+            <div key={label} className="rounded-xl border border-border p-4 text-center">
               <div className="relative mx-auto h-20 w-20">
                 <svg viewBox="0 0 36 36" className="h-full w-full -rotate-90">
                   <circle cx="18" cy="18" r="15.9" fill="none" stroke="#27272a" strokeWidth="3" />
                   <circle cx="18" cy="18" r="15.9" fill="none" stroke="#dc2626" strokeWidth="3" strokeDasharray={`${pct} 100`} />
                 </svg>
               </div>
-              <p className="mt-2 text-sm text-zinc-400">{label}</p>
-              <p className="font-mono text-white">
+              <p className="mt-2 text-sm text-muted">{label}</p>
+              <p className="font-mono text-foreground">
                 {Math.round(total[k])}/{target[k]}
                 {k === "kcal" ? "" : "g"}
               </p>
@@ -149,7 +149,7 @@ export default function NutritionPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-zinc-800 p-4">
+        <div className="rounded-xl border border-border p-4">
           <h2 className="mb-2 font-medium">Hydration</h2>
           <p className="font-mono text-2xl text-cyan-400">
             {(today?.hydration_ml ?? 0) / 1000}L / {(today?.hydration_target_ml ?? 2500) / 1000}L
@@ -162,11 +162,11 @@ export default function NutritionPage() {
             +250ml
           </button>
         </div>
-        <div className="rounded-xl border border-zinc-800 p-4">
+        <div className="rounded-xl border border-border p-4">
           <h2 className="mb-2 font-medium">Camera log</h2>
-          <input type="file" accept="image/*" capture="environment" onChange={handleCamera} className="text-sm text-zinc-400" />
+          <input type="file" accept="image/*" capture="environment" onChange={handleCamera} className="text-sm text-muted" />
           {cameraResult && (
-            <div className="mt-2 rounded bg-zinc-800 p-3 text-sm">
+            <div className="mt-2 rounded bg-surface-2 p-3 text-sm">
               <p>{String(cameraResult.name)} (~{String(cameraResult.grams_estimate)}g)</p>
               <button
                 type="button"

@@ -40,8 +40,8 @@ function HumanoidPlaceholder() {
 
 export function WorkoutScene() {
   return (
-    <div className="absolute inset-0 h-full w-full bg-gradient-to-b from-zinc-950 to-zinc-900">
-      <p className="absolute left-4 top-2 z-10 text-xs text-zinc-500">Workout mode — animation clips (idle wired)</p>
+    <div className="absolute inset-0 h-full w-full bg-gradient-to-b from-background to-surface">
+      <p className="absolute left-4 top-2 z-10 text-xs text-subtle">Workout mode — animation clips (idle wired)</p>
       <Canvas camera={{ position: [0, 1.2, 2.8], fov: 42 }} className="!absolute !inset-0 !h-full !w-full">
         <ambientLight intensity={0.35} />
         <directionalLight position={[4, 6, 4]} intensity={1.2} />

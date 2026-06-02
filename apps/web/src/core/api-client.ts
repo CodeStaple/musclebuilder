@@ -1,70 +1,43 @@
+import { getAccessToken } from "@auth0/nextjs-auth0";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
-const AUTH_CHANGED_EVENT = "mb:auth-changed";
+// Fired when the API rejects us as unauthenticated (expired/absent session).
+// `useAuthRedirect` listens for this and sends the user to the Auth0 login.
+const UNAUTHORIZED_EVENT = "mb:unauthorized";
+export const AUTH_EVENT = UNAUTHORIZED_EVENT;
 
-export function getToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("access_token");
-}
-
-function getRefreshToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("refresh_token");
-}
-
-function notifyAuthChanged() {
+export function notifyUnauthorized() {
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event(AUTH_CHANGED_EVENT));
+    window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
   }
 }
 
-export function setTokens(access: string, refresh: string) {
-  localStorage.setItem("access_token", access);
-  localStorage.setItem("refresh_token", refresh);
-  notifyAuthChanged();
-}
+// The Auth0 SDK manages refresh server-side; we cache the current access token
+// in memory and re-fetch it (which transparently refreshes) when it nears
+// expiry or when the API rejects it.
+let cached: { token: string; expiresAt: number } | null = null;
 
-export function clearTokens() {
-  const had = !!localStorage.getItem("access_token");
-  localStorage.removeItem("access_token");
-  localStorage.removeItem("refresh_token");
-  if (had) notifyAuthChanged();
-}
-
-export const AUTH_EVENT = AUTH_CHANGED_EVENT;
-
-let refreshPromise: Promise<string | null> | null = null;
-
-async function refreshAccessToken(): Promise<string | null> {
-  const refresh = getRefreshToken();
-  if (!refresh) return null;
-  if (!refreshPromise) {
-    refreshPromise = (async () => {
-      try {
-        const res = await fetch(`${API_URL}/auth/refresh`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ refresh_token: refresh }),
-        });
-        if (!res.ok) {
-          clearTokens();
-          return null;
-        }
-        const data = (await res.json()) as { access_token: string; refresh_token?: string };
-        setTokens(data.access_token, data.refresh_token ?? refresh);
-        return data.access_token;
-      } catch {
-        return null;
-      } finally {
-        refreshPromise = null;
-      }
-    })();
+async function fetchAccessToken(force = false): Promise<string | null> {
+  const nowSec = Date.now() / 1000;
+  if (!force && cached && cached.expiresAt - 30 > nowSec) return cached.token;
+  try {
+    const res = await getAccessToken({ includeFullResponse: true });
+    cached = { token: res.token, expiresAt: res.expires_at ?? nowSec + 300 };
+    return cached.token;
+  } catch {
+    cached = null;
+    return null;
   }
-  return refreshPromise;
+}
+
+/** Access token for callers that bypass `api()` (e.g. SSE streaming). */
+export async function getAccessTokenSafe(): Promise<string | null> {
+  return fetchAccessToken();
 }
 
 async function fetchWithAuth(path: string, options: RequestInit = {}, retried = false): Promise<Response> {
-  const token = getToken();
+  const token = await fetchAccessToken(retried);
   const headers: Record<string, string> = {
     ...(options.headers as Record<string, string> | undefined),
   };
@@ -75,10 +48,10 @@ async function fetchWithAuth(path: string, options: RequestInit = {}, retried = 
 
   const res = await fetch(`${API_URL}${path}`, { ...options, headers });
   if (res.status === 401 && !retried) {
-    const next = await refreshAccessToken();
+    cached = null;
+    const next = await fetchAccessToken(true);
     if (next) return fetchWithAuth(path, options, true);
-    // Refresh failed → user is signed out. Notify listeners so React redirects.
-    clearTokens();
+    notifyUnauthorized();
   }
   return res;
 }
