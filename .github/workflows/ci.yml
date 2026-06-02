@@ -14,7 +14,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: musclebuilder
-          POSTGRES_PASSWORD: musclebuilder
+          POSTGRES_PASSWORD: [REDACTED:kv_password:8a17e667]
           POSTGRES_DB: musclebuilder
         ports: ["5432:5432"]
         options: >-
@@ -59,9 +59,9 @@ jobs:
           helm lint infra/helm/musclebuilder
           helm template mb infra/helm/musclebuilder > /dev/null
       - name: Build API image
-        run: docker build -f infra/Dockerfile.api -t musclebuilder-api:ci .
+        run: docker build -f apps/api/Dockerfile -t musclebuilder-api:ci apps/api
       - name: Build web image
-        run: docker build -f infra/Dockerfile.web --build-arg NEXT_PUBLIC_API_URL=https://api.example.com -t musclebuilder-web:ci .
+        run: docker build -f apps/web/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.example.com -t musclebuilder-web:ci .
 
   publish-images:
     # Build + push images to GHCR on main only.
@@ -81,15 +81,15 @@ jobs:
       - name: Build + push API image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: infra/Dockerfile.api
+          context: apps/api
+          file: apps/api/Dockerfile
           push: true
           tags: ghcr.io/${{ github.repository }}/api:latest,ghcr.io/${{ github.repository }}/api:${{ github.sha }}
       - name: Build + push web image
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: infra/Dockerfile.web
+          file: apps/web/Dockerfile
           push: true
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.musclebuilder.example.com
