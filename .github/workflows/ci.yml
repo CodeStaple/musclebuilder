@@ -7,6 +7,7 @@ on:
     branches: [main]
 
 jobs:
+  # ── API: lint, migrate, test ─────────────────────────────────────────────
   api:
     runs-on: ubuntu-latest
     services:
@@ -14,7 +15,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: musclebuilder
-          POSTGRES_PASSWORD: [REDACTED:kv_password:8a17e667]
+          POSTGRES_PASSWORD: musclebuilder
           POSTGRES_DB: musclebuilder
         ports: ["5432:5432"]
         options: >-
@@ -25,16 +26,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v4
-      - run: cd apps/api && uv sync
-      - run: cd apps/api && uv run ruff check .
-      - name: Apply migrations (validates alembic against a real DB)
+      - name: Install dependencies
+        run: cd apps/api && uv sync --frozen
+      - name: Lint (ruff)
+        run: cd apps/api && uv run ruff check .
+      - name: Apply migrations
         run: cd apps/api && uv run alembic upgrade head
         env:
           DATABASE_URL: postgresql+asyncpg://musclebuilder:musclebuilder@localhost:5432/musclebuilder
-      - run: cd apps/api && uv run pytest tests -q
+      - name: Run tests
+        run: cd apps/api && uv run pytest tests -q
         env:
           DATABASE_URL: postgresql+asyncpg://musclebuilder:musclebuilder@localhost:5432/musclebuilder
 
+  # ── Web: typecheck + unit tests ──────────────────────────────────────────
   web:
     runs-on: ubuntu-latest
     steps:
@@ -46,51 +51,110 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-      - run: pnpm install
-      - run: pnpm --filter @musclebuilder/web exec vitest run
-      - run: pnpm --filter @musclebuilder/web typecheck
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Unit tests
+        run: pnpm --filter @musclebuilder/web exec vitest run
+      - name: Typecheck
+        run: pnpm --filter @musclebuilder/web typecheck
 
+  # ── Infra: Helm lint only ────────────────────────────────────────────────
   infra:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Helm lint + template
+      - name: Helm lint + dry-run template
         run: |
           helm lint infra/helm/musclebuilder
-          helm template mb infra/helm/musclebuilder > /dev/null
-      - name: Build API image
-        run: docker build -f apps/api/Dockerfile -t musclebuilder-api:ci apps/api
-      - name: Build web image
-        run: docker build -f apps/web/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.example.com -t musclebuilder-web:ci .
+          helm template musclebuilder infra/helm/musclebuilder > /dev/null
 
+  # ── Docker build smoke-check (no push, just proves images compile) ────────
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build API image (smoke-check, no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/api
+          file: apps/api/Dockerfile
+          push: false
+          load: true
+          tags: musclebuilder-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build web image (smoke-check, no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: false
+          load: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=https://api.example.com
+          tags: musclebuilder-web:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ── Publish to GHCR (main only, after all checks pass) ───────────────────
   publish-images:
-    # Build + push images to GHCR on main only.
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: [api, web, infra]
+    needs: [api, web, infra, docker-build]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
+
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build + push API image
         uses: docker/build-push-action@v6
         with:
           context: apps/api
           file: apps/api/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository }}/api:latest,ghcr.io/${{ github.repository }}/api:${{ github.sha }}
+          platforms: linux/amd64,linux/arm64
+          provenance: false
+          tags: |
+            ghcr.io/${{ github.repository }}/api:latest
+            ghcr.io/${{ github.repository }}/api:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
       - name: Build + push web image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: apps/web/Dockerfile
           push: true
+          platforms: linux/amd64,linux/arm64
+          provenance: false
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.musclebuilder.example.com
-          tags: ghcr.io/${{ github.repository }}/web:latest,ghcr.io/${{ github.repository }}/web:${{ github.sha }}
+          tags: |
+            ghcr.io/${{ github.repository }}/web:latest
+            ghcr.io/${{ github.repository }}/web:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
